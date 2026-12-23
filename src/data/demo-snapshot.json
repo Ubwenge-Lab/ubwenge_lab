@@ -1,0 +1,403 @@
+{
+  "label": "Demo data from the E-Vuze test environment",
+  "capturedOn": "2026-12-23",
+  "currency": "RWF",
+  "patient": {
+    "name": "Alice M."
+  },
+  "appointments": [
+    {
+      "date": "2026-12-09",
+      "status": "COMPLETED",
+      "type": "IN_PERSON",
+      "reason": "Chest pain examination",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    },
+    {
+      "date": "2026-12-12",
+      "status": "COMPLETED",
+      "type": "IN_PERSON",
+      "reason": "Routine Cardiac Followup",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "COMPLETED",
+      "type": "IN_PERSON",
+      "reason": "Emergency consult",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "ARRIVED",
+      "type": "IN_PERSON",
+      "reason": "Follow-up cardiac check",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "IN_TRIAGE",
+      "type": "IN_PERSON",
+      "reason": "Pre-operative assessment",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "READY_FOR_DOCTOR",
+      "type": "IN_PERSON",
+      "reason": "Post-admission follow-up",
+      "hospital": "Kigali University Teaching Hospital (CHUK)",
+      "hospitalAddress": "KN 4 Ave, Nyarugenge, Kigali",
+      "specialty": "Cardiology",
+      "doctor": "Robert Niyonkuru"
+    }
+  ],
+  "pharmacies": [
+    {
+      "name": "Gikondo Community Pharmacy",
+      "area": "Gikondo",
+      "lat": -1.915,
+      "lng": 30.122,
+      "items": 20
+    },
+    {
+      "name": "Kacyiru Health Pharmacy",
+      "area": "Kacyiru",
+      "lat": -1.912,
+      "lng": 30.104,
+      "items": 20
+    },
+    {
+      "name": "Kanombe Wellness Pharmacy",
+      "area": "Kanombe",
+      "lat": -1.946,
+      "lng": 30.043,
+      "items": 20
+    },
+    {
+      "name": "Kicukiro Heights Pharmacy",
+      "area": "Kicukiro",
+      "lat": -1.92,
+      "lng": 30.059,
+      "items": 20
+    },
+    {
+      "name": "Kigali Central Pharmacy",
+      "area": "Kigali",
+      "lat": -1.95,
+      "lng": 30.059,
+      "items": 0
+    },
+    {
+      "name": "MedPlus Pharmacy",
+      "area": "MedPlus",
+      "lat": -1.944,
+      "lng": 30.062,
+      "items": 1
+    },
+    {
+      "name": "Nyamirambo Care Pharmacy",
+      "area": "Nyamirambo",
+      "lat": -1.938,
+      "lng": 30.1,
+      "items": 20
+    },
+    {
+      "name": "Ubumwe Pharmacy",
+      "area": "Ubumwe",
+      "lat": -1.941,
+      "lng": 30.109,
+      "items": 0
+    }
+  ],
+  "stock": [
+    {
+      "medicine": "Paracetamol 10mg",
+      "priceRwf": 500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Paracetamol 10mg",
+      "priceRwf": 500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Gikondo Community Pharmacy",
+      "branch": "Gikondo Community Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Paracetamol 20mg",
+      "priceRwf": 700,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 30mg",
+      "priceRwf": 900,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kanombe Wellness Pharmacy",
+      "branch": "Kanombe Wellness Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Amoxicillin 40mg",
+      "priceRwf": 1100,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kicukiro Heights Pharmacy",
+      "branch": "Kicukiro Heights Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Amoxicillin 40mg",
+      "priceRwf": 1100,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kanombe Wellness Pharmacy",
+      "branch": "Kanombe Wellness Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 500mg",
+      "priceRwf": 2500,
+      "inStock": true,
+      "quantity": 200,
+      "rx": false,
+      "pharmacy": "MedPlus Pharmacy",
+      "branch": "MedPlus Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 50mg",
+      "priceRwf": 1300,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kicukiro Heights Pharmacy",
+      "branch": "Kicukiro Heights Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 50mg",
+      "priceRwf": 1300,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Nyamirambo Care Pharmacy",
+      "branch": "Nyamirambo Care Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Amoxicillin 60mg",
+      "priceRwf": 1500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Gikondo Community Pharmacy",
+      "branch": "Gikondo Community Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Amoxicillin 60mg",
+      "priceRwf": 1500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Nyamirambo Care Pharmacy",
+      "branch": "Nyamirambo Care Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 70mg",
+      "priceRwf": 1700,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Amoxicillin 70mg",
+      "priceRwf": 1700,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Gikondo Community Pharmacy",
+      "branch": "Gikondo Community Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Amoxicillin 80mg",
+      "priceRwf": 1900,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Ibuprofen 100mg",
+      "priceRwf": 2300,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Ibuprofen 50mg",
+      "priceRwf": 1300,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kanombe Wellness Pharmacy",
+      "branch": "Kanombe Wellness Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Ibuprofen 60mg",
+      "priceRwf": 1500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kanombe Wellness Pharmacy",
+      "branch": "Kanombe Wellness Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Ibuprofen 60mg",
+      "priceRwf": 1500,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kicukiro Heights Pharmacy",
+      "branch": "Kicukiro Heights Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Ibuprofen 70mg",
+      "priceRwf": 1700,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Nyamirambo Care Pharmacy",
+      "branch": "Nyamirambo Care Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Ibuprofen 70mg",
+      "priceRwf": 1700,
+      "inStock": true,
+      "quantity": 150,
+      "rx": true,
+      "pharmacy": "Kicukiro Heights Pharmacy",
+      "branch": "Kicukiro Heights Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Ibuprofen 80mg",
+      "priceRwf": 1900,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Gikondo Community Pharmacy",
+      "branch": "Gikondo Community Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Ibuprofen 80mg",
+      "priceRwf": 1900,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Nyamirambo Care Pharmacy",
+      "branch": "Nyamirambo Care Pharmacy - Main Branch"
+    },
+    {
+      "medicine": "Ibuprofen 90mg",
+      "priceRwf": 2100,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Kacyiru Health Pharmacy",
+      "branch": "Kacyiru Health Pharmacy - Express Branch"
+    },
+    {
+      "medicine": "Ibuprofen 90mg",
+      "priceRwf": 2100,
+      "inStock": true,
+      "quantity": 150,
+      "rx": false,
+      "pharmacy": "Gikondo Community Pharmacy",
+      "branch": "Gikondo Community Pharmacy - Main Branch"
+    }
+  ],
+  "suggest": [
+    "Amlodipine 90mg",
+    "Amlodipine 100mg",
+    "Amoxicillin 30mg",
+    "Amoxicillin 40mg",
+    "Amoxicillin 50mg",
+    "Amoxicillin 60mg",
+    "Amoxicillin 70mg",
+    "Amoxicillin 80mg"
+  ],
+  "orders": [
+    {
+      "date": "2026-12-14",
+      "status": "READY_FOR_PICKUP",
+      "type": "PICKUP",
+      "pharmacy": "MedPlus Pharmacy",
+      "items": [
+        {
+          "medicine": "Amoxicillin 500mg",
+          "qty": 1,
+          "priceRwf": 2500
+        }
+      ],
+      "totalRwf": 5000,
+      "payment": "MTN_MOMO"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "ACCEPTED",
+      "type": "PICKUP",
+      "pharmacy": "MedPlus Pharmacy",
+      "items": [
+        {
+          "medicine": "Amoxicillin 500mg",
+          "qty": 1,
+          "priceRwf": 2500
+        }
+      ],
+      "totalRwf": 5000,
+      "payment": "CARD"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "COMPLETED",
+      "type": "PICKUP",
+      "pharmacy": "MedPlus Pharmacy",
+      "items": [
+        {
+          "medicine": "Amoxicillin 500mg",
+          "qty": 1,
+          "priceRwf": 2500
+        }
+      ],
+      "totalRwf": 5000,
+      "payment": "MTN_MOMO"
+    }
+  ]
+}

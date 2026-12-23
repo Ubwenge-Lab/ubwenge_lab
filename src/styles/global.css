@@ -218,9 +218,12 @@ a:hover { color: var(--green-press); }
 .people span { color: var(--muted); font-size: .875rem; }
 .person { display: flex; flex-direction: column; gap: 2px; }
 .avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid var(--gold); }
-.avatar--initials { display: grid; place-items: center; background: var(--green-wash); color: var(--green); font: 400 1.5rem var(--font-head); }
-.people .links { display: flex; gap: 16px; margin-top: 8px; font-size: .875rem; }
-.people .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.people .avatar--initials { display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #fffdf9, var(--green-wash) 70%); color: var(--green-press); font: 400 1.5rem/1 var(--font-head); letter-spacing: .04em;
+  box-shadow: 0 0 0 4px var(--cream-tile), 0 0 0 5px var(--sand-300); transition: box-shadow .3s ease, transform .3s ease; }
+.people .person:hover .avatar--initials, .people .person:focus-within .avatar--initials { box-shadow: 0 0 0 4px var(--cream-tile), 0 0 0 6px var(--gold); transform: rotate(-3deg); }
+.people .links { display: flex; gap: 8px; margin-top: 10px; }
+.people .links a.ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sand-300); color: var(--green); background: var(--cream); text-decoration: none; transition: border-color .2s, background-color .2s, color .2s; }
+.people .links a.ico:hover { border-color: var(--gold); background: var(--cream-tile); color: var(--green-press); }
 .link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .link-list a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-sm); border: 1px solid var(--sand-300); background: var(--cream); text-decoration: none; font-weight: 500; color: var(--ink); }
 .link-list a:hover { border-color: var(--green); color: var(--ink); }

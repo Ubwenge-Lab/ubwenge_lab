@@ -33,7 +33,7 @@ Known note: `npm audit` reports advisories in `svgo`'s dependency tree (pulled i
 | Privacy / terms links (draft pages in the E-Vuze web app) | `PRIVACY_URL`, `TERMS_URL` in `src/config/site.ts` |
 | Exact MOH/FDA wording | `REGULATORY_LINE` in `src/config/site.ts` |
 | Navigation | `NAV` in `src/config/site.ts` |
-| Team list (name, role; photo and contacts only if previously published) | `src/config/team.ts` (empty it to hide the section) |
+| Team list (name, role, initials, work email, LinkedIn; optional `github` left empty on purpose; no phone numbers) | `src/config/team.ts` (empty it to hide the section) |
 | **Logo (stand-in)** | `src/components/Logo.astro` is the only place the mark is drawn. Also regenerate `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png` with `npm run og` after editing the mark in `scripts/make-og.mjs`. |
 | Colours, type, spacing | CSS variables at the top of `src/styles/global.css` |
 | Site URL / base path | `astro.config.mjs` (env vars `SITE_URL`, `SITE_BASE`) |
@@ -60,13 +60,13 @@ Build with `SITE_URL=https://your-domain SITE_BASE=/` (set these as repository v
 ## Honesty rules (binding for all content)
 
 1. No invented metrics, user counts, projected numbers, launch dates, testimonials or partner names.
-2. Sample data is clearly fictional ("Sample Pharmacy A", "Sample Clinic") and phone UIs are labelled "Sample UI".
+2. Phone UIs show demo data from the E-Vuze test environment (`src/data/demo-snapshot.json`, refreshed by hand with `scripts/fetch-demo-snapshot.mjs`, never called from the site) and say so on the page.
 3. Status chips are only **Live / Beta / In development / Planned**, and match reality on the day. The patient app is **Beta**.
 4. Store buttons are "coming soon" placeholders, never fake links. No public testing URL.
 5. Regulatory wording is exactly: "Working towards Rwanda MOH and Rwanda FDA alignment". Never claim approval.
 6. Privacy policy and terms are **drafts** hosted in the E-Vuze web app; this repo contains no legal text.
 7. No contact form without a backend. Contact is a `mailto:` link until the owner adds a real form handler.
-8. Team: only people named in full on the previous site; name and role only.
+8. Team: only people named in full on the previous site. Work email and LinkedIn are published with the owner's approval (24 Dec 2026), sourced from the private repo's team.html. Never phone numbers.
 9. Any "AI" feature is listed as Planned until it exists.
 
 ## Motion and accessibility

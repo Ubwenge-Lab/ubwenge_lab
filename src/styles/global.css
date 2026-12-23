@@ -249,7 +249,6 @@ html.has-lenis { scroll-behavior: auto !important; }
 /* ---------- Motion: progressive; everything is visible without it ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-group(site-header) { animation-duration: 0s; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -257,6 +256,37 @@ html.has-lenis { scroll-behavior: auto !important; }
     .reveal { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
+/* ---------- Micro-interactions (all inside no-preference; nothing animates under reduced motion) ---------- */
+@keyframes view-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes view-out { to { opacity: 0; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color .15s, border-color .15s, transform .15s cubic-bezier(.2, .7, .2, 1), box-shadow .2s; }
+  .btn:active { transform: translateY(1px) scale(.985); box-shadow: none; }
+  a { transition: color .15s, text-decoration-color .15s; }
+  .nav-links a { transition: color .15s, border-color .2s; }
+  .nav-links a:not([aria-current='page']):hover { border-bottom-color: var(--gold-soft); }
+  .link-list a { transition: border-color .15s, transform .15s, background-color .15s; }
+  .link-list a:active { transform: scale(.99); }
+  .menu-btn { transition: background-color .15s, transform .12s; }
+  .menu-btn:active { transform: scale(.97); }
+  .card, .people li { transition: border-color .25s, box-shadow .25s; }
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 42, 34, .14); }
+    .btn--ghost:hover, .btn--gold:hover { box-shadow: 0 6px 16px rgba(176, 138, 62, .18); }
+    .card:hover, .people li:hover { border-color: var(--sand-300); box-shadow: var(--shadow); } /* no lift: they are not links */
+    .link-list a:hover { transform: translateY(-1px); background: var(--cream-tile); }
+  }
+  /* Page-to-page: old page fades out quickly, new one rises in (header stays put) */
+  ::view-transition-old(root) { animation: view-out .15s ease both; }
+  ::view-transition-new(root) { animation: view-in .3s cubic-bezier(.2, .7, .2, 1) both; }
+  /* Thin gold scroll-progress hairline on the header (CSS scroll timeline, no JS) */
+  @supports (animation-timeline: scroll()) {
+    .site-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0);
+      animation-name: progress; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); pointer-events: none; }
+  }
+}
+
 /* Hero entrance (CSS only, short so LCP is not delayed) + subtle phone parallax (transform only) */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -268,7 +298,7 @@ html.has-lenis { scroll-behavior: auto !important; }
   @keyframes drift { to { transform: translateY(-36px); } }
   @supports (animation-timeline: scroll()) {
     @media (min-width: 1024px) {
-      .hero .phone { animation: rise .8s cubic-bezier(.2, .7, .2, 1) .15s both, drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 600px; }
+      .hero .phone { animation-name: rise, drift; animation-duration: .8s, auto; animation-delay: .15s, 0s; animation-timing-function: cubic-bezier(.2, .7, .2, 1), linear; animation-fill-mode: both, both; animation-timeline: auto, scroll(root); animation-range: normal, 0 600px; }
     }
   }
 }

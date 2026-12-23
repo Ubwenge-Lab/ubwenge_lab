@@ -33,7 +33,7 @@ Known note: `npm audit` reports advisories in `svgo`'s dependency tree (pulled i
 | Privacy / terms links (draft pages in the E-Vuze web app) | `PRIVACY_URL`, `TERMS_URL` in `src/config/site.ts` |
 | Exact MOH/FDA wording | `REGULATORY_LINE` in `src/config/site.ts` |
 | Navigation | `NAV` in `src/config/site.ts` |
-| Team list (name and role only) | `src/config/team.ts` (empty it to hide the section) |
+| Team list (name, role; photo and contacts only if previously published) | `src/config/team.ts` (empty it to hide the section) |
 | **Logo (stand-in)** | `src/components/Logo.astro` is the only place the mark is drawn. Also regenerate `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png` with `npm run og` after editing the mark in `scripts/make-og.mjs`. |
 | Colours, type, spacing | CSS variables at the top of `src/styles/global.css` |
 | Site URL / base path | `astro.config.mjs` (env vars `SITE_URL`, `SITE_BASE`) |

@@ -212,10 +212,15 @@ a:hover { color: var(--green-press); }
 .page-hero h1 { max-width: 20ch; margin-bottom: 20px; }
 .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 @media (min-width: 600px) { .people { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .people { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(3, 1fr); } }
 .people li { padding: 16px; background: var(--cream-tile); border: 1px solid var(--sand-200); border-radius: var(--radius-sm); }
 .people strong { display: block; font: 400 1.0625rem var(--font-head); }
 .people span { color: var(--muted); font-size: .875rem; }
+.person { display: flex; flex-direction: column; gap: 2px; }
+.avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid var(--gold); }
+.avatar--initials { display: grid; place-items: center; background: var(--green-wash); color: var(--green); font: 400 1.5rem var(--font-head); }
+.people .links { display: flex; gap: 16px; margin-top: 8px; font-size: .875rem; }
+.people .links a { display: inline-flex; align-items: center; min-height: 44px; }
 .link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .link-list a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-sm); border: 1px solid var(--sand-300); background: var(--cream); text-decoration: none; font-weight: 500; color: var(--ink); }
 .link-list a:hover { border-color: var(--green); color: var(--ink); }
@@ -250,7 +255,8 @@ html.has-lenis { scroll-behavior: auto !important; }
 @view-transition { navigation: auto; }
 ::view-transition-group(site-header) { animation-duration: 0s; }
 
-@keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* Text must never be mid-fade (contrast): reveal with a clip wipe + rise, opacity stays 1. */
+@keyframes reveal { from { clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { clip-path: inset(-48px); transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 35%; }

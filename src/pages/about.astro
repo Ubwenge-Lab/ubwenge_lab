@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { TEAM } from '../config/team';
+import { Picture } from 'astro:assets';
+import { TEAM, initials } from '../config/team';
 import { LOCATION, mailto, url } from '../config/site';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 const pillars = [
   ['Mission', 'Advance healthcare access', 'To advance healthcare access through technology that connects patients, healthcare providers and pharmacies.'],
   ['Vision', 'Healthcare within reach', 'A future where people across Africa can reach quality healthcare through connected digital infrastructure.'],
@@ -51,7 +53,23 @@ const barriers = [
   {TEAM.length > 0 && (
     <section class="section" aria-labelledby="team-h"><div class="wrap stack" style="gap:32px">
       <div class="reveal"><span class="eyebrow">Team</span><h2 id="team-h">The people behind Ubwenge Lab</h2></div>
-      <ul class="people">{TEAM.map((p) => <li class="reveal"><strong>{p.name}</strong><span>{p.role}</span></li>)}</ul>
+      <ul class="people">{TEAM.map((p) => {
+        const img = p.photo ? photos[`../assets/team/${p.photo}`]?.default : undefined;
+        return (
+          <li class="reveal person">
+            {img
+              ? <Picture class="avatar" src={img} alt={p.name} width={160} height={160} widths={[160, 320]} sizes="80px" formats={['avif', 'webp']} loading="lazy" style={`object-position:${p.focus ?? '50% 25%'}`} />
+              : <span class="avatar avatar--initials" aria-hidden="true">{initials(p.name)}</span>}
+            <strong>{p.name}</strong><span>{p.role}</span>
+            {(p.email || p.linkedin) && (
+              <span class="links">
+                {p.email && <a href={`mailto:${p.email}`} aria-label={`Email ${p.name}`}>Email</a>}
+                {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}>LinkedIn</a>}
+              </span>
+            )}
+          </li>
+        );
+      })}</ul>
     </div></section>
   )}
 

@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 
 let lenis: Lenis | null = null;
 let raf = 0;
+let shader: typeof import('./hero-shader') | null = null;
 let scene: typeof import('./scene') | null = null;
 let onClick: ((e: MouseEvent) => void) | null = null;
 
@@ -49,6 +50,13 @@ export function start() {
   };
   document.addEventListener('click', onClick);
 
+  // Home-only hero backdrop (OGL shader; own chunk; skipped on Save-Data / no WebGL).
+  const hero = document.querySelector<HTMLElement>('[data-hero-bg]');
+  if (hero) {
+    const l = lenis;
+    import('./hero-shader').then((m) => { if (lenis === l) { shader = m; m.startHeroShader(hero); } });
+  }
+
   // Home-only pinned scene (separate chunk: GSAP + ScrollTrigger load only where used).
   if (document.querySelector('[data-scene]')) {
     const l = lenis;
@@ -59,6 +67,7 @@ export function start() {
 export function stop() {
   if (!lenis) return;
   scene?.stopScene(); scene = null;
+  shader?.stopHeroShader(); shader = null;
   cancelAnimationFrame(raf);
   if (onClick) document.removeEventListener('click', onClick);
   onClick = null;

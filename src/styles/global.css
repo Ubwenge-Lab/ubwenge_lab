@@ -154,6 +154,12 @@ a:hover { color: var(--green-press); }
 .pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .hero .lede { margin-bottom: 32px; }
 
+/* Hero backdrop canvas (added by JS on desktop). The CSS gradient on .section--wash stays as the fallback. */
+.hero { overflow: clip; isolation: isolate; }
+.hero > .wrap { position: relative; z-index: 1; }
+.hero-shader { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.hero-shader.is-on { opacity: 1; }
+
 /* phone-card: real HTML/CSS UI, not a photo */
 .phone { width: 100%; max-width: 340px; margin-inline: auto; background: var(--cream-tile); border: 1px solid var(--sand-300); border-radius: 28px; padding: 16px; box-shadow: var(--shadow), 0 0 0 6px rgba(176, 138, 62, .08); }
 .phone-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 12px; border-bottom: 1px solid var(--sand-200); font: 400 1rem var(--font-head); }
@@ -249,6 +255,21 @@ html.has-lenis { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+/* Hero entrance (CSS only, short so LCP is not delayed) + subtle phone parallax (transform only) */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .wrap > div:first-child > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero .wrap > div:first-child > :nth-child(2) { animation-delay: .06s; }
+  .hero .wrap > div:first-child > :nth-child(3) { animation-delay: .12s; }
+  .hero .wrap > div:first-child > :nth-child(4) { animation-delay: .18s; }
+  .hero .phone { animation: rise .8s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  @keyframes drift { to { transform: translateY(-36px); } }
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 1024px) {
+      .hero .phone { animation: rise .8s cubic-bezier(.2, .7, .2, 1) .15s both, drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 600px; }
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { TEAM } from '../config/team';
+import { LOCATION, mailto, url } from '../config/site';
+const pillars = [
+  ['Mission', 'Advance healthcare access', 'To advance healthcare access through technology that connects patients, healthcare providers and pharmacies.'],
+  ['Vision', 'Healthcare within reach', 'A future where people across Africa can reach quality healthcare through connected digital infrastructure.'],
+  ['Approach', 'Long-term platforms, not patches', 'We build platforms meant to last, designed for sustainability and real-world conditions.'],
+];
+const values = [
+  ['Impact-driven', 'Every decision starts from one question: does this improve a patient\u2019s day?'],
+  ['Useful technology', 'We use new technology only when it solves a real problem. Patient wellbeing is the goal.'],
+  ['Collaboration', 'We work with healthcare providers and patients to build what communities actually need.'],
+  ['Built to last', 'We build systems designed to last, rather than short-lived projects that fade when funding does.'],
+];
+const barriers = [
+  ['Long waits', 'Patients can wait hours for appointments and consultations.'],
+  ['Fragmented systems', 'Hospitals, pharmacies and clinics often work in silos.'],
+  ['Finding medicine', 'Finding a medicine can mean visiting several pharmacies.'],
+  ['Information gaps', 'It is hard to know when you need a hospital and when a pharmacy will do.'],
+];
+---
+<Base title="About" description="Ubwenge Lab is a technology company founded in Rwanda, building healthcare access tools. Our mission, approach, values and the people behind E-Vuze.">
+  <section class="page-hero section--wash"><div class="wrap">
+    <span class="eyebrow">About Ubwenge Lab</span>
+    <h1>A lab built for smarter healthcare access in Africa.</h1>
+    <p class="lede">Ubwenge Lab is a technology company founded in Rwanda and based in {LOCATION}. We build E-Vuze, and we design for the real conditions of local healthcare: distance, queues and fragmented records.</p>
+  </div></section>
+
+  <section class="section" aria-labelledby="pillars-h"><div class="wrap stack" style="gap:40px">
+    <div class="reveal"><span class="eyebrow">Our pillars</span><h2 id="pillars-h">Mission, vision and approach</h2></div>
+    <div class="grid grid--3">
+      {pillars.map(([k, t, d], i) => <article class="card reveal"><span class="num" aria-hidden="true">0{i + 1}</span><p class="kicker-sm" style="margin-top:12px">{k}</p><h3>{t}</h3><p class="muted">{d}</p></article>)}
+    </div>
+  </div></section>
+
+  <section class="section section--sand" aria-labelledby="values-h"><div class="wrap stack" style="gap:40px">
+    <div class="reveal"><span class="eyebrow">Our values</span><h2 id="values-h">What drives us</h2></div>
+    <div class="grid grid--4">
+      {values.map(([t, d]) => <article class="card reveal"><h3>{t}</h3><p class="muted">{d}</p></article>)}
+    </div>
+  </div></section>
+
+  <section class="section section--dark" aria-labelledby="why-h"><div class="wrap stack" style="gap:40px">
+    <div class="reveal"><span class="eyebrow">Why healthcare</span><h2 id="why-h">The barriers we are working on</h2></div>
+    <div class="grid grid--4">
+      {barriers.map(([t, d]) => <div class="reveal"><h3>{t}</h3><p class="muted" style="margin-top:8px">{d}</p></div>)}
+    </div>
+  </div></section>
+
+  {TEAM.length > 0 && (
+    <section class="section" aria-labelledby="team-h"><div class="wrap stack" style="gap:32px">
+      <div class="reveal"><span class="eyebrow">Team</span><h2 id="team-h">The people behind Ubwenge Lab</h2></div>
+      <ul class="people">{TEAM.map((p) => <li class="reveal"><strong>{p.name}</strong><span>{p.role}</span></li>)}</ul>
+    </div></section>
+  )}
+
+  <section class="section section--sand"><div class="wrap grid grid--2">
+    <h2>Want to work with us?</h2>
+    <div class="btn-row"><a class="btn" href={mailto('Working with Ubwenge Lab')}>Write to us</a><a class="btn btn--ghost" href={url('e-vuze/')}>See E-Vuze</a></div>
+  </div></section>
+</Base>

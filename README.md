@@ -1,0 +1,76 @@
+# Ubwenge Lab website
+
+Static marketing site for **Ubwenge Lab** (the organisation) and **E-Vuze** (the product). Built with [Astro](https://astro.build), deployed to GitHub Pages. Ships no framework JavaScript (the only script is a ~650-byte inline mobile-menu toggle).
+
+## Run and build
+
+```bash
+npm ci
+npm run dev        # http://localhost:4321/ubwenge_lab/
+npm run check      # astro check, TypeScript strict
+npm run build      # static output in dist/
+npm run preview    # serve dist/ locally
+npm run og         # regenerate public/og.png, favicon.svg, apple-touch-icon.png
+```
+
+Needs Node 20.19 or newer (CI uses 22).
+
+## Stack decision record
+
+**Chosen: Astro (static output).** Pages are `.astro` components compiled to plain HTML and CSS, so the default cost is near-zero JavaScript. Layout, header, footer and sample-UI pieces are shared components. When the later phases need motion (GSAP/Lenis, a small shader), each can be an *island* loaded only where used, only when motion is allowed. It deploys to GitHub Pages for free via Actions.
+
+**Rejected:**
+- **Next.js:** heavier runtime and build, built for apps and shared client/server code that this site does not have.
+- **Plain HTML (the previous site):** no components, so every page repeated its own header, footer and inline CSS; no build step for images, fonts or sitemap.
+
+Known note: `npm audit` reports advisories in `svgo`'s dependency tree (pulled in by Astro for build-time SVG handling). It does not ship to visitors. Re-check when upgrading Astro.
+
+## Where to change things
+
+| What | Where |
+| --- | --- |
+| **Contact email** (every "Write to us" and "Request beta" link) | `CONTACT_EMAIL` in `src/config/site.ts`. One constant. |
+| Privacy / terms links (draft pages in the E-Vuze web app) | `PRIVACY_URL`, `TERMS_URL` in `src/config/site.ts` |
+| Exact MOH/FDA wording | `REGULATORY_LINE` in `src/config/site.ts` |
+| Navigation | `NAV` in `src/config/site.ts` |
+| Team list (name and role only) | `src/config/team.ts` (empty it to hide the section) |
+| **Logo (stand-in)** | `src/components/Logo.astro` is the only place the mark is drawn. Also regenerate `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png` with `npm run og` after editing the mark in `scripts/make-og.mjs`. |
+| Colours, type, spacing | CSS variables at the top of `src/styles/global.css` |
+| Site URL / base path | `astro.config.mjs` (env vars `SITE_URL`, `SITE_BASE`) |
+
+The logo is a **stand-in** (leaf with a cross cut out) copied from the E-Vuze mobile app's brand assets. Replace it when the final logo exists.
+
+### Palette tokens (60 / 30 / 10)
+
+- ~60% cream and sand: `--cream #FBF8F3`, `--cream-tile #FFFDF9`, `--sand-100/200/300`
+- ~30% green: `--green #1F5D4C` (action), `--green-press #17463A`, `--green-wash #EAF2EE`, `--forest #0F2A22` (dark sections)
+- ~10% accent: `--gold #B08A3E` (hairlines, numerals of 24px and up, icons; **never body text**), `--gold-ink #7A5C1E` (gold that may be used for small text), `--terracotta #B4552D` (warnings and "not in stock" only)
+- No blue, indigo, purple or pink anywhere.
+
+Fonts: Fraunces (headings) and Inter (body), self-hosted from `@fontsource-variable/*`, Latin subset, `font-display: swap`, both preloaded.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on push to `main` and on manual run. **The owner must switch the repo's Pages source to "GitHub Actions"** (Settings, Pages) before the first deploy. `ci.yml` runs `astro check` and the build on pull requests.
+
+### Custom domain
+
+Build with `SITE_URL=https://your-domain SITE_BASE=/` (set these as repository variables or edit the defaults in `astro.config.mjs`), and add a `public/CNAME` file containing the domain. Canonical URLs, sitemap and robots.txt follow automatically.
+
+## Honesty rules (binding for all content)
+
+1. No invented metrics, user counts, projected numbers, launch dates, testimonials or partner names.
+2. Sample data is clearly fictional ("Sample Pharmacy A", "Sample Clinic") and phone UIs are labelled "Sample UI".
+3. Status chips are only **Live / Beta / In development / Planned**, and match reality on the day. The patient app is **Beta**.
+4. Store buttons are "coming soon" placeholders, never fake links. No public testing URL.
+5. Regulatory wording is exactly: "Working towards Rwanda MOH and Rwanda FDA alignment". Never claim approval.
+6. Privacy policy and terms are **drafts** hosted in the E-Vuze web app; this repo contains no legal text.
+7. No contact form without a backend. Contact is a `mailto:` link until the owner adds a real form handler.
+8. Team: only people named in full on the previous site; name and role only.
+9. Any "AI" feature is listed as Planned until it exists.
+
+## Motion and accessibility
+
+- Scroll reveals use CSS `animation-timeline: view()` inside `@supports` and `prefers-reduced-motion: no-preference`. Without support, content is simply visible.
+- Page-to-page cross-fade uses `@view-transition { navigation: auto }` (no JS) and is switched off for reduced motion.
+- Skip link, visible focus rings, 44px minimum targets, one `h1` per page.

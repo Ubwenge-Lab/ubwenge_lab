@@ -1,6 +1,6 @@
 # Ubwenge Lab website
 
-Static marketing site for **Ubwenge Lab** (the organisation) and **E-Vuze** (the product). Built with [Astro](https://astro.build), deployed to GitHub Pages. Ships no framework JavaScript (the only script is a ~650-byte inline mobile-menu toggle).
+Static marketing site for **Ubwenge Lab** (the organisation) and **E-Vuze** (the product). Built with [Astro](https://astro.build), deployed to GitHub Pages. Ships no framework JavaScript. Scripts: a ~650-byte inline mobile-menu toggle, and a ~1 KB gate that loads the optional desktop motion layer (below) only when motion is allowed.
 
 ## Run and build
 
@@ -74,3 +74,13 @@ Build with `SITE_URL=https://your-domain SITE_BASE=/` (set these as repository v
 - Scroll reveals use CSS `animation-timeline: view()` inside `@supports` and `prefers-reduced-motion: no-preference`. Without support, content is simply visible.
 - Page-to-page cross-fade uses `@view-transition { navigation: auto }` (no JS) and is switched off for reduced motion.
 - Skip link, visible focus rings, 44px minimum targets, one `h1` per page.
+
+## Motion layer (optional, desktop only)
+
+Libraries (all free, versions pinned in `package.json`): **Lenis** (smooth scroll, ~7 KB gz). Later PRs add GSAP + ScrollTrigger for the pinned "Find medicine" scene.
+
+- Loaded by `src/scripts/motion-gate.ts` (about 1 KB gz) after the `load` event and an idle callback, and only when **all** of these match: `prefers-reduced-motion: no-preference`, `pointer: fine`, viewport >= 1024 px. It re-checks when the window is resized or the OS setting changes. Phones, tablets and reduced-motion users never download it.
+- Lenis only smooths wheel scrolling. It never touches touch input (`syncTouch: false`). Keyboard (PageDown, Space, Home/End, Tab) and find-in-page stay native. Same-page `#anchor` links are scrolled with the 88 px header offset (`HEADER_OFFSET` in `src/scripts/motion.ts`, same value as `scroll-padding-top` in `global.css`) and move focus to the target.
+- Page-to-page navigation uses CSS cross-document view transitions (full page loads), so the layer re-initialises on each page and there is no `astro:after-swap` handling to maintain.
+- **How to disable it entirely:** delete the line `<script>import '../scripts/motion-gate';</script>` in `src/layouts/Base.astro`. The site is fully usable without it.
+- Licence note: GSAP (added in a later PR) is under the GSAP "Standard 'No Charge'" licence, free for commercial use as long as end users are not charged a fee to use the product.

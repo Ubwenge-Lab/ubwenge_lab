@@ -49,5 +49,6 @@ const fontCss = `
     <Header current={new URL(Astro.url.pathname, 'http://x').pathname} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    <script>import '../scripts/motion-gate';</script>
   </body>
 </html>

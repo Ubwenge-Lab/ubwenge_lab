@@ -92,3 +92,17 @@ Libraries (all free, versions pinned in `package.json`): **Lenis** (smooth scrol
 **Micro-interactions (CSS only, no JS).** Button hover lift and press states, nav underline hover, a thin gold scroll-progress hairline under the header (`animation-timeline: scroll(root)` behind `@supports`), and a page-to-page view transition (old page fades out, new one rises in; header stays put). Cards only change border/shadow on hover because they are not links. Everything sits inside `prefers-reduced-motion: no-preference`; under `reduce` nothing animates or transitions.
 
 Gotcha: the CSS minifier folds `animation-timeline` into the `animation` shorthand, which Chrome then ignores. Scroll/view-timeline animations in `global.css` therefore use longhand properties (`animation-name`, `animation-timing-function`, ...) on purpose. Check `dist/` output if you change them.
+
+## Style and motion level-up (PR 2)
+
+`src/styles/motion.css` holds the new layer; `src/scripts/fx.ts` the pointer polish. All motion is inside `prefers-reduced-motion: no-preference`; scroll-driven parts sit in `@supports (animation-timeline: view())`. Text never animates opacity (only transform and clip-path), so contrast checks never see a half-faded state.
+
+- **Chapters:** forest sections (`.chapter`) open from a rounded card to full bleed (clip-path on a view timeline) and have curved edges. Faint gold rings parallax behind them.
+- **Kinetic hero:** the h1 is split into word masks at build time; words rise out of their masks.
+- **Route draw:** the problem route is a `pathLength=1` stroke drawn by a view timeline; stops 2 and 3 pop in order.
+- **Sticky deck:** Safe records / Hospitals / Pharmacies are plain `position: sticky` cards (desktop >= 900 px) that recede via named view timelines (`timeline-scope`). Stacked normally on mobile and under reduced motion.
+- **Status ticker:** honest status chips scroll in a CSS marquee with a Pause button; static wrapped list under reduced motion.
+- **Desktop fine pointer only (JS, ~1.3 KB gz):** cursor glow, magnetic buttons, phone tilt with moving highlight, chapter index dots.
+- **Lenis:** lerp 0.085; keyboard scrolling and `window.scrollTo/scrollBy` are routed through Lenis, which fixes the snap-back about 1.5 s after a wheel scroll. Anchor jumps use distance-based easeOutExpo.
+- **Page transition:** new page wipes up from the bottom edge (CSS view transition).
+- Remove everything: delete the `motion.css` import in `Base.astro`; the pointer polish goes with the motion layer.

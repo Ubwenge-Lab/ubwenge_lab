@@ -234,15 +234,15 @@ a:hover { color: var(--green-press); }
 .scene-on .step .num { color: var(--sand-300); transition: color .4s ease; }
 .scene-on .step[data-active] .num, .scene-on:not(.scene-live) .step:first-child .num { color: var(--gold); }
 /* before the script marks a screen, show screen 1 */
-.scene-on:not(.scene-live) .screen[data-screen='0'] { opacity: 1; transform: none; }
+.scene-on:not(.scene-live) .screen[data-screen='0'] { visibility: visible; clip-path: inset(-20px); transform: none; }
 .scene-on .step.reveal { animation: none; }
 .scene-on .step-card { display: none; }
 .scene-on .step:nth-child(even) .step-copy { order: 0; }
 .scene-on .find-phone { display: block; position: sticky; top: max(104px, calc(50vh - 300px)); height: 600px; }
 .phone--scene { height: 100%; display: flex; flex-direction: column; max-width: 380px; }
 .screens { position: relative; flex: 1; margin-top: 16px; }
-.screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
-.screen[data-on] { opacity: 1; transform: none; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; visibility: hidden; clip-path: inset(0 0 100% 0); transform: translateY(14px); pointer-events: none; transition: clip-path .45s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s; } /* no opacity: text is never mid-fade (contrast) */
+.screen[data-on] { visibility: visible; clip-path: inset(-20px); transform: none; transition-delay: 0s; }
 .scene-bar { height: 3px; border-radius: 3px; background: var(--sand-200); overflow: hidden; }
 .scene-bar span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
 

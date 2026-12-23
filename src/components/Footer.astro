@@ -1,12 +1,12 @@
 ---
-import Logo from './Logo.astro';
+import OrgMark from './OrgMark.astro';
 import { LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, mailto, url, REGULATORY_LINE } from '../config/site';
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="grid grid--4">
       <div class="stack" style="gap:12px">
-        <span class="footer-brand"><Logo tile="light" /> {ORG_NAME}</span>
+        <span class="footer-brand"><OrgMark size={34} /> {ORG_NAME}</span>
         <p class="footer-note">Building E-Vuze for calmer healthcare access in Rwanda.</p>
         <p class="footer-note">{REGULATORY_LINE}.</p>
       </div>

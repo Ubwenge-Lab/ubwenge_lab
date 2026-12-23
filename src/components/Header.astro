@@ -1,5 +1,5 @@
 ---
-import Logo from './Logo.astro';
+import OrgMark from './OrgMark.astro';
 import { NAV, ORG_NAME, mailto, url } from '../config/site';
 interface Props { current: string; }
 const { current } = Astro.props;
@@ -8,7 +8,7 @@ const beta = mailto('E-Vuze beta access request');
 ---
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={url()}><Logo /><span>{ORG_NAME}</span></a>
+    <a class="brand" href={url()}><OrgMark size={34} /><span>{ORG_NAME}</span></a>
     <nav class="nav-links" aria-label="Primary">
       {items.map((n) => <a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
     </nav>

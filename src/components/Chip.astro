@@ -1,0 +1,7 @@
+---
+export type Status = 'Live' | 'Beta' | 'In development' | 'Planned';
+interface Props { status: Status; }
+const { status } = Astro.props;
+const cls = { Live: 'live', Beta: 'beta', 'In development': 'dev', Planned: 'planned' }[status];
+---
+<span class={`chip chip--${cls}`}>{status}</span>

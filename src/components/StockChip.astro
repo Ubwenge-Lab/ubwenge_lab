@@ -1,0 +1,6 @@
+---
+interface Props { kind: 'in' | 'out' | 'low'; }
+const { kind } = Astro.props;
+const label = { in: 'In stock', out: 'Not in stock', low: 'Low stock' }[kind];
+---
+<span class={`chip chip--${kind === 'in' ? 'stock' : 'out'}`}>{label}</span>

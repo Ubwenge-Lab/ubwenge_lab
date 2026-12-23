@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, mailto, url, REGULATORY_LINE } from '../config/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid grid--4">
+      <div class="stack" style="gap:12px">
+        <span class="footer-brand"><Logo tile="light" /> {ORG_NAME}</span>
+        <p class="footer-note">Building E-Vuze for calmer healthcare access in Rwanda.</p>
+        <p class="footer-note">{REGULATORY_LINE}.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul><li><a href={url('e-vuze/')}>E-Vuze</a></li><li><a href={url('e-vuze/#find-medicine')}>Find medicine</a></li></ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul><li><a href={url('about/')}>About</a></li><li><a href={url('contact/')}>Contact</a></li><li><a href={mailto()}>Write to us</a></li></ul>
+      </div>
+      <div>
+        <h2>Legal (drafts)</h2>
+        <ul>
+          <li><a href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">Privacy policy (draft)</a></li>
+          <li><a href={TERMS_URL} rel="noopener noreferrer" target="_blank">Terms (draft)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine"><span>{LOCATION}</span><span>© 2026 {ORG_NAME}</span></div>
+  </div>
+</footer>

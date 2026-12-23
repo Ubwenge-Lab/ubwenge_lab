@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Chip from '../components/Chip.astro';
 import StockChip from '../components/StockChip.astro';
+import FindPhone from '../components/FindPhone.astro';
 import PhoneCard from '../components/PhoneCard.astro';
 import SearchIcon from '../components/SearchIcon.astro';
 import { PRIVACY_URL, REGULATORY_LINE, mailto, url } from '../config/site';
@@ -48,6 +49,7 @@ import { PRIVACY_URL, REGULATORY_LINE, mailto, url } from '../config/site';
   <section class="section" id="find-medicine" aria-labelledby="find-h">
     <div class="wrap stack" style="gap:48px">
       <div class="reveal"><span class="eyebrow">Find medicine</span><h2 id="find-h">Three calm steps to the right pharmacy.</h2></div>
+      <div class="find" data-scene="find">
       <ol class="steps">
         <li class="step reveal">
           <div class="step-copy"><span class="num" aria-hidden="true">1</span><h3>Search</h3><Chip status="Beta" /><p>Type the medicine name from your prescription to see which pharmacies carry it.</p></div>
@@ -62,6 +64,8 @@ import { PRIVACY_URL, REGULATORY_LINE, mailto, url } from '../config/site';
           <div class="step-card" aria-hidden="true"><span class="label">Step 3 · Open the pharmacy</span><h3>Sample Pharmacy A</h3><small class="muted">Hours: placeholder · Kigali</small><div class="btn-fake">Reserve for pickup (in development)</div></div>
         </li>
       </ol>
+      <FindPhone />
+      </div>
     </div>
   </section>
 

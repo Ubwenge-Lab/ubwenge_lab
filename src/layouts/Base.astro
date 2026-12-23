@@ -43,6 +43,11 @@ const fontCss = `
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
+    <script is:inline>
+      // Pre-paint: same condition as src/scripts/motion-gate.ts. Lets the pinned "Find medicine"
+      // layout apply before first paint (no layout shift). The gate removes it again on failure.
+      if (matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 1024px)').matches) document.documentElement.classList.add('scene-on');
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

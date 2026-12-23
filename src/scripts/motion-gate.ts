@@ -10,16 +10,24 @@ const mql = window.matchMedia(
 let layer: typeof import('./motion') | null = null;
 let loading = false;
 
+const root = document.documentElement;
+
 async function sync() {
   if (mql.matches) {
+    root.classList.add('scene-on'); // also set pre-paint by an inline script in Base.astro
     if (!layer && !loading) {
       loading = true;
-      layer = await import('./motion');
+      try {
+        layer = await import('./motion');
+      } catch {
+        root.classList.remove('scene-on'); // offline / blocked: fall back to the stacked rows
+      }
       loading = false;
     }
     if (mql.matches) layer?.start();
   } else {
     layer?.stop();
+    root.classList.remove('scene-on');
   }
 }
 

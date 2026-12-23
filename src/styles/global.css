@@ -214,6 +214,27 @@ a:hover { color: var(--green-press); }
 .link-list a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-sm); border: 1px solid var(--sand-300); background: var(--cream); text-decoration: none; font-weight: 500; color: var(--ink); }
 .link-list a:hover { border-color: var(--green); color: var(--ink); }
 
+/* Pinned "Find medicine" scene. Everything below applies ONLY when JS adds html.scene-on
+   (desktop, fine pointer, motion allowed). Otherwise: the 3 stacked rows above. */
+.find-phone { display: none; }
+.scene-on .find { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; }
+.scene-on .steps { gap: 0; }
+.scene-on .step { display: flex; align-items: center; min-height: 72vh; }
+.scene-on .step .num { color: var(--sand-300); transition: color .4s ease; }
+.scene-on .step[data-active] .num, .scene-on:not(.scene-live) .step:first-child .num { color: var(--gold); }
+/* before the script marks a screen, show screen 1 */
+.scene-on:not(.scene-live) .screen[data-screen='0'] { opacity: 1; transform: none; }
+.scene-on .step.reveal { animation: none; }
+.scene-on .step-card { display: none; }
+.scene-on .step:nth-child(even) .step-copy { order: 0; }
+.scene-on .find-phone { display: block; position: sticky; top: max(104px, calc(50vh - 300px)); height: 600px; }
+.phone--scene { height: 100%; display: flex; flex-direction: column; max-width: 380px; }
+.screens { position: relative; flex: 1; margin-top: 16px; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.screen[data-on] { opacity: 1; transform: none; }
+.scene-bar { height: 3px; border-radius: 3px; background: var(--sand-200); overflow: hidden; }
+.scene-bar span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+
 /* Lenis (only present when the motion layer is active) */
 html.has-lenis.lenis, html.has-lenis.lenis body { height: auto; }
 html.has-lenis { scroll-behavior: auto !important; }

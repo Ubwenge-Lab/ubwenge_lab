@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 
 let lenis: Lenis | null = null;
 let raf = 0;
+let scene: typeof import('./scene') | null = null;
 let onClick: ((e: MouseEvent) => void) | null = null;
 
 const HEADER_OFFSET = 88; // keep in sync with html { scroll-padding-top } in global.css
@@ -47,10 +48,17 @@ export function start() {
     });
   };
   document.addEventListener('click', onClick);
+
+  // Home-only pinned scene (separate chunk: GSAP + ScrollTrigger load only where used).
+  if (document.querySelector('[data-scene]')) {
+    const l = lenis;
+    import('./scene').then((m) => { if (lenis === l) { scene = m; m.startScene(l); } });
+  }
 }
 
 export function stop() {
   if (!lenis) return;
+  scene?.stopScene(); scene = null;
   cancelAnimationFrame(raf);
   if (onClick) document.removeEventListener('click', onClick);
   onClick = null;

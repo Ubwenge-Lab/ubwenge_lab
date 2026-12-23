@@ -1,0 +1,32 @@
+---
+// Sticky phone for the pinned "Find medicine" scene. Decorative duplicate of the
+// three step cards (which stay in the DOM for no-JS / mobile / reduced motion).
+// Hidden by default; global.css shows it only under html.scene-on (added by JS).
+import Logo from './Logo.astro';
+import SearchIcon from './SearchIcon.astro';
+import StockChip from './StockChip.astro';
+import Chip from './Chip.astro';
+---
+<div class="find-phone" aria-hidden="true">
+  <div class="phone phone--scene">
+    <div class="phone-head"><span><Logo size={20} tile="none" /> E-Vuze</span><small>Sample UI</small></div>
+    <div class="screens">
+      <div class="screen" data-screen="0">
+        <div class="search"><SearchIcon /> Amoxicillin 500 mg</div>
+        <div class="result"><small>Recent: Paracetamol 500 mg · Ibuprofen 400 mg</small></div>
+      </div>
+      <div class="screen" data-screen="1">
+        <div class="search"><SearchIcon /> Amoxicillin 500 mg</div>
+        <div class="result"><div><strong>Sample Pharmacy A</strong><small>Kigali · placeholder distance</small></div><StockChip kind="in" /></div>
+        <div class="result"><div><strong>Sample Pharmacy B</strong><small>Kigali · placeholder distance</small></div><StockChip kind="out" /></div>
+      </div>
+      <div class="screen" data-screen="2">
+        <div class="result"><div><strong>Sample Pharmacy A</strong><small>Kigali · placeholder distance</small></div><StockChip kind="in" /></div>
+        <small class="muted">Hours: placeholder</small>
+        <div class="btn-fake">Reserve for pickup</div>
+        <div><Chip status="In development" /></div>
+      </div>
+    </div>
+    <div class="scene-bar"><span data-bar></span></div>
+  </div>
+</div>

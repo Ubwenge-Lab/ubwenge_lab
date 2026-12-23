@@ -77,10 +77,12 @@ Build with `SITE_URL=https://your-domain SITE_BASE=/` (set these as repository v
 
 ## Motion layer (optional, desktop only)
 
-Libraries (all free, versions pinned in `package.json`): **Lenis** (smooth scroll, ~7 KB gz). Later PRs add GSAP + ScrollTrigger for the pinned "Find medicine" scene.
+Libraries (all free, versions pinned in `package.json`): **Lenis** (smooth scroll, ~7 KB gz) and **GSAP + ScrollTrigger** (~44 KB gz, home page only, own chunk `scene`). Measured JS on Home with the layer on: ~53 KB gz in total (budget: 200 KB). Without the layer: ~1.6 KB.
+
+**Pinned "Find medicine" scene (Home, desktop only).** Markup always contains the three stacked step rows (`.steps`) plus a hidden sticky phone (`FindPhone.astro`). When the same condition as above matches, an inline script sets `html.scene-on` before first paint (so there is no layout shift) and the CSS switches to a two-column layout with a CSS `position: sticky` phone. ScrollTrigger only reports which step is centred and swaps the phone screen (sample data only; step 3 carries the "In development" chip) and drives a gold progress hairline; it does not pin or add spacer elements, so the page keeps native scroll and keyboard users are never trapped. Without JS, on touch/mobile, or with reduced motion the section reads as the three stacked rows. If the motion chunk fails to load, the gate removes `scene-on` again.
 
 - Loaded by `src/scripts/motion-gate.ts` (about 1 KB gz) after the `load` event and an idle callback, and only when **all** of these match: `prefers-reduced-motion: no-preference`, `pointer: fine`, viewport >= 1024 px. It re-checks when the window is resized or the OS setting changes. Phones, tablets and reduced-motion users never download it.
 - Lenis only smooths wheel scrolling. It never touches touch input (`syncTouch: false`). Keyboard (PageDown, Space, Home/End, Tab) and find-in-page stay native. Same-page `#anchor` links are scrolled with the 88 px header offset (`HEADER_OFFSET` in `src/scripts/motion.ts`, same value as `scroll-padding-top` in `global.css`) and move focus to the target.
 - Page-to-page navigation uses CSS cross-document view transitions (full page loads), so the layer re-initialises on each page and there is no `astro:after-swap` handling to maintain.
-- **How to disable it entirely:** delete the line `<script>import '../scripts/motion-gate';</script>` in `src/layouts/Base.astro`. The site is fully usable without it.
+- **How to disable it entirely:** delete the line `<script>import '../scripts/motion-gate';</script>` and the small inline `scene-on` script above it in `src/layouts/Base.astro`. The site is fully usable without it.
 - Licence note: GSAP (added in a later PR) is under the GSAP "Standard 'No Charge'" licence, free for commercial use as long as end users are not charged a fee to use the product.

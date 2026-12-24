@@ -13,6 +13,13 @@ const amoxNames = [...new Set(amoxStock.map((m) => m.medicine))].slice(0, 3);
 const pick = amoxStock.find((m) => m.medicine === 'Amoxicillin 500mg')!;
 const alt = amoxStock.find((m) => m.medicine === 'Amoxicillin 40mg')!;
 const pickAddr = demo.pharmacies.find((p) => p.name === pick.pharmacy)?.address;
+const visits = demo.appointments.filter((a) => a.status === 'COMPLETED').slice(0, 3);
+const today = demo.appointments.filter((a) => a.date === '2026-12-14');
+const lastOrder = demo.orders.find((o) => o.status === 'COMPLETED');
+const stockPharm = 'Kacyiru Health Pharmacy';
+const stockRows = demo.stock.filter((s) => s.pharmacy === stockPharm).filter((s, i, a) => a.findIndex((t) => t.medicine === s.medicine) === i).slice(0, 4);
+const shortHospital = (h: string) => h.replace('Kigali University Teaching Hospital', 'CHUK').replace(/ \(CHUK\)/, '');
+const statusLabel = (st: string) => ({ ARRIVED: 'Arrived', IN_TRIAGE: 'In triage', READY_FOR_DOCTOR: 'Ready for doctor', COMPLETED: 'Completed' } as Record<string, string>)[st] ?? st;
 const status = [
   ['Patient app', 'Beta'],
   ['Pharmacy tools', 'In development'],
@@ -105,32 +112,42 @@ const status = [
       <div class="reveal"><span class="eyebrow">One calm place</span><h2 id="records-h">Records, hospitals and pharmacies on the same page.</h2></div>
       <ol class="deck">
         <li class="panel" style="--n:0">
-          <div class="panel-copy"><span class="num" aria-hidden="true">01</span><span class="kicker-sm">Safe records</span><h3>Your visits and prescriptions, in one calm record.</h3><p class="muted">No lost paper slips, no repeating your history at every counter. The aim: you decide when a clinic or pharmacy can see an entry.</p><div><Chip status="In development" /></div></div>
-          <div class="panel-ui" role="img" aria-label="Sample record screen: a prescription entry and a consultation note from Sample Clinic">
-            <div aria-hidden="true">
-              <div class="card-head"><h4>Patient record · sample entry</h4><span class="chip chip--live">Sample UI</span></div>
-              <ul class="rows" style="margin-top:12px">
-                <li><div>Amoxicillin 500 mg · Prescription<small>Sample Clinic · placeholder date</small></div></li>
-                <li><div>General consultation note<small>Sample Clinic · placeholder date</small></div><span class="chip">Private</span></li>
-              </ul>
+          <div class="panel-tab"><span class="num" aria-hidden="true">01</span><span class="kicker-sm">Safe records</span><Chip status="In development" /></div>
+          <div class="panel-body">
+            <div class="panel-copy"><h3>Your visits and prescriptions, in one calm record.</h3><p class="muted">No lost paper slips, no repeating your history at every counter. The aim: you decide when a clinic or pharmacy can see an entry.</p></div>
+            <div class="panel-ui" role="img" aria-label={`Demo record screen for ${demo.patient.name}: ${visits.map((v) => `${v.reason} at ${v.hospital}`).join('; ')}, and a completed pickup of ${lastOrder?.items[0]?.medicine}`}>
+              <div aria-hidden="true">
+                <div class="card-head"><div><span class="kicker-sm">Patient record</span><h4>{demo.patient.name}</h4></div><span class="chip chip--live">Demo data</span></div>
+                <ul class="rows" style="margin-top:8px">
+                  {visits.map((v) => <li><div>{v.reason}<small>{v.specialty} · {shortHospital(v.hospital)} · {fmtDate(v.date)}</small></div><span class="chip">Visit</span></li>)}
+                  {lastOrder && <li><div>{lastOrder.items[0]?.medicine} pickup<small>{lastOrder.pharmacy} · {fmtDate(lastOrder.date)}</small></div><span class="chip">Pharmacy</span></li>}
+                </ul>
+              </div>
             </div>
           </div>
         </li>
         <li class="panel" style="--n:1">
-          <div class="panel-copy"><span class="num" aria-hidden="true">02</span><span class="kicker-sm">Hospitals</span><h3>Clinics see the day at a glance.</h3><p class="muted">Appointments and check-in in one list for the front desk, instead of paper and phone calls.</p><div><Chip status="In development" /></div></div>
-          <div class="panel-ui" role="img" aria-label="Sample clinic appointments list: Patient A checked in, Patient B scheduled">
-            <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Hospital appointments</span><h4>Sample Clinic</h4></div><span class="chip chip--live">Sample UI</span></div>
-            <ul class="rows" style="margin-top:12px"><li>Patient A · General medicine (09:00)<span class="chip chip--live">Checked in</span></li><li>Patient B · Follow-up (09:30)<span class="chip">Scheduled</span></li></ul></div>
+          <div class="panel-tab"><span class="num" aria-hidden="true">02</span><span class="kicker-sm">Hospitals</span><Chip status="In development" /></div>
+          <div class="panel-body">
+            <div class="panel-copy"><h3>Clinics see the day at a glance.</h3><p class="muted">Appointments and check-in in one list for the front desk, instead of paper and phone calls.</p></div>
+            <div class="panel-ui" role="img" aria-label={`Demo clinic appointments list for ${shortHospital(today[0]?.hospital ?? '')}: ${today.map((t) => `${t.reason}, ${statusLabel(t.status)}`).join('; ')}`}>
+              <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Hospital appointments · {today[0] ? fmtDate(today[0].date) : ''}</span><h4>{shortHospital(today[0]?.hospital ?? '')}</h4></div><span class="chip chip--live">Demo data</span></div>
+              <ul class="rows" style="margin-top:8px">{today.map((t) => <li><div>{demo.patient.name} · {t.reason}<small>{t.specialty} · Dr {t.doctor}</small></div><span class={t.status === 'ARRIVED' ? 'chip chip--live' : 'chip'}>{statusLabel(t.status)}</span></li>)}</ul></div>
+            </div>
           </div>
         </li>
         <li class="panel" style="--n:2">
-          <div class="panel-copy"><span class="num" aria-hidden="true">03</span><span class="kicker-sm">Pharmacies</span><h3>Pharmacies keep stock honest.</h3><p class="muted">Staff mark what is in stock, low or out, so patients see the same status before they walk over.</p><div><Chip status="In development" /></div></div>
-          <div class="panel-ui" role="img" aria-label="Sample pharmacy stock list: Amoxicillin in stock, Insulin glargine low stock">
-            <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Pharmacy stock list</span><h4>Sample Pharmacy</h4></div><span class="chip chip--live">Sample UI</span></div>
-            <ul class="rows" style="margin-top:12px"><li>Amoxicillin 500 mg · 21 capsules<StockChip kind="in" /></li><li>Insulin glargine · cold chain<StockChip kind="low" /></li></ul></div>
+          <div class="panel-tab"><span class="num" aria-hidden="true">03</span><span class="kicker-sm">Pharmacies</span><Chip status="In development" /></div>
+          <div class="panel-body">
+            <div class="panel-copy"><h3>Pharmacies keep stock honest.</h3><p class="muted">Staff mark what is in stock, low or out, so patients see the same status before they walk over.</p></div>
+            <div class="panel-ui" role="img" aria-label={`Demo pharmacy stock list for ${stockPharm}: ${stockRows.map((r) => `${r.medicine} ${rwf(r.priceRwf)}`).join('; ')}, all in stock`}>
+              <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Pharmacy stock list</span><h4>{stockPharm}</h4></div><span class="chip chip--live">Demo data</span></div>
+              <ul class="rows" style="margin-top:8px">{stockRows.map((r) => <li><div>{r.medicine} · {rwf(r.priceRwf)}<small>{r.quantity} units{r.rx ? ' · prescription needed' : ''}</small></div><StockChip kind="in" /></li>)}</ul></div>
+            </div>
           </div>
         </li>
       </ol>
+      <p class="note">{DEMO_LABEL}: Alice M. is the demo patient. Entries are seeded test records, not real people.</p>
     </div>
   </section>
 

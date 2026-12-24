@@ -53,15 +53,20 @@
 .route-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .stop { transform-box: fill-box; transform-origin: center; }
 
-/* Sticky deck (records / hospitals / pharmacies): stacked cards by default */
+/* Deck (records / hospitals / pharmacies): stacked cards by default. Each card has a header tab row so
+   the older cards stay readable as a tidy fan when the next one sticks over them. */
 .deck { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-.panel { display: grid; gap: 24px; align-items: center; padding: clamp(20px, 3.5vw, 40px); background: var(--cream-tile); border: 1px solid var(--sand-200); border-radius: calc(var(--radius) + 8px); box-shadow: var(--shadow); }
-.panel-copy { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.panel { background: var(--cream-tile); border: 1px solid var(--sand-200); border-radius: calc(var(--radius) + 8px); box-shadow: var(--shadow); overflow: clip; }
+.panel-tab { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 clamp(20px, 3.5vw, 40px); border-bottom: 1px solid var(--sand-200); background: var(--cream-tile); }
+.panel-tab .num { font: 300 1.75rem/1 var(--font-head); color: var(--gold); }
+.panel-tab .chip { margin-left: auto; }
+.panel-body { display: grid; gap: 24px; align-items: center; padding: clamp(20px, 3.5vw, 36px) clamp(20px, 3.5vw, 40px); }
+.panel-copy { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .panel-copy h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); line-height: 1.2; max-width: 20ch; }
-.panel-copy .num { font-size: 2.5rem; }
-.panel-ui { background: var(--cream); border: 1px solid var(--sand-200); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 28px); }
+.panel-ui { background: var(--cream); border: 1px solid var(--sand-200); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 24px); }
 .panel-ui h4 { font: 400 1.25rem var(--font-head); margin: 0; }
-@media (min-width: 900px) { .panel { grid-template-columns: 5fr 6fr; gap: 48px; min-height: 340px; } }
+.panel-ui .rows li { padding-block: 10px; }
+@media (min-width: 900px) { .panel-body { grid-template-columns: 5fr 6fr; gap: 40px; } }
 
 /* Gradient border for the app cards (gold sweep). Static gold hairline without support. */
 .gborder { position: relative; }
@@ -102,7 +107,6 @@
 @keyframes hairline { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes rings { from { transform: translateY(-9%) rotate(-12deg); } to { transform: translateY(9%) rotate(12deg); } }
 @keyframes spin { to { --ang: 360deg; } }
-@keyframes deck-back { to { transform: scale(.93) translateY(-10px); } }
 @keyframes curtain-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes curtain-out { to { transform: scale(.985); filter: brightness(.9); } }
 
@@ -133,15 +137,13 @@
     /* Gradient border auto-sweeps once per card as it enters. */
     .gborder::after { opacity: 1; animation-name: spin; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
 
-    /* Sticky deck (desktop): cards stack and the older ones recede. No scroll hijack, plain position: sticky. */
+    /* Sticky deck (desktop): every card is the same width and height and sticks 56px below the previous one,
+       so the settled state is an even fan of three tabs with the last card fully visible. Plain position: sticky. */
     @media (min-width: 900px) {
-      .deck { gap: 0; timeline-scope: --p1, --p2; }
-      .panel { position: sticky; top: calc(104px + var(--n) * 22px); margin-bottom: 36vh; }
-      .panel:last-child { margin-bottom: 0; }
-      .panel:nth-child(2) { view-timeline-name: --p1; view-timeline-axis: block; }
-      .panel:nth-child(3) { view-timeline-name: --p2; view-timeline-axis: block; }
-      .panel:nth-child(1) { transform-origin: 50% 0; animation-name: deck-back; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --p1; animation-range: entry 10% cover 30%; }
-      .panel:nth-child(2) { transform-origin: 50% 0; animation-name: deck-back; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --p2; animation-range: entry 10% cover 30%; }
+      .deck { display: block; }
+      .panel { position: sticky; top: calc(96px + var(--n) * 56px); height: 468px; }
+      .panel + .panel { margin-top: 30vh; }
+      .panel-body { height: calc(100% - 56px); }
     }
   }
 }

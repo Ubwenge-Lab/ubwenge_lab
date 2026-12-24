@@ -99,6 +99,7 @@
     {
       "name": "Kigali Central Pharmacy",
       "area": "Kigali",
+      "address": "KN 3 Rd, City Centre, Nyarugenge, Kigali",
       "lat": -1.95,
       "lng": 30.059,
       "items": 0
@@ -106,6 +107,7 @@
     {
       "name": "MedPlus Pharmacy",
       "area": "MedPlus",
+      "address": "KN 5 Ave, Nyarugenge, Kigali",
       "lat": -1.944,
       "lng": 30.062,
       "items": 1

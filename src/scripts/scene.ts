@@ -17,12 +17,14 @@ export function startScene(lenis: Lenis) {
   const steps = Array.from(root.querySelectorAll<HTMLElement>('.step'));
   const screens = Array.from(root.querySelectorAll<HTMLElement>('.screen'));
   const bar = root.querySelector<HTMLElement>('[data-bar]');
+  const stage = root.querySelector<HTMLElement>('[data-stage]');
   if (steps.length !== screens.length || !bar) return;
 
   document.documentElement.classList.add('scene-on', 'scene-live');
   const setActive = (i: number) => {
     steps.forEach((s, n) => (n === i ? s.setAttribute('data-active', '') : s.removeAttribute('data-active')));
     screens.forEach((s, n) => (n === i ? s.setAttribute('data-on', '') : s.removeAttribute('data-on')));
+    stage?.setAttribute('data-step', String(i));
   };
   setActive(0);
 
@@ -41,7 +43,7 @@ export function startScene(lenis: Lenis) {
     });
     gsap.to(bar, {
       scaleX: 1, ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top 55%', end: 'bottom 55%', scrub: true },
+      scrollTrigger: { trigger: root, start: 'top 55%', end: 'bottom 55%', scrub: true, onUpdate: (self) => stage?.style.setProperty('--p', self.progress.toFixed(3)) },
     });
   }, root);
   ScrollTrigger.refresh();
@@ -53,4 +55,5 @@ export function stopScene() {
   document.documentElement.classList.remove('scene-on', 'scene-live');
   document.querySelectorAll('.step[data-active], .screen[data-on]').forEach((e) => { e.removeAttribute('data-active'); e.removeAttribute('data-on'); });
   const bar = document.querySelector<HTMLElement>('[data-bar]'); if (bar) bar.style.transform = '';
+  const st = document.querySelector<HTMLElement>('[data-stage]'); if (st) { st.style.removeProperty('--p'); st.setAttribute('data-step', '0'); }
 }

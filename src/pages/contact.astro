@@ -1,23 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import Kinetic from '../components/Kinetic.astro';
 import { CONTACT_EMAIL, LOCATION, PRIVACY_URL, mailto } from '../config/site';
 const roles = ['Patient', 'Pharmacy', 'Hospital or clinic', 'Partner'];
 ---
 <Base title="Contact" description="Write to Ubwenge Lab or request beta access to E-Vuze. We reply by email.">
-  <section class="page-hero section--wash"><div class="wrap">
+  <section class="page-hero section--wash" data-chapter="Contact"><div class="wrap">
     <span class="eyebrow">Contact and beta</span>
-    <h1>Ask for beta access or write to us.</h1>
+    <h1 class="kinetic"><Kinetic text="Ask for beta access or write to us." /></h1>
     <p class="lede">We are based in {LOCATION}. Email us and a person will reply.</p>
   </div></section>
 
-  <section class="section" aria-labelledby="write-h"><div class="wrap grid grid--2" style="align-items:start">
+  <section class="section" id="write" data-chapter="Write to us" aria-labelledby="write-h"><div class="wrap grid grid--2" style="align-items:start">
     <div class="stack reveal">
       <h2 id="write-h">Write to us</h2>
       <p class="muted">This opens your email app. We do not run a contact form yet, so nothing you type here is sent anywhere until you send the email yourself.</p>
       <div class="btn-row"><a class="btn" href={mailto('Hello from the Ubwenge Lab website')}>Write to us</a></div>
       <p class="muted">Or email <a href={mailto()}>{CONTACT_EMAIL}</a> directly.</p>
     </div>
-    <div class="card stack reveal">
+    <div class="card gborder stack reveal" data-card>
       <h2 style="font-size:1.75rem">Request beta access</h2>
       <p class="muted">Pick the description that fits you. It starts an email with the right subject.</p>
       <ul class="link-list">
@@ -26,4 +27,13 @@ const roles = ['Patient', 'Pharmacy', 'Hospital or clinic', 'Partner'];
       <p class="note">We only use what you send to reply to your request. See the <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy (draft)</a>.</p>
     </div>
   </div></section>
+
+  <section class="section section--dark chapter chapter--last grain" id="reply" data-chapter="We reply" aria-labelledby="reply-h">
+    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
+    <div class="wrap grid grid--2 reveal">
+      <div class="stack"><span class="eyebrow">A real person replies</span><h2 id="reply-h">From Kigali, by email.</h2></div>
+      <div class="stack"><p class="muted">Tell us whether you are a patient, pharmacy, hospital or partner, and we will answer from {LOCATION}.</p>
+        <div class="btn-row"><a class="btn btn--gold" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={mailto()}>Write to us</a></div></div>
+    </div>
+  </section>
 </Base>

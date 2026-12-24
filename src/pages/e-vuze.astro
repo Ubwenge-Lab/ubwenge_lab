@@ -1,37 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
+import Kinetic from '../components/Kinetic.astro';
 import Chip, { type Status } from '../components/Chip.astro';
 import PhoneCard from '../components/PhoneCard.astro';
 import { PRIVACY_URL, REGULATORY_LINE, mailto } from '../config/site';
 const parts: Array<[string, Status, string]> = [
   ['Patient app', 'Beta', 'Search nearby pharmacy stock and send prescriptions.'],
   ['Pharmacy tools', 'In development', 'Stock updates and prescription review for pharmacies.'],
-  ['Hospital tools', 'Planned', 'Appointments and clinic queues for hospitals and clinics.'],
+  ['Hospital tools', 'In development', 'Appointments and clinic queues for hospitals and clinics.'],
   ['Health records', 'In development', 'A personal record you control and can share with a clinic or pharmacy.'],
   ['Telemedicine', 'Planned', 'Remote consultations.'],
   ['AI triage', 'Planned', 'Guidance on when to see a hospital and when a pharmacy will do. Not built yet.'],
 ];
 ---
 <Base title="E-Vuze" description="E-Vuze is Ubwenge Lab's healthcare access platform for Rwanda: find medicine at nearby pharmacies, keep records, and give clinics and pharmacies clear tools. See what is Beta and what is still planned.">
-  <section class="page-hero section--wash"><div class="wrap grid grid--7-5">
+  <section class="page-hero section--wash" data-chapter="E-Vuze"><div class="wrap grid grid--7-5">
     <div>
       <span class="eyebrow">E-Vuze</span>
-      <h1>One calm place for medicine, records and care.</h1>
+      <h1 class="kinetic"><Kinetic text="One calm place for medicine, records and care." /></h1>
       <p class="lede">E-Vuze connects patients, pharmacies and clinics. Below is exactly what exists today and what does not.</p>
       <div class="btn-row" style="margin-top:28px"><a class="btn" href={mailto('E-Vuze beta access request')}>Request beta access</a></div>
     </div>
     <PhoneCard />
   </div></section>
 
-  <section class="section" id="find-medicine" aria-labelledby="parts-h"><div class="wrap stack" style="gap:40px">
+  <section class="section" id="status" data-chapter="Status" aria-labelledby="parts-h"><div class="wrap stack" style="gap:40px">
     <div class="reveal"><span class="eyebrow">Status</span><h2 id="parts-h">The parts of E-Vuze</h2></div>
     <div class="grid grid--3">
-      {parts.map(([t, s, d]) => <article class="card reveal"><div class="card-head"><h3>{t}</h3><Chip status={s} /></div><p class="muted">{d}</p></article>)}
+      {parts.map(([t, s, d]) => <article class="card reveal" data-card><div class="card-head"><h3>{t}</h3><Chip status={s} /></div><p class="muted">{d}</p></article>)}
     </div>
     <p class="note">We update these labels as the product changes. Store buttons will appear here only when real listings exist.</p>
   </div></section>
 
-  <section class="section section--sand" aria-labelledby="trust-h"><div class="wrap grid grid--2">
+  <section class="section section--dark chapter chapter--last grain" id="trust" data-chapter="Trust" aria-labelledby="trust-h"><svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg><div class="wrap grid grid--2">
     <div class="stack reveal"><span class="eyebrow">Trust</span><h2 id="trust-h">Regulation and privacy</h2></div>
     <div class="stack reveal">
       <p>{REGULATORY_LINE}.</p>

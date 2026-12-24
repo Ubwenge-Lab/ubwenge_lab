@@ -2,16 +2,19 @@
 import Logo from './Logo.astro';
 import SearchIcon from './SearchIcon.astro';
 import StockChip from './StockChip.astro';
+import { rwf, shortPharmacy, stockFor } from '../data/demo';
+const a = stockFor('Amoxicillin').find((m) => m.medicine === 'Amoxicillin 500mg')!;
+const b = stockFor('Amoxicillin').find((m) => m.medicine === 'Amoxicillin 40mg')!;
 ---
-<div class="phone" role="img" aria-label="Sample E-Vuze screen: searching Amoxicillin 500 mg shows Sample Pharmacy A in stock and Sample Pharmacy B not in stock">
+<div class="phone" role="img" aria-label={`Demo E-Vuze screen: searching Amoxicillin shows ${shortPharmacy(a.pharmacy)} (${a.medicine}, ${rwf(a.priceRwf)}) and ${shortPharmacy(b.pharmacy)} (${b.medicine}, ${rwf(b.priceRwf)}), both in stock. Demo data from the E-Vuze test environment.`}>
   <div aria-hidden="true">
     <div class="phone-head">
-      <span><Logo size={20} tile="none" /> E-Vuze</span><small>Sample UI</small>
+      <span><Logo size={20} tile="none" /> E-Vuze</span><small>Demo data</small>
     </div>
     <div class="phone-body">
-      <div class="search"><SearchIcon /> Amoxicillin 500 mg</div>
-      <div class="result"><div><strong>Sample Pharmacy A</strong><small>Kigali · placeholder distance</small></div><StockChip kind="in" /></div>
-      <div class="result"><div><strong>Sample Pharmacy B</strong><small>Kigali · placeholder distance</small></div><StockChip kind="out" /></div>
+      <div class="search"><SearchIcon /> Amoxicillin</div>
+      <div class="result"><div><strong>{shortPharmacy(a.pharmacy)}</strong><small>{a.medicine.replace('Amoxicillin ', '')} · {rwf(a.priceRwf)}</small></div><StockChip kind="in" /></div>
+      <div class="result"><div><strong>{shortPharmacy(b.pharmacy)}</strong><small>{b.medicine.replace('Amoxicillin ', '')} · {rwf(b.priceRwf)}</small></div><StockChip kind="in" /></div>
     </div>
   </div>
 </div>

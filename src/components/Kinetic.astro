@@ -1,0 +1,6 @@
+---
+// Splits a heading into word masks at build time (same markup as the home hero) so every page's h1 rises in.
+const { text } = Astro.props as { text: string };
+const words = text.split(' ');
+---
+{words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}

@@ -106,3 +106,9 @@ Gotcha: the CSS minifier folds `animation-timeline` into the `animation` shortha
 - **Lenis:** lerp 0.085; keyboard scrolling and `window.scrollTo/scrollBy` are routed through Lenis, which fixes the snap-back about 1.5 s after a wheel scroll. Anchor jumps use distance-based easeOutExpo.
 - **Page transition:** new page wipes up from the bottom edge (CSS view transition).
 - Remove everything: delete the `motion.css` import in `Base.astro`; the pointer polish goes with the motion layer.
+
+## Buttons and page polish (PR 4)
+
+- **Button pair, every page:** magnetic pull (JS, desktop fine pointer, now on all `.btn`) plus a gold fill sweep that grows from the edge the pointer entered and retracts towards where it leaves (`--ex/--ey` set in `src/scripts/fx.ts`; CSS-only fallback sweeps from the bottom edge). Press-in depth (translate + inset shadow) and an arrow that nudges on hover. Reduced motion keeps only the colour change; the arrow is static.
+- **Equal motion on all pages:** `Kinetic.astro` splits every page h1 into word masks; page heroes get the home entrance and drifting gold rings; `data-card` cards get a gold pointer spotlight and a slight tilt (fine pointer only); About, E-Vuze and Contact have forest chapter wipes; the chapter index appears on every page that has `data-chapter` sections.
+- Demo data: `src/data/demo-snapshot.json` + `src/data/demo.ts` feed the hero phone, the Find medicine stage and the deck. Refresh by hand with `node scripts/fetch-demo-snapshot.mjs` (staging, public demo credential, never from the site).

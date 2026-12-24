@@ -26,9 +26,35 @@ export function startFx(lenis: Lenis | null) {
   offs.push(() => { cancelAnimationFrame(raf); glow.remove(); });
 
   // --- magnetic buttons
-  const magnets = Array.from(document.querySelectorAll<HTMLElement>('.hero .btn, .section--dark .btn, .header-cta'));
+  const magnets = Array.from(document.querySelectorAll<HTMLElement>('.btn:not(.mobile-nav .btn)'));
   magnets.forEach((b) => b.setAttribute('data-magnet', ''));
   offs.push(() => magnets.forEach((b) => { b.removeAttribute('data-magnet'); b.style.removeProperty('--tx'); b.style.removeProperty('--ty'); }));
+
+  // --- gold fill sweep: the CSS circle grows from the edge the pointer came in at and retracts towards where it leaves
+  const edge = (el: HTMLElement, e: PointerEvent) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--ex', `${(((e.clientX - r.left) / r.width) * 100).toFixed(0)}%`);
+    el.style.setProperty('--ey', `${(((e.clientY - r.top) / r.height) * 100).toFixed(0)}%`);
+  };
+  const btnAt = (e: Event) => (e.target as Element | null)?.closest?.('.btn') as HTMLElement | null;
+  on(document, 'pointerover', (e: PointerEvent) => { const b = btnAt(e); if (b && e.pointerType === 'mouse') edge(b, e); });
+  on(document, 'pointerout', (e: PointerEvent) => { const b = btnAt(e); if (b && e.pointerType === 'mouse' && !b.contains(e.relatedTarget as Node)) edge(b, e); });
+
+  // --- card spotlight + tilt (pointer position inside each [data-card])
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
+  const onCard = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    const c = e.currentTarget as HTMLElement, r = c.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--mx', `${(nx * 100).toFixed(0)}%`); c.style.setProperty('--my', `${(ny * 100).toFixed(0)}%`);
+    c.style.setProperty('--ry', `${((nx - .5) * 5).toFixed(2)}deg`); c.style.setProperty('--rx', `${((.5 - ny) * 4).toFixed(2)}deg`);
+  };
+  const offCard = (e: Event) => { const c = e.currentTarget as HTMLElement; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
+  cards.forEach((c) => { c.addEventListener('pointermove', onCard, { passive: true }); c.addEventListener('pointerleave', offCard); });
+  offs.push(() => cards.forEach((c) => { c.removeEventListener('pointermove', onCard); c.removeEventListener('pointerleave', offCard); ['--mx', '--my', '--rx', '--ry'].forEach((k) => c.style.removeProperty(k)); }));
+
+  root.classList.add('fx-on');
+  offs.push(() => root.classList.remove('fx-on'));
 
   // --- phone tilt
   const tilt = document.querySelector<HTMLElement>('[data-tilt]');

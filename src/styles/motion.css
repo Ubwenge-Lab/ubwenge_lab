@@ -148,3 +148,51 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { .gborder::after { display: none; } .cursor-glow, .chapnav a span { transition: none; } }
+
+/* ============================================================================
+   PR 4: one button pair (magnetic pull + gold fill sweep), equal motion on every page
+   ============================================================================ */
+
+/* Buttons (static, all modes): a small arrow after the label; header CTA stays compact. */
+.btn { position: relative; isolation: isolate; overflow: hidden; gap: 10px; }
+.btn::after { content: ''; flex: none; width: 15px; height: 15px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.header-cta::after, .mobile-nav .btn::after { display: none; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--gold-soft); clip-path: circle(0% at var(--ex, 50%) var(--ey, 100%)); }
+.btn--gold::before { background: #e4d2a4; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn::before { transition: clip-path .55s cubic-bezier(.2, .8, .2, 1); }
+  .btn::after { transition: translate .25s cubic-bezier(.3, 1.5, .5, 1); }
+  .btn:active { transform: translateY(2px) scale(.985); box-shadow: inset 0 3px 8px rgba(15, 42, 34, .28); transition-duration: .06s; }
+  @media (hover: hover) {
+    /* Gold sweep grows from where the pointer entered (--ex/--ey set by fx.ts; defaults to the bottom edge). */
+    .btn:hover::before, .btn:focus-visible::before { clip-path: circle(150% at var(--ex, 50%) var(--ey, 100%)); }
+    .btn:not(.btn--ghost):not(.btn--gold):hover, .btn:not(.btn--ghost):not(.btn--gold):focus-visible { color: var(--forest); transition: color .2s .12s, transform .15s, box-shadow .2s; }
+    .btn:hover::after { translate: 4px 0; }
+  }
+}
+
+/* Card spotlight + tilt (JS sets --mx --my --rx --ry on [data-card]; fine pointer only) */
+[data-card] { position: relative; }
+[data-card]::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(176, 138, 62, .13), transparent 70%); }
+[data-card]:hover::before { opacity: 1; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { [data-card].reveal { animation-fill-mode: backwards; } } } /* so the tilt transform is not pinned by the reveal's end state */
+.fx-on [data-card] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
+
+/* Page heroes (About, E-Vuze, Contact, 404): same entrance as the home hero, plus faint gold rings that drift. */
+.page-hero { position: relative; overflow: clip; }
+.page-hero > .wrap { position: relative; z-index: 1; }
+.page-hero::before { content: ''; position: absolute; right: -150px; top: -190px; width: 480px; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 69px, rgba(176, 138, 62, .3) 69px 70px); -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .wrap > div:first-child > *, .page-hero .wrap > :is(.eyebrow, .lede, .btn-row) { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .page-hero .wrap > :nth-child(3), .page-hero .wrap > div:first-child > :nth-child(3) { animation-delay: .1s; }
+  .page-hero .wrap > :nth-child(4), .page-hero .wrap > div:first-child > :nth-child(4) { animation-delay: .16s; }
+  @keyframes ring-drift { from { transform: translateY(-30px) rotate(-10deg); } to { transform: translateY(70px) rotate(14deg); } }
+  @supports (animation-timeline: scroll()) {
+    .page-hero::before { animation-name: ring-drift; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  }
+}

@@ -2,11 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Chip from '../components/Chip.astro';
 import StockChip from '../components/StockChip.astro';
-import FindPhone from '../components/FindPhone.astro';
+import FindStage from '../components/FindStage.astro';
 import PhoneCard from '../components/PhoneCard.astro';
 import SearchIcon from '../components/SearchIcon.astro';
+import { DEMO_LABEL, demo, fmtDate, rwf, shortPharmacy, stockFor } from '../data/demo';
 import { PRIVACY_URL, REGULATORY_LINE, mailto, url } from '../config/site';
 const headline = 'Finding medicine and care in Rwanda should not take a day.'.split(' ');
+const amoxStock = stockFor('Amoxicillin');
+const amoxNames = [...new Set(amoxStock.map((m) => m.medicine))].slice(0, 3);
+const pick = amoxStock.find((m) => m.medicine === 'Amoxicillin 500mg')!;
+const alt = amoxStock.find((m) => m.medicine === 'Amoxicillin 40mg')!;
+const pickAddr = demo.pharmacies.find((p) => p.name === pick.pharmacy)?.address;
 const status = [
   ['Patient app', 'Beta'],
   ['Pharmacy tools', 'In development'],
@@ -74,19 +80,23 @@ const status = [
       <ol class="steps">
         <li class="step reveal">
           <div class="step-copy"><span class="num" aria-hidden="true">1</span><h3>Search</h3><Chip status="Beta" /><p>Type the medicine name from your prescription to see which pharmacies carry it.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 1 · Search</span><div class="search"><SearchIcon /> Amoxicillin 500 mg</div><div class="result"><small>Recent: Paracetamol 500 mg · Ibuprofen 400 mg</small></div></div>
+          <div class="step-card" aria-hidden="true"><span class="label">Step 1 · Search</span><div class="search"><SearchIcon /> Amoxicillin</div><div class="result"><small>Suggestions: {amoxNames.join(' · ')}</small></div></div>
         </li>
         <li class="step reveal">
           <div class="step-copy"><span class="num" aria-hidden="true">2</span><h3>Compare nearby pharmacies</h3><Chip status="Beta" /><p>See stock status side by side before you leave home.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 2 · Compare</span><div class="result"><strong>Sample Pharmacy A</strong><StockChip kind="in" /></div><div class="result"><strong>Sample Pharmacy B</strong><StockChip kind="out" /></div></div>
+          <div class="step-card" aria-hidden="true"><span class="label">Step 2 · Compare</span>
+            <div class="result"><div><strong>{shortPharmacy(pick.pharmacy)}</strong><small>{pick.medicine} · {rwf(pick.priceRwf)}</small></div><StockChip kind="in" /></div>
+            <div class="result"><div><strong>{shortPharmacy(alt.pharmacy)}</strong><small>{alt.medicine} · {rwf(alt.priceRwf)}</small></div><StockChip kind="in" /></div>
+            <div class="result"><div><strong>Kigali Central</strong><small>No Amoxicillin listed</small></div><span class="chip">Not listed</span></div></div>
         </li>
         <li class="step reveal">
           <div class="step-copy"><span class="num" aria-hidden="true">3</span><h3>Open the pharmacy</h3><Chip status="In development" /><p>Check opening hours and directions, and reserve a pickup.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 3 · Open the pharmacy</span><h3>Sample Pharmacy A</h3><small class="muted">Hours: placeholder · Kigali</small><div class="btn-fake">Reserve for pickup (in development)</div></div>
+          <div class="step-card" aria-hidden="true"><span class="label">Step 3 · Open the pharmacy</span><h3>{pick.pharmacy}</h3><small class="muted">{pickAddr}</small><div class="btn-fake">Reserve for pickup (in development)</div></div>
         </li>
       </ol>
-      <FindPhone />
+      <FindStage />
       </div>
+      <p class="note">{DEMO_LABEL}: pharmacy names, prices and stock come from the test data (captured {fmtDate(demo.capturedOn)}), not live stock. Map positions are schematic.</p>
     </div>
   </section>
 

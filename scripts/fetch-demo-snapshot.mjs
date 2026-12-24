@@ -63,7 +63,15 @@ const appointments = appts
 
 const pharm = pharmacies
   .filter((p) => !TEST.test(p.name) && p.status === 'APPROVED')
-  .map((p) => ({ name: p.name, area: area(p.name), lat: r3(p.latitude), lng: r3(p.longitude), items: p._count.medications }));
+  .map((p) => ({
+    name: p.name,
+    area: area(p.name),
+    // The seeded street addresses of most pharmacies are random placeholders (e.g. "53153 Wisozk Street"): keep only plausible Kigali ones.
+    ...(/^K[NG] \d/.test(p.address || '') ? { address: p.address } : {}),
+    lat: r3(p.latitude),
+    lng: r3(p.longitude),
+    items: p._count.medications,
+  }));
 
 const stock = [];
 for (const q of ['para', 'amox', 'ibu']) {

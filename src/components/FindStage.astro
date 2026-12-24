@@ -1,0 +1,89 @@
+---
+// Decorative stage for the pinned "Find medicine" scene (desktop, fine pointer, motion allowed only).
+// Layers, back to front: schematic Kigali map with pharmacy pins (real demo coordinates), a drawn route
+// from the search box to the chosen pharmacy, a phone with three screens, and floating cards at
+// different depths (medicine pack that assembles, price tag, stock ticker). All pure HTML/CSS/SVG.
+// Everything is aria-hidden: the three step rows beside it carry the content for assistive tech.
+// Hidden by default; global.css shows it only under html.scene-on (set by JS before first paint).
+import Logo from './Logo.astro';
+import SearchIcon from './SearchIcon.astro';
+import StockChip from './StockChip.astro';
+import Chip from './Chip.astro';
+import { demo, pins, rwf, shortPharmacy, stockFor } from '../data/demo';
+
+const MED = 'Amoxicillin';
+const stock = stockFor(MED);
+const chosen = stock.find((s) => s.medicine === 'Amoxicillin 500mg')!; // MedPlus: the only 500 mg listing
+const others = stock.filter((s) => s !== chosen && s.medicine === 'Amoxicillin 40mg');
+const names = [...new Set(stock.map((s) => s.medicine))].slice(0, 4);
+const hits = new Set([chosen, ...others].map((s) => s.pharmacy));
+const P = pins({ x0: 44, x1: 232, y0: 176, y1: 470 });
+const dir: Record<string, string> = { 'Kanombe Wellness Pharmacy': ' pin--down', 'Kigali Central Pharmacy': ' pin--far', 'Ubumwe Pharmacy': ' pin--left', 'Gikondo Community Pharmacy': ' pin--left', 'Kacyiru Health Pharmacy': ' pin--left' };
+const target = P.find((p) => p.name === chosen.pharmacy)!;
+const SX = 262, SY = 118; // left edge of the phone, height of its search box
+const route = `M${SX} ${SY} C${SX - 110} ${SY} ${target.x + 110} ${target.y} ${target.x + 8} ${target.y}`;
+const ticker = demo.stock.filter((s, i, a) => a.findIndex((t) => t.medicine === s.medicine && t.pharmacy === s.pharmacy) === i).filter((_, i) => i % 3 === 0).slice(0, 8);
+const strength = (m: string) => m.replace('Amoxicillin ', '');
+const last = demo.orders.find((o) => o.status === 'COMPLETED');
+---
+<div class="find-phone stage" aria-hidden="true" data-stage data-step="0">
+  <div class="stage-in">
+    <div class="smap">
+      <svg class="smap-bg" viewBox="0 0 560 600" preserveAspectRatio="none" focusable="false">
+        <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1F5D4C" stroke-opacity=".07"/></pattern></defs>
+        <rect width="560" height="600" fill="url(#g)"/>
+        <path d="M-10 330C80 300 140 380 230 350S380 250 570 300" fill="none" stroke="#1F5D4C" stroke-opacity=".12" stroke-width="22" stroke-linecap="round"/>
+        <path d="M60 -10C90 120 40 220 110 330S150 520 120 610M-10 470C120 440 220 520 330 470" fill="none" stroke="#B08A3E" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 7"/>
+      </svg>
+      <span class="smap-cap">Kigali · schematic</span>
+      {P.map((p) => (
+        <span class={`pin${hits.has(p.name) ? ' pin--hit' : ''}${p.name === chosen.pharmacy ? ' pin--pick' : ''}${p.items === 0 ? ' pin--empty' : ''}${dir[p.name] ?? ''}`} style={`left:${p.x}px;top:${p.y}px`}>
+          <i></i><b>{p.short}</b>
+          {hits.has(p.name) && <em>{rwf((p.name === chosen.pharmacy ? chosen : others.find((o) => o.pharmacy === p.name)!).priceRwf)}</em>}
+        </span>
+      ))}
+      <svg class="route-line" viewBox="0 0 560 600" focusable="false"><path pathLength="1" d={route}/></svg>
+    </div>
+
+    <div class="fl fl--pack" style="--d:46">
+      <svg viewBox="0 0 120 96" width="120" height="96" focusable="false">
+        <g class="pk-box"><polygon points="20,34 40,22 104,22 84,34" fill="#F3EDE2" stroke="#1F5D4C" stroke-width="1.5" stroke-linejoin="round"/><polygon points="84,34 104,22 104,70 84,84" fill="#EAF2EE" stroke="#1F5D4C" stroke-width="1.5" stroke-linejoin="round"/><rect x="20" y="34" width="64" height="50" rx="2" fill="#FFFDF9" stroke="#1F5D4C" stroke-width="1.5"/></g>
+        <g class="pk-label"><rect x="28" y="44" width="48" height="30" rx="3" fill="#1F5D4C"/><path d="M52 50v18M43 59h18" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="pk-pills"><ellipse cx="34" cy="14" rx="9" ry="4.5" transform="rotate(-24 34 14)" fill="#E9DCC0" stroke="#B08A3E"/><ellipse cx="60" cy="9" rx="9" ry="4.5" transform="rotate(12 60 9)" fill="#E9DCC0" stroke="#B08A3E"/></g>
+        <g class="pk-seal"><circle cx="86" cy="76" r="11" fill="#B08A3E"/><path d="m80.5 76 4 4 7-8" fill="none" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg>
+      <span class="fl-cap">{chosen.medicine}</span>
+    </div>
+
+    <div class="fl fl--price" style="--d:96"><small>From</small><strong>{rwf(Math.min(...stock.map((s) => s.priceRwf)))}</strong><small>{MED}, {hits.size} pharmacies</small></div>
+
+    <div class="phone phone--scene">
+      <div class="phone-head"><span><Logo size={20} tile="none" /> E-Vuze</span><small>Demo data</small></div>
+      <div class="screens">
+        <div class="screen" data-screen="0">
+          <div class="search"><SearchIcon /><span class="typed">{MED}</span></div>
+          <small class="muted">Suggestions</small>
+          {names.map((n) => <div class="result result--slim"><strong>{n}</strong></div>)}
+        </div>
+        <div class="screen" data-screen="1">
+          <div class="search"><SearchIcon /> {MED}</div>
+          <div class="result"><div><strong>{shortPharmacy(chosen.pharmacy)}</strong><small>{strength(chosen.medicine)} · {rwf(chosen.priceRwf)}</small></div><StockChip kind="in" /></div>
+          {others.map((o) => <div class="result"><div><strong>{shortPharmacy(o.pharmacy)}</strong><small>{strength(o.medicine)} · {rwf(o.priceRwf)}</small></div><StockChip kind="in" /></div>)}
+          <div class="result result--dim"><div><strong>Kigali Central</strong><small>No {MED} listed</small></div><span class="chip">Not listed</span></div>
+        </div>
+        <div class="screen" data-screen="2">
+          <div class="result"><div><strong>{chosen.pharmacy}</strong><small>{demo.pharmacies.find((p) => p.name === chosen.pharmacy)?.address}</small></div><StockChip kind="in" /></div>
+          <div class="result"><div><strong>{chosen.medicine}</strong><small>1 pack · pickup</small></div><strong class="price">{rwf(chosen.priceRwf)}</strong></div>
+          {last && <small class="muted">Your last pickup here: {last.items[0]?.medicine}, completed</small>}
+          <div class="btn-fake">Reserve for pickup</div>
+          <div><Chip status="In development" /></div>
+        </div>
+      </div>
+      <div class="scene-bar"><span data-bar></span></div>
+    </div>
+
+    <div class="fl fl--ticker" style="--d:0"><div class="tick"><ul>
+      {[0, 1].map(() => ticker.map((s) => <li><b>{s.medicine}</b> {rwf(s.priceRwf)} <span>{shortPharmacy(s.pharmacy)}</span></li>))}
+    </ul></div></div>
+  </div>
+</div>

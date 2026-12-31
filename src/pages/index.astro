@@ -1,78 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Mark from '../components/Mark.astro';
 import PhoneMock from '../components/PhoneMock.astro';
 import BrowserMock from '../components/BrowserMock.astro';
 import Scene from '../components/Scene.astro';
 import Flow from '../components/Flow.astro';
 import StatusBoard from '../components/StatusBoard.astro';
+import Stages from '../components/Stages.astro';
 import Chip from '../components/Chip.astro';
 import Icon from '../components/Icon.astro';
+import Shiny from '../components/fx/Shiny.jsx';
+import Rotator from '../components/fx/Rotator.jsx';
+import Velocity from '../components/fx/Velocity.jsx';
+import Count from '../components/fx/Count.jsx';
+import Stack from '../components/fx/Stack.jsx';
+import Tilt from '../components/fx/Tilt.jsx';
+import MagnetBtn from '../components/fx/MagnetBtn.jsx';
+import DotsFx from '../components/fx/DotsFx.jsx';
+import TeamGrid from '../components/TeamGrid.astro';
 import { SAMPLE_LABEL } from '../data/sample';
-import { REGULATORY_LINE, mailto, url } from '../config/site';
-const hw = ['Medicine,', 'found,', 'before', 'you', 'leave', 'home.'];
+import { CONTACT_EMAIL, GITHUB_URL, REGULATORY_LINE, mailto, url } from '../config/site';
 ---
 <Base title="Ubwenge Lab" description="Ubwenge Lab is building E-Vuze in Kigali: find medicine, order for pickup or delivery, pay cash. Staging only, nothing in production yet.">
   <PageHero eyebrow="Ubwenge Lab · Kigali, Rwanda" home>
     <Fragment slot="title">
       <p class="hero-chip"><Chip status="Staging" /> Not live yet</p>
-      <h1 class="hero-h1">{hw.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w === 'found,' ? <><span class="shine">found</span>,</> : w}</span></span>{' '}</>)}</h1>
-      <p class="lede">E-Vuze: search pharmacy stock, order, pay cash.</p>
+      <h1 class="hero-h1"><span class="w"><span style="--i:0">Medicine,</span></span> <span class="w"><span style="--i:1"><Shiny client:media="(min-width: 900px)" text="found," /></span></span> <span class="w"><span style="--i:2">before</span></span> <span class="w"><span style="--i:3">you</span></span> <span class="w"><span style="--i:4">leave</span></span> <span class="w"><span style="--i:5">home.</span></span></h1>
+      <p class="lede hero-lede">E-Vuze lets you <span class="rot"><Rotator client:media="(min-width: 900px)" texts={['search', 'compare', 'order', 'collect']} /></span> medicine. Cash first.</p>
       <div class="btn-row">
         <a class="btn btn--light" href={url('how-it-works/')}>How it works <Icon name="arrow" size={18} /></a>
         <a class="btn btn--ghost" href={url('contact/')}>Ask for beta access</a>
       </div>
     </Fragment>
-    <div slot="aside" class="hero-aside"><PhoneMock screen="find" /><p class="cap">{SAMPLE_LABEL}</p></div>
-    <div slot="below" class="wrap numbers-grid" role="group" aria-label="Three honest numbers">
-      <div class="num-item"><b>3</b><span>portals</span></div>
-      <div class="num-item"><b>Cash</b><span>first</span></div>
-      <div class="num-item"><b>0</b><span>in production</span></div>
-    </div>
+    <div slot="aside" class="hero-aside"><div class="hero-phone"><PhoneMock screen="find" /></div><p class="cap">{SAMPLE_LABEL}</p></div>
   </PageHero>
 
-  <div class="sheet">
-    <section class="section" id="find" aria-labelledby="find-h">
-      <div class="wrap">
-        <header class="sec-head reveal"><p class="eyebrow">Find medicine</p><h2 id="find-h">Three steps to the counter.</h2></header>
-        <Scene />
-        <p class="note">{SAMPLE_LABEL}. Pharmacy names and the map are made up.</p>
-      </div>
-    </section>
+  <section class="strip" aria-label="Where we stand in four words"><Velocity client:media="(min-width: 900px)" texts={['Cash first', 'Staging only', '3 portals', '0 in production']} /></section>
 
-    <section class="section section--tint" id="doors" aria-labelledby="doors-h">
-      <div class="wrap">
-        <header class="sec-head reveal"><p class="eyebrow">Three doors</p><h2 id="doors-h">One service. Three portals.</h2></header>
-        <ol class="deck">
-          <li class="door-card" style="--n:0"><div><span class="door-n" aria-hidden="true">01</span><h3>Patient app</h3><p>Search, order, remind.</p><Chip status="Beta" /></div><div class="door-vis"><PhoneMock screen="order" label="Illustration: an order progressing to ready for pickup, with sample data" /></div></li>
-          <li class="door-card" style="--n:1"><div><span class="door-n" aria-hidden="true">02</span><h3>Pharmacy portal</h3><p>Stock honest. Orders prepared.</p><Chip status="Staging" /></div><div class="door-vis"><BrowserMock kind="pharmacy" /></div></li>
-          <li class="door-card" style="--n:2"><div><span class="door-n" aria-hidden="true">03</span><h3>Hospital portal</h3><p>The day’s appointments, checked in.</p><Chip status="Staging" /></div><div class="door-vis"><BrowserMock kind="hospital" /></div></li>
-        </ol>
-        <p class="note">{SAMPLE_LABEL}. Drawings of the screens, not a live system.</p>
+  <section class="band" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <Mark n="01" label="Who we are" />
+      <h2 id="who-h" class="big-h reveal">A small team in Kigali, building one calm service for medicine and care.</h2>
+      <div class="nums" role="group" aria-label="Three honest numbers">
+        <div class="num-card reveal"><b><Count client:media="(min-width: 900px)" to={3} className="num-big" /></b><span>portals</span></div>
+        <div class="num-card reveal"><b class="num-big">Cash</b><span>first, online payment off</span></div>
+        <div class="num-card reveal"><b class="num-big">0</b><span>in production</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="how" aria-labelledby="how-h">
-      <div class="wrap">
-        <header class="sec-head reveal"><p class="eyebrow">How it works</p><h2 id="how-h">Who does what.</h2></header>
-        <div class="reveal"><Flow only="pickup" /></div>
-        <p class="note"><a href={url('how-it-works/')}>See delivery, video visits and reminders</a></p>
-      </div>
-    </section>
+  <section class="band band--tint" id="find" aria-labelledby="find-h">
+    <div class="wrap">
+      <Mark n="02" label="What E-Vuze does" />
+      <h2 id="find-h" class="big-h reveal">Find it. Order it. Collect it.</h2>
+      <Scene />
+      <p class="note">{SAMPLE_LABEL}. Pharmacy names and the map are made up.</p>
+    </div>
+  </section>
 
-    <section class="section section--tint" id="status" aria-labelledby="status-h">
-      <div class="wrap">
-        <header class="sec-head reveal"><p class="eyebrow">Status</p><h2 id="status-h">Nothing is live until it is.</h2></header>
-        <div class="reveal"><StatusBoard limit={6} details={false} /></div>
-        <p class="note"><a href={url('status/')}>Full board</a> · {REGULATORY_LINE}</p>
-      </div>
-    </section>
+  <section class="band" id="doors" aria-labelledby="doors-h">
+    <div class="wrap">
+      <Mark n="03" label="Three portals" />
+      <h2 id="doors-h" class="big-h reveal">One service, three doors.</h2>
+      <ol class="deck door-list">
+        <li class="door-card"><div><span class="door-n" aria-hidden="true">01</span><h3>Patient app</h3><p>Search, order, remind.</p><Chip status="Beta" /></div><div class="door-vis"><PhoneMock screen="order" label="Illustration: an order ready for pickup, with sample data" /></div></li>
+        <li class="door-card"><div><span class="door-n" aria-hidden="true">02</span><h3>Pharmacy portal</h3><p>Honest stock. Orders prepared.</p><Chip status="Staging" /></div><div class="door-vis"><BrowserMock kind="pharmacy" /></div></li>
+        <li class="door-card"><div><span class="door-n" aria-hidden="true">03</span><h3>Hospital portal</h3><p>The day’s appointments, checked in.</p><Chip status="Staging" /></div><div class="door-vis"><BrowserMock kind="hospital" /></div></li>
+      </ol>
+      <div class="stack-live" aria-label="The three portals"><Stack client:media="(min-width: 900px)" /></div>
+      <p class="note">{SAMPLE_LABEL}. Drawings of the screens, not a live system.</p>
+    </div>
+  </section>
 
-    <section class="cta" aria-labelledby="cta-h">
-      <div class="wrap cta-in">
-        <h2 id="cta-h">Built in Kigali, with interns and contributors.</h2>
-        <div class="btn-row"><a class="btn btn--light" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={url('about/')}>The team</a></div>
+  <section class="band band--tint" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <Mark n="04" label="How it works" />
+      <h2 id="how-h" class="big-h reveal">Who does what.</h2>
+      <div class="reveal"><Flow only="pickup" /></div>
+      <p class="note"><a href={url('how-it-works/')}>See delivery, video visits and reminders</a></p>
+    </div>
+  </section>
+
+  <section class="band band--dark" id="today" aria-labelledby="today-h">
+    <div class="wrap">
+      <Mark n="05" label="Where it is today" />
+      <h2 id="today-h" class="big-h reveal">Nothing is live until it is.</h2>
+      <div class="reveal"><StatusBoard limit={6} details={false} /></div>
+      <div class="reveal gap-top"><Stages /></div>
+      <p class="note"><a href={url('status/')}>Full status board</a> · {REGULATORY_LINE}</p>
+    </div>
+  </section>
+
+  <section class="band" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <Mark n="06" label="The team" />
+      <h2 id="team-h" class="big-h reveal">The people behind it.</h2>
+      <TeamGrid />
+      <p class="note">With thanks to our interns and contributors.</p>
+    </div>
+  </section>
+
+  <section class="band band--dark cta" id="contact" aria-labelledby="cta-h">
+    <div class="cta-fx" aria-hidden="true"><DotsFx client:media="(min-width: 900px)" /></div>
+    <div class="wrap cta-in">
+      <Mark n="07" label="Talk to us" />
+      <h2 id="cta-h" class="big-h">Ask for beta access, or say hello.</h2>
+      <div class="btn-row">
+        <MagnetBtn client:media="(min-width: 900px)" className="btn btn--light" href={mailto('E-Vuze beta access request')}>Request beta access</MagnetBtn>
+        <a class="btn btn--ghost" href={url('contact/')}>All contact options</a>
+        <a class="btn btn--ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18} /> GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

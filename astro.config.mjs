@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 
 // The official site is the Vercel deployment. Override for another host with
 //   SITE_URL=https://example.org SITE_BASE=/ npm run build
@@ -11,6 +12,6 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (p) => !p.includes('/404') })],
+  integrations: [react(), sitemap({ filter: (p) => !p.includes('/404') })],
   build: { inlineStylesheets: 'always' },
 });

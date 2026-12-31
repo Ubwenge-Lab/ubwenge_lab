@@ -1,14 +1,16 @@
 /**
- * First names and titles as stated by the owner (1 Jan 2027). Work emails and LinkedIn links are exactly the ones
- * already published on the previous site (see git history of this file); none were added or guessed.
- * The owner approved showing them (1 Jan 2027). Remove a line here if a person asks.
+ * Full names and full titles exactly as the previous site's team page read (Ubwenge-Lab/ubwenge_lab, `main`, team.html),
+ * which is also where the work emails and LinkedIn links come from (kept in git history of this file). Nothing added or guessed.
+ * People who have left (interns, past contributors) are deliberately not listed.
+ * Note: the old page tagged Daniel "Ceo & co founder" but his title line read "Chief Executive Officer"; we use the title line.
+ * Robert's title line read "Chief Product Officer & HR".
  */
-export interface Member { name: string; initials: string; role: string; email?: string; linkedin?: string; }
+export interface Member { slug: string; name: string; role: string; email?: string; linkedin?: string; }
 
 export const TEAM: ReadonlyArray<Member> = [
-  { name: 'Daniel', initials: 'D', role: 'CEO', email: 'd.gakumban@alustudent.com', linkedin: 'https://linkedin.com/in/daniel-ntwali-b39abb216' },
-  { name: 'Annie', initials: 'A', role: 'COO', email: 'a.bwiza1@alustudent.com', linkedin: 'https://rw.linkedin.com/in/bwiza-annie-0457a131a' },
-  { name: 'Samantha', initials: 'S', role: 'CFO', email: 's.umuhirei@alustudent.com', linkedin: 'https://www.linkedin.com/in/samantha-umuhire-ineza-083338356' },
-  { name: 'Robert', initials: 'R', role: 'CPO', email: 'r.niyonkuru@alustudent.com', linkedin: 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b' },
-  { name: 'Nelly', initials: 'N', role: 'CTO', email: 't.nelly@alustudent.com', linkedin: 'https://www.linkedin.com/in/teta-butera-nelly/' },
+  { slug: 'daniel', name: 'Daniel Gakumba Ntwali', role: 'Chief Executive Officer', email: 'd.gakumban@alustudent.com', linkedin: 'https://linkedin.com/in/daniel-ntwali-b39abb216' },
+  { slug: 'annie', name: 'Bwiza Annie Pierre', role: 'Chief Operating Officer', email: 'a.bwiza1@alustudent.com', linkedin: 'https://rw.linkedin.com/in/bwiza-annie-0457a131a' },
+  { slug: 'samantha', name: 'Samantha Umuhire Ineza', role: 'Chief Financial Officer', email: 's.umuhirei@alustudent.com', linkedin: 'https://www.linkedin.com/in/samantha-umuhire-ineza-083338356' },
+  { slug: 'robert', name: 'Robert Mitali Tony Niyonkuru', role: 'Chief Product Officer & HR', email: 'r.niyonkuru@alustudent.com', linkedin: 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b' },
+  { slug: 'nelly', name: 'Butera Teta Nelly', role: 'Chief Technology Officer', email: 't.nelly@alustudent.com', linkedin: 'https://www.linkedin.com/in/teta-butera-nelly/' },
 ];

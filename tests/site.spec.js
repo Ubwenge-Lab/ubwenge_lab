@@ -136,19 +136,19 @@ test('flow diagram: four flows, tab switching', async ({ page }) => {
   await expect(page.locator('#flow-reminders')).toBeVisible();
 });
 
-test('pause motion: toggles, remembers, stops the dot field', async ({ page }) => {
+test('pause motion: toggles, remembers, stops the Aurora backdrop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const html = page.locator('html');
   await expect(html).toHaveAttribute('data-motion', 'on');
-  await expect(page.locator('.hero-fx.has-canvas')).toHaveCount(1);
+  await expect(page.locator('.hero-live canvas')).toHaveCount(1);
   const btn = page.locator('.site-header [data-motion-toggle]');
   await expect(btn).toHaveText(/Pause motion/);
   await btn.click();
   await expect(html).toHaveAttribute('data-motion', 'off');
   await expect(btn).toHaveText(/Play motion/);
   await expect(btn).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.hero-fx.has-canvas')).toHaveCount(0);
+  await expect(page.locator('.hero-live canvas')).toHaveCount(0);
   await expect(html).not.toHaveClass(/scene-on/);
   await page.reload();
   await expect(html).toHaveAttribute('data-motion', 'off');
@@ -160,14 +160,14 @@ test('motion is off on phones and under reduced motion, and the control stays vi
   const phone = await browser.newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   await phone.goto('/');
   await expect(phone.locator('html')).toHaveAttribute('data-motion', 'off');
-  await expect(phone.locator('.hero-fx.has-canvas')).toHaveCount(0);
+  await expect(phone.locator('.hero-live canvas')).toHaveCount(0);
   await expect(phone.locator('.site-footer [data-motion-toggle]')).toBeVisible();
   await phone.close();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rm = await ctx.newPage();
   await rm.goto('/');
   await expect(rm.locator('html')).toHaveAttribute('data-motion', 'off');
-  await expect(rm.locator('.hero-fx.has-canvas')).toHaveCount(0);
+  await expect(rm.locator('.hero-live canvas')).toHaveCount(0);
   await expect(rm.locator('.site-header [data-motion-toggle]')).toBeVisible();
   await ctx.close();
 });
@@ -188,18 +188,35 @@ test('pinned scene follows the steps on desktop, stacks on phone', async ({ page
   await expect(page.locator('.scene-step').first()).toBeVisible();
 });
 
-test('team: first names and titles, contact links are labelled and 44px', async ({ page }) => {
+test('team: full names and titles from the old record, contact links labelled and 44px', async ({ page }) => {
   await page.goto('/about/');
-  const people = page.locator('.person');
+  const people = page.locator('.member');
   await expect(people).toHaveCount(5);
-  await expect(people.filter({ hasText: 'CEO' })).toHaveCount(1);
-  for (const l of await page.locator('.person .ico').all()) {
+  for (const t of ['Daniel Gakumba Ntwali', 'Chief Executive Officer', 'Bwiza Annie Pierre', 'Chief Operating Officer', 'Samantha Umuhire Ineza', 'Chief Financial Officer', 'Butera Teta Nelly', 'Chief Technology Officer', 'Robert Mitali Tony Niyonkuru', 'Chief Product Officer & HR']) {
+    await expect(page.locator('.team')).toContainText(t);
+  }
+  for (const gone of ['Terance', 'Tresor', 'Uwera']) await expect(page.locator('body')).not.toContainText(gone);
+  for (const l of await page.locator('.member .ico').all()) {
     expect(await l.getAttribute('aria-label')).toBeTruthy();
     const b = await l.boundingBox();
     expect(b.width).toBeGreaterThanOrEqual(44);
     expect(b.height).toBeGreaterThanOrEqual(44);
   }
   for (const l of await page.locator('a[href*="linkedin.com"]').all()) expect(await l.getAttribute('rel')).toContain('noopener');
+});
+
+test('React Bits effects load lazily on desktop: velocity strip, rotating word, portal stack', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.rot .rot-main')).toHaveCount(1, { timeout: 15000 });
+  await page.locator('.strip').scrollIntoViewIfNeeded();
+  await expect(page.locator('.vel')).toHaveCount(1, { timeout: 15000 });
+  await expect(page.locator('html')).toHaveClass(/rb-stack/, { timeout: 15000 });
+  await expect(page.locator('.scroll-stack-card')).toHaveCount(3);
+  await page.locator('[data-motion-toggle]').first().click();
+  await expect(page.locator('html')).not.toHaveClass(/rb-stack/);
+  await expect(page.locator('.door-list')).toBeVisible();
+  await expect(page.locator('.strip-static li')).toHaveCount(4);
 });
 
 test('404 page is served for unknown paths', async ({ page }) => {

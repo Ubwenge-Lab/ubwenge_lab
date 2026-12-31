@@ -1,0 +1,18 @@
+---
+import Tilt from './fx/Tilt.jsx';
+import Icon from './Icon.astro';
+import { TEAM } from '../config/team';
+---
+<ul class="team">
+  {TEAM.map((p) => (
+    <li class="member">
+      <Tilt client:media="(min-width: 900px)" src={`/team/${p.slug}.svg`.replace(/^\//, import.meta.env.BASE_URL)} alt={`Initial portrait tile for ${p.name}`} name={p.name} role={p.role} />
+      <strong>{p.name}</strong>
+      <span class="member-role">{p.role}</span>
+      <span class="links">
+        {p.email && <a class="ico" href={`mailto:${p.email}?subject=${encodeURIComponent('Hello from the Ubwenge Lab website')}`} aria-label={`Email ${p.name}`}><Icon name="mail" size={20} /></a>}
+        {p.linkedin && <a class="ico" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}><Icon name="linkedin" size={20} /></a>}
+      </span>
+    </li>
+  ))}
+</ul>

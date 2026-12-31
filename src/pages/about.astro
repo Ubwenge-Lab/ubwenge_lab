@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { TEAM } from '../config/team';
-import Icon from '../components/Icon.astro';
+import SpotGrid from '../components/fx/SpotGrid.jsx';
+import TeamGrid from '../components/TeamGrid.astro';
 import { GITHUB_URL, LOCATION, url } from '../config/site';
 const principles = [
   ['Check every claim', 'Checked against the code, or labelled design, sample or plan.'],
@@ -28,24 +28,16 @@ const principles = [
     <section class="section section--tint" aria-labelledby="how-h">
       <div class="wrap">
         <header class="sec-head reveal"><p class="eyebrow">How we work</p><h2 id="how-h">Four habits.</h2></header>
-        <ul class="cards cards--2">{principles.map(([t, d]) => <li class="card reveal" data-spot><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        <SpotGrid client:media="(min-width: 900px)" items={principles.map(([title, text]) => ({ title, text }))} />
       </div>
     </section>
-    {TEAM.length > 0 && (
-      <section class="section" id="team" aria-labelledby="team-h">
+          <section class="section" id="team" aria-labelledby="team-h">
         <div class="wrap">
           <header class="sec-head reveal"><p class="eyebrow">Team</p><h2 id="team-h">The people behind Ubwenge Lab.</h2>
             <p class="lede">With thanks to our interns and contributors.</p></header>
-          <ul class="people">{TEAM.map((p) => (
-            <li class="person reveal"><span class="avatar" aria-hidden="true">{p.initials}</span><strong>{p.name}</strong><span>{p.role}</span>
-              {(p.email || p.linkedin) && <span class="links">
-                {p.email && <a class="ico" href={`mailto:${p.email}?subject=${encodeURIComponent('Hello from the Ubwenge Lab website')}`} aria-label={`Email ${p.name}`}><Icon name="mail" size={20} /></a>}
-                {p.linkedin && <a class="ico" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}><Icon name="linkedin" size={20} /></a>}
-              </span>}</li>
-          ))}</ul>
+          <TeamGrid />
         </div>
       </section>
-    )}
     <section class="cta" aria-labelledby="cta-h">
       <div class="wrap cta-in"><h2 id="cta-h">Want to work with us?</h2>
         <div class="btn-row"><a class="btn btn--light" href={url('contact/')}>Get in touch</a><a class="btn btn--ghost" href={url('e-vuze/')}>See E-Vuze</a></div></div>

@@ -1,0 +1,6 @@
+---
+/** Section marker: brass number, hairline, label. */
+interface Props { n: string; label: string; }
+const { n, label } = Astro.props;
+---
+<p class="mark"><span class="mark-n" aria-hidden="true">{n}</span><span class="mark-l">{label}</span></p>

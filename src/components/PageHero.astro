@@ -1,14 +1,16 @@
 ---
-/** Deep-forest first screen shared by every page. `home` makes it taller and adds the interactive dot field. */
+import HeroFx from './fx/HeroFx.jsx';
+import DotsFx from './fx/DotsFx.jsx';
+/** Deep-forest first screen shared by every page. `home` is full height with the Aurora backdrop; other pages use DotGrid. */
 interface Props { eyebrow: string; title?: string; home?: boolean; }
 const { eyebrow, title, home = false } = Astro.props;
 const words = title ? title.split(' ') : [];
 ---
 <section class:list={['hero', { 'hero--home': home }]} data-hero>
   <div class="hero-fx" aria-hidden="true">
-    <span class="hero-aurora hero-aurora--a"></span>
-    <span class="hero-aurora hero-aurora--b"></span>
-    <canvas class="hero-dots" data-dots></canvas>
+    <div class="hero-live">
+      {home ? <HeroFx client:media="(min-width: 900px)" /> : <DotsFx client:media="(min-width: 900px)" />}
+    </div>
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">

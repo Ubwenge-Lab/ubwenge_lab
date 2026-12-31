@@ -17,10 +17,14 @@
     "lh": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.13",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/inter": "^5.3.2",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

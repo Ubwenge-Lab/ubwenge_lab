@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import PhoneMock from '../components/PhoneMock.astro';
 import Chip from '../components/Chip.astro';
 import Icon from '../components/Icon.astro';
+import SpotGrid from '../components/fx/SpotGrid.jsx';
 import { SAMPLE_LABEL } from '../data/sample';
 import { PRIVACY_URL, REGULATORY_LINE, url } from '../config/site';
 const patient = [
@@ -30,18 +31,14 @@ const privacy = [
     <section class="section" aria-labelledby="patient-h">
       <div class="wrap">
         <header class="sec-head reveal"><p class="eyebrow">For patients</p><h2 id="patient-h">What the patient app does.</h2></header>
-        <ul class="cards cards--2">{patient.map(([t, d]) => <li class="card reveal" data-spot><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        <SpotGrid client:media="(min-width: 900px)" items={patient.map(([title, text]) => ({ title, text }))} />
         <p class="note">Android beta, by invitation. No store listing yet.</p>
       </div>
     </section>
     <section class="section section--tint" aria-labelledby="orgs-h">
       <div class="wrap">
         <header class="sec-head reveal"><p class="eyebrow">For pharmacies and hospitals</p><h2 id="orgs-h">Tools behind the counter.</h2></header>
-        <ul class="cards cards--3">
-          <li class="card reveal" data-spot><div class="card-top"><h3>Pharmacy tools</h3><Chip status="Staging" /></div><p>Stock, orders, prescriptions.</p></li>
-          <li class="card reveal" data-spot><div class="card-top"><h3>Hospital tools</h3><Chip status="Staging" /></div><p>Appointments, check-in, video.</p></li>
-          <li class="card reveal" data-spot><div class="card-top"><h3>Admin and audit</h3><Chip status="Staging" /></div><p>Admin roles and an audit log.</p></li>
-        </ul>
+        <SpotGrid client:media="(min-width: 900px)" cols={3} items={[{ title: 'Pharmacy tools', text: 'Stock, orders, prescriptions.', chip: 'Staging' }, { title: 'Hospital tools', text: 'Appointments, check-in, video.', chip: 'Staging' }, { title: 'Admin and audit', text: 'Admin roles and an audit log.', chip: 'Staging' }]} />
         <p class="note">Staging: built and tested, not launched.</p>
       </div>
     </section>
@@ -49,7 +46,7 @@ const privacy = [
       <div class="wrap">
         <header class="sec-head reveal"><p class="eyebrow">Privacy and trust</p><h2 id="priv-h">Four privacy answers.</h2>
           <p class="lede">Draft policy, may change. <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Read the privacy policy (draft)<span class="sr-only"> (opens in a new tab)</span></a>.</p></header>
-        <ol class="cards cards--2 numbered">{privacy.map(([t, d]) => <li class="card reveal"><h3>{t}</h3><p>{d}</p></li>)}</ol>
+        <SpotGrid client:media="(min-width: 900px)" numbered items={privacy.map(([title, text]) => ({ title, text }))} />
         <p class="note">{REGULATORY_LINE}.</p>
       </div>
     </section>

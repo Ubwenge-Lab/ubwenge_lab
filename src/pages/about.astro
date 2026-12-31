@@ -1,82 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import { Picture } from 'astro:assets';
+import PageHero from '../components/PageHero.astro';
 import { TEAM } from '../config/team';
-import { LOCATION, mailto, url } from '../config/site';
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp,avif}', { eager: true });
-const pillars = [
-  ['Mission', 'Advance healthcare access', 'To advance healthcare access through technology that connects patients, healthcare providers and pharmacies.'],
-  ['Vision', 'Healthcare within reach', 'A future where people across Africa can reach quality healthcare through connected digital infrastructure.'],
-  ['Approach', 'Long-term platforms, not patches', 'We build platforms meant to last, designed for sustainability and real-world conditions.'],
-];
-const values = [
-  ['Impact-driven', 'Every decision starts from one question: does this improve a patient\u2019s day?'],
-  ['Useful technology', 'We use new technology only when it solves a real problem. Patient wellbeing is the goal.'],
-  ['Collaboration', 'We work with healthcare providers and patients to build what communities actually need.'],
-  ['Built to last', 'We build systems designed to last, rather than short-lived projects that fade when funding does.'],
-];
-const barriers = [
-  ['Long waits', 'Patients can wait hours for appointments and consultations.'],
-  ['Fragmented systems', 'Hospitals, pharmacies and clinics often work in silos.'],
-  ['Finding medicine', 'Finding a medicine can mean visiting several pharmacies.'],
-  ['Information gaps', 'It is hard to know when you need a hospital and when a pharmacy will do.'],
+import Icon from '../components/Icon.astro';
+import { GITHUB_URL, LOCATION, url } from '../config/site';
+const principles = [
+  ['Check every claim', 'Checked against the code, or labelled design, sample or plan.'],
+  ['Cash first', 'Online payment is built, and off.'],
+  ['Say what is staging', 'Nothing is called live until it is.'],
+  ['Built to be used', 'Calm screens, plain words, phone first.'],
 ];
 ---
-<Base title="About" description="Ubwenge Lab is a technology company founded in Rwanda, building healthcare access tools. Our mission, approach, values and the people behind E-Vuze.">
-  <section class="page-hero section--wash" data-chapter="About"><div class="wrap">
-    <span class="eyebrow">About Ubwenge Lab</span>
-    <h1 class="kinetic"><Kinetic text="A lab built for smarter healthcare access in Africa." /></h1>
-    <p class="lede">Ubwenge Lab is a technology company founded in Rwanda and based in {LOCATION}. We build E-Vuze, and we design for the real conditions of local healthcare: distance, queues and fragmented records.</p>
-  </div></section>
-
-  <section class="section" id="pillars" data-chapter="Pillars" aria-labelledby="pillars-h"><div class="wrap stack" style="gap:40px">
-    <div class="reveal"><span class="eyebrow">Our pillars</span><h2 id="pillars-h">Mission, vision and approach</h2></div>
-    <div class="grid grid--3">
-      {pillars.map(([k, t, d], i) => <article class="card reveal" data-card><span class="num" aria-hidden="true">0{i + 1}</span><p class="kicker-sm" style="margin-top:12px">{k}</p><h3>{t}</h3><p class="muted">{d}</p></article>)}
-    </div>
-  </div></section>
-
-  <section class="section section--sand" id="values" data-chapter="Values" aria-labelledby="values-h"><div class="wrap stack" style="gap:40px">
-    <div class="reveal"><span class="eyebrow">Our values</span><h2 id="values-h">What drives us</h2></div>
-    <div class="grid grid--4">
-      {values.map(([t, d]) => <article class="card reveal" data-card><h3>{t}</h3><p class="muted">{d}</p></article>)}
-    </div>
-  </div></section>
-
-  <section class="section section--dark chapter grain" id="why" data-chapter="Why healthcare" aria-labelledby="why-h"><svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg><div class="wrap stack" style="gap:40px">
-    <div class="reveal"><span class="eyebrow">Why healthcare</span><h2 id="why-h">The barriers we are working on</h2></div>
-    <div class="grid grid--4">
-      {barriers.map(([t, d]) => <div class="reveal"><h3>{t}</h3><p class="muted" style="margin-top:8px">{d}</p></div>)}
-    </div>
-  </div></section>
-
-  {TEAM.length > 0 && (
-    <section class="section" id="team" data-chapter="Team" aria-labelledby="team-h"><div class="wrap stack" style="gap:32px">
-      <div class="reveal"><span class="eyebrow">Team</span><h2 id="team-h">The people behind Ubwenge Lab</h2></div>
-      <ul class="people">{TEAM.map((p) => {
-        const img = p.photo ? photos[`../assets/team/${p.photo}`]?.default : undefined;
-        return (
-          <li class="reveal person" data-card>
-            {img
-              ? <Picture class="avatar" src={img} alt={p.name} width={160} height={160} widths={[160, 320]} sizes="80px" formats={['avif', 'webp']} loading="lazy" style={`object-position:${p.focus ?? '50% 25%'}`} />
-              : <span class="avatar avatar--initials" role="img" aria-label={`${p.name}, initials`}>{p.initials}</span>}
-            <strong>{p.name}</strong><span>{p.role}</span>
-            {(p.email || p.linkedin || p.github) && (
-              <span class="links">
-                {p.email && <a class="ico" href={`mailto:${p.email}`} aria-label={`Email ${p.name}`}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>}
-                {p.linkedin && <a class="ico" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.85h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"/></svg></a>}
-                {p.github && <a class="ico" href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub (opens in a new tab)`}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>}
-              </span>
-            )}
-          </li>
-        );
-      })}</ul>
-    </div></section>
-  )}
-
-  <section class="section section--sand"><div class="wrap grid grid--2">
-    <h2>Want to work with us?</h2>
-    <div class="btn-row"><a class="btn" href={mailto('Working with Ubwenge Lab')}>Write to us</a><a class="btn btn--ghost" href={url('e-vuze/')}>See E-Vuze</a></div>
-  </div></section>
+<Base title="About" description="Ubwenge Lab is a small team building E-Vuze for Rwanda, with interns and contributors. Our aim, how we work and the people behind the product.">
+  <PageHero eyebrow="About Ubwenge Lab" title="A small lab building healthcare access for Rwanda.">
+    <p class="lede">Building E-Vuze in {LOCATION}. This site’s code is <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">on GitHub<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  </PageHero>
+  <div class="sheet">
+    <section class="section" aria-labelledby="aim-h">
+      <div class="wrap grid-2">
+        <header class="sec-head reveal"><p class="eyebrow">Our aim</p><h2 id="aim-h">Healthcare within reach.</h2></header>
+        <div class="reveal stack">
+          <p class="lede">Mission: advance healthcare access by connecting patients, providers and pharmacies.</p>
+          <p class="lede">Vision, an aim not a result: quality care within reach. Today: Rwanda only.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tint" aria-labelledby="how-h">
+      <div class="wrap">
+        <header class="sec-head reveal"><p class="eyebrow">How we work</p><h2 id="how-h">Four habits.</h2></header>
+        <ul class="cards cards--2">{principles.map(([t, d]) => <li class="card reveal" data-spot><h3>{t}</h3><p>{d}</p></li>)}</ul>
+      </div>
+    </section>
+    {TEAM.length > 0 && (
+      <section class="section" id="team" aria-labelledby="team-h">
+        <div class="wrap">
+          <header class="sec-head reveal"><p class="eyebrow">Team</p><h2 id="team-h">The people behind Ubwenge Lab.</h2>
+            <p class="lede">With thanks to our interns and contributors.</p></header>
+          <ul class="people">{TEAM.map((p) => (
+            <li class="person reveal"><span class="avatar" aria-hidden="true">{p.initials}</span><strong>{p.name}</strong><span>{p.role}</span>
+              {(p.email || p.linkedin) && <span class="links">
+                {p.email && <a class="ico" href={`mailto:${p.email}?subject=${encodeURIComponent('Hello from the Ubwenge Lab website')}`} aria-label={`Email ${p.name}`}><Icon name="mail" size={20} /></a>}
+                {p.linkedin && <a class="ico" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}><Icon name="linkedin" size={20} /></a>}
+              </span>}</li>
+          ))}</ul>
+        </div>
+      </section>
+    )}
+    <section class="cta" aria-labelledby="cta-h">
+      <div class="wrap cta-in"><h2 id="cta-h">Want to work with us?</h2>
+        <div class="btn-row"><a class="btn btn--light" href={url('contact/')}>Get in touch</a><a class="btn btn--ghost" href={url('e-vuze/')}>See E-Vuze</a></div></div>
+    </section>
+  </div>
 </Base>

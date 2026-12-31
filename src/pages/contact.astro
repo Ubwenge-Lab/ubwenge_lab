@@ -1,39 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import { CONTACT_EMAIL, LOCATION, PRIVACY_URL, mailto } from '../config/site';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT_EMAIL, GITHUB_URL, LOCATION, PRIVACY_URL, mailto } from '../config/site';
 const roles = ['Patient', 'Pharmacy', 'Hospital or clinic', 'Partner'];
 ---
-<Base title="Contact" description="Write to Ubwenge Lab or request beta access to E-Vuze. We reply by email.">
-  <section class="page-hero section--wash" data-chapter="Contact"><div class="wrap">
-    <span class="eyebrow">Contact and beta</span>
-    <h1 class="kinetic"><Kinetic text="Ask for beta access or write to us." /></h1>
-    <p class="lede">We are based in {LOCATION}. Email us and a person will reply.</p>
-  </div></section>
-
-  <section class="section" id="write" data-chapter="Write to us" aria-labelledby="write-h"><div class="wrap grid grid--2" style="align-items:start">
-    <div class="stack reveal">
-      <h2 id="write-h">Write to us</h2>
-      <p class="muted">This opens your email app. We do not run a contact form yet, so nothing you type here is sent anywhere until you send the email yourself.</p>
-      <div class="btn-row"><a class="btn" href={mailto('Hello from the Ubwenge Lab website')}>Write to us</a></div>
-      <p class="muted">Or email <a href={mailto()}>{CONTACT_EMAIL}</a> directly.</p>
-    </div>
-    <div class="card gborder stack reveal" data-card>
-      <h2 style="font-size:1.75rem">Request beta access</h2>
-      <p class="muted">Pick the description that fits you. It starts an email with the right subject.</p>
-      <ul class="link-list">
-        {roles.map((r) => <li><a href={mailto(`E-Vuze beta access request: ${r}`)}>{r}</a></li>)}
-      </ul>
-      <p class="note">We only use what you send to reply to your request. See the <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy (draft)</a>.</p>
-    </div>
-  </div></section>
-
-  <section class="section section--dark chapter chapter--last grain" id="reply" data-chapter="We reply" aria-labelledby="reply-h">
-    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
-    <div class="wrap grid grid--2 reveal">
-      <div class="stack"><span class="eyebrow">A real person replies</span><h2 id="reply-h">From Kigali, by email.</h2></div>
-      <div class="stack"><p class="muted">Tell us whether you are a patient, pharmacy, hospital or partner, and we will answer from {LOCATION}.</p>
-        <div class="btn-row"><a class="btn btn--gold" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={mailto()}>Write to us</a></div></div>
-    </div>
-  </section>
+<Base title="Contact" description="Write to Ubwenge Lab or ask for beta access to E-Vuze, the healthcare access platform we are building for Rwanda.">
+  <PageHero eyebrow="Contact and beta" title="Ask for beta access, or write to us.">
+    <p class="lede">{LOCATION}. No form: your email app opens, and nothing is sent until you send it.</p>
+  </PageHero>
+  <div class="sheet">
+    <section class="section" aria-labelledby="ways-h">
+      <div class="wrap">
+        <h2 id="ways-h" class="sr-only">Ways to reach us</h2>
+        <ul class="cards cards--2">
+          <li class="card reveal" data-spot>
+            <h3>Email</h3>
+            <p><a href={mailto()}>{CONTACT_EMAIL}</a></p>
+            <p><a class="btn" href={mailto('Hello from the Ubwenge Lab website')}>Write to us <Icon name="arrow" size={18} /></a></p>
+          </li>
+          <li class="card reveal" data-spot>
+            <h3>GitHub</h3>
+            <p>This site and our public work.</p>
+            <p><a class="btn btn--ghost-dark" href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18} /> Open GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section--tint" aria-labelledby="beta-h">
+      <div class="wrap grid-2">
+        <header class="sec-head reveal"><p class="eyebrow">Beta access</p><h2 id="beta-h">Tell us who you are.</h2>
+          <p class="lede">Android beta, by invitation. Pick one.</p></header>
+        <ul class="roles reveal">{roles.map((r) => <li><a href={mailto(`E-Vuze beta access request: ${r}`)}>{r}<Icon name="arrow" size={18} /></a></li>)}</ul>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="sec-h">
+      <div class="wrap grid-2">
+        <header class="sec-head reveal"><p class="eyebrow">Security and privacy</p><h2 id="sec-h">Found a problem?</h2></header>
+        <div class="reveal stack"><p class="lede">Report it privately by email, not in public. See the <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy (draft)<span class="sr-only"> (opens in a new tab)</span></a>.</p></div>
+      </div>
+    </section>
+  </div>
 </Base>

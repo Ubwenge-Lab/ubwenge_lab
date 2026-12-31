@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StatusBoard from '../components/StatusBoard.astro';
+import Stages from '../components/Stages.astro';
+import Chip from '../components/Chip.astro';
+import { REGULATORY_LINE, STATUS_REVIEWED, url } from '../config/site';
+const legend = [
+  ['Beta', 'In the hands of invited testers.'],
+  ['Staging', 'Built and tested on the staging environment. Not launched.'],
+  ['In development', 'Partly built. Gaps are named.'],
+  ['In review', 'Built, waiting for a person to check it.'],
+  ['Off', 'Built, switched off on purpose.'],
+  ['Planned', 'Not built.'],
+] as const;
+---
+<Base title="Status" description="The honest status of every part of E-Vuze: patient app, pharmacy and hospital tools, admin, video visits, records, payments, languages and AI. Staging only, nothing in production.">
+  <PageHero eyebrow="Status board" title="Nothing is called live until it is.">
+    <p class="lede">Nothing runs in production. Last checked: {STATUS_REVIEWED}.</p>
+  </PageHero>
+  <div class="sheet">
+    <section class="section" aria-labelledby="board-h">
+      <div class="wrap">
+        <h2 id="board-h" class="sr-only">Every part of E-Vuze</h2>
+        <div class="reveal"><StatusBoard /></div>
+        <p class="note">{REGULATORY_LINE}. We do not claim approval from any authority.</p>
+      </div>
+    </section>
+    <section class="section section--tint" aria-labelledby="legend-h">
+      <div class="wrap grid-2">
+        <header class="sec-head reveal"><p class="eyebrow">Reading the labels</p><h2 id="legend-h">What the labels mean.</h2>
+          <p class="lede">No “Live” label yet, because nothing is live.</p></header>
+        <ul class="legend reveal">{legend.map(([s, d]) => <li><Chip status={s} /><span>{d}</span></li>)}</ul>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="stages-h">
+      <div class="wrap">
+        <header class="sec-head reveal"><p class="eyebrow">Progress</p><h2 id="stages-h">Stages, no launch date.</h2></header>
+        <div class="reveal"><Stages /></div>
+        <p class="note"><a href={url('how-it-works/')}>How the parts fit together</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

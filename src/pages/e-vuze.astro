@@ -1,43 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import Chip, { type Status } from '../components/Chip.astro';
-import PhoneCard from '../components/PhoneCard.astro';
-import { PRIVACY_URL, REGULATORY_LINE, mailto } from '../config/site';
-const parts: Array<[string, Status, string]> = [
-  ['Patient app', 'Beta', 'Search nearby pharmacy stock and send prescriptions.'],
-  ['Pharmacy tools', 'In development', 'Stock updates and prescription review for pharmacies.'],
-  ['Hospital tools', 'In development', 'Appointments and clinic queues for hospitals and clinics.'],
-  ['Health records', 'In development', 'A personal record you control and can share with a clinic or pharmacy.'],
-  ['Telemedicine', 'Planned', 'Remote consultations.'],
-  ['AI triage', 'Planned', 'Guidance on when to see a hospital and when a pharmacy will do. Not built yet.'],
+import PageHero from '../components/PageHero.astro';
+import PhoneMock from '../components/PhoneMock.astro';
+import Chip from '../components/Chip.astro';
+import Icon from '../components/Icon.astro';
+import { SAMPLE_LABEL } from '../data/sample';
+import { PRIVACY_URL, REGULATORY_LINE, url } from '../config/site';
+const patient = [
+  ['Search without an account', 'See which pharmacies record the medicine in stock.'],
+  ['Order for pickup or delivery', 'Cash first. A flat delivery fee is quoted up front.'],
+  ['Prescriptions and visits together', 'Scan a prescription. Keep orders and visits in one place.'],
+  ['Appointments, with video', 'Book, get reminders, join online visits.'],
+];
+const privacy = [
+  ['What we collect', 'What you give us, your location for nearby search, a push token, and error reports.'],
+  ['Who can see it', 'A hospital links to your record only with your consent code. Facilities are verified.'],
+  ['Deleting your data', 'The service can delete and export. Until the app has screens for it, ask us.'],
+  ['Who to contact', 'Use the contact page. The final policy will name a privacy contact.'],
 ];
 ---
-<Base title="E-Vuze" description="E-Vuze is Ubwenge Lab's healthcare access platform for Rwanda: find medicine at nearby pharmacies, keep records, and give clinics and pharmacies clear tools. See what is Beta and what is still planned.">
-  <section class="page-hero section--wash" data-chapter="E-Vuze"><div class="wrap grid grid--7-5">
-    <div>
-      <span class="eyebrow">E-Vuze</span>
-      <h1 class="kinetic"><Kinetic text="One calm place for medicine, records and care." /></h1>
-      <p class="lede">E-Vuze connects patients, pharmacies and clinics. Below is exactly what exists today and what does not.</p>
-      <div class="btn-row" style="margin-top:28px"><a class="btn" href={mailto('E-Vuze beta access request')}>Request beta access</a></div>
-    </div>
-    <PhoneCard />
-  </div></section>
-
-  <section class="section" id="status" data-chapter="Status" aria-labelledby="parts-h"><div class="wrap stack" style="gap:40px">
-    <div class="reveal"><span class="eyebrow">Status</span><h2 id="parts-h">The parts of E-Vuze</h2></div>
-    <div class="grid grid--3">
-      {parts.map(([t, s, d]) => <article class="card reveal" data-card><div class="card-head"><h3>{t}</h3><Chip status={s} /></div><p class="muted">{d}</p></article>)}
-    </div>
-    <p class="note">We update these labels as the product changes. Store buttons will appear here only when real listings exist.</p>
-  </div></section>
-
-  <section class="section section--dark chapter chapter--last grain" id="trust" data-chapter="Trust" aria-labelledby="trust-h"><svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg><div class="wrap grid grid--2">
-    <div class="stack reveal"><span class="eyebrow">Trust</span><h2 id="trust-h">Regulation and privacy</h2></div>
-    <div class="stack reveal">
-      <p>{REGULATORY_LINE}.</p>
-      <p class="muted">Our privacy policy and terms are drafts and may change before launch.</p>
-      <p><a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Privacy policy (draft)</a></p>
-    </div>
-  </div></section>
+<Base title="E-Vuze" description="E-Vuze is the healthcare access platform Ubwenge Lab is building for Rwanda: find medicine at nearby pharmacies, order for pickup or delivery, book hospital visits. Patient app in beta, everything else on staging.">
+  <PageHero eyebrow="The product" title="E-Vuze: medicine and care, together.">
+    <Fragment slot="title"><p class="hero-chip"><span class="chip chip--beta">Beta</span> Patient app, Android, by invitation</p></Fragment>
+    <p class="lede">Patients, pharmacies and hospitals in Kigali, on one service. Nothing is in production yet.</p>
+    <div class="btn-row"><a class="btn btn--light" href={url('contact/')}>Ask for beta access <Icon name="arrow" size={18} /></a><a class="btn btn--ghost" href={url('status/')}>See the status board</a></div>
+    <div slot="aside" class="hero-aside"><PhoneMock screen="reminders" label="Illustration: reminders in the patient app, with sample data" /><p class="cap">{SAMPLE_LABEL}</p></div>
+  </PageHero>
+  <div class="sheet">
+    <section class="section" aria-labelledby="patient-h">
+      <div class="wrap">
+        <header class="sec-head reveal"><p class="eyebrow">For patients</p><h2 id="patient-h">What the patient app does.</h2></header>
+        <ul class="cards cards--2">{patient.map(([t, d]) => <li class="card reveal" data-spot><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        <p class="note">Android beta, by invitation. No store listing yet.</p>
+      </div>
+    </section>
+    <section class="section section--tint" aria-labelledby="orgs-h">
+      <div class="wrap">
+        <header class="sec-head reveal"><p class="eyebrow">For pharmacies and hospitals</p><h2 id="orgs-h">Tools behind the counter.</h2></header>
+        <ul class="cards cards--3">
+          <li class="card reveal" data-spot><div class="card-top"><h3>Pharmacy tools</h3><Chip status="Staging" /></div><p>Stock, orders, prescriptions.</p></li>
+          <li class="card reveal" data-spot><div class="card-top"><h3>Hospital tools</h3><Chip status="Staging" /></div><p>Appointments, check-in, video.</p></li>
+          <li class="card reveal" data-spot><div class="card-top"><h3>Admin and audit</h3><Chip status="Staging" /></div><p>Admin roles and an audit log.</p></li>
+        </ul>
+        <p class="note">Staging: built and tested, not launched.</p>
+      </div>
+    </section>
+    <section class="section" id="privacy" aria-labelledby="priv-h">
+      <div class="wrap">
+        <header class="sec-head reveal"><p class="eyebrow">Privacy and trust</p><h2 id="priv-h">Four privacy answers.</h2>
+          <p class="lede">Draft policy, may change. <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Read the privacy policy (draft)<span class="sr-only"> (opens in a new tab)</span></a>.</p></header>
+        <ol class="cards cards--2 numbered">{privacy.map(([t, d]) => <li class="card reveal"><h3>{t}</h3><p>{d}</p></li>)}</ol>
+        <p class="note">{REGULATORY_LINE}.</p>
+      </div>
+    </section>
+    <section class="section section--tint" aria-labelledby="langs-h">
+      <div class="wrap grid-2">
+        <header class="sec-head reveal"><p class="eyebrow">Languages</p><h2 id="langs-h">English, French and Kinyarwanda.</h2></header>
+        <div class="reveal stack"><p class="lede">French and Kinyarwanda await native review. This website is English only for now.</p><p><Chip status="In review" /></p></div>
+      </div>
+    </section>
+  </div>
 </Base>

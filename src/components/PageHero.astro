@@ -1,0 +1,23 @@
+---
+/** Deep-forest first screen shared by every page. `home` makes it taller and adds the interactive dot field. */
+interface Props { eyebrow: string; title?: string; home?: boolean; }
+const { eyebrow, title, home = false } = Astro.props;
+const words = title ? title.split(' ') : [];
+---
+<section class:list={['hero', { 'hero--home': home }]} data-hero>
+  <div class="hero-fx" aria-hidden="true">
+    <span class="hero-aurora hero-aurora--a"></span>
+    <span class="hero-aurora hero-aurora--b"></span>
+    <canvas class="hero-dots" data-dots></canvas>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <slot name="title" />
+      {title && <h1>{words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}</h1>}
+      <slot />
+    </div>
+    <slot name="aside" />
+  </div>
+  <slot name="below" />
+</section>

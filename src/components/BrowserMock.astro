@@ -1,0 +1,35 @@
+---
+import { sample } from '../data/sample';
+interface Props { kind: 'pharmacy' | 'hospital'; }
+const { kind } = Astro.props;
+const label = kind === 'pharmacy'
+  ? 'Illustration: a pharmacy stock list with sample medicines marked in stock, low or out'
+  : 'Illustration: a hospital appointments list with sample entries';
+---
+<figure class="browser" role="img" aria-label={label}>
+  <div class="browser-body" aria-hidden="true">
+    <div class="browser-bar"><i></i><i></i><i></i><span>{kind === 'pharmacy' ? 'Pharmacy portal' : 'Hospital portal'}</span></div>
+    <div class="browser-pane">
+      {kind === 'pharmacy' ? (
+        <>
+          <p class="ph-title">Stock · Sample Pharmacy A</p>
+          <ul class="ph-list">
+            {sample.stockRows.map((r) => (
+              <li><div><strong>{r.medicine}</strong><small>{r.note}</small></div>
+                <span class:list={['ph-tag', r.state === 'in' ? 'ph-tag--in' : r.state === 'low' ? 'ph-tag--low' : 'ph-tag--none']}>{r.state === 'in' ? 'In stock' : r.state === 'low' ? 'Low' : 'Out'}</span></li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <p class="ph-title">Appointments · {sample.hospital}</p>
+          <ul class="ph-list">
+            {sample.appointments.map((a) => (
+              <li><div><strong>{a.time} · {a.reason}</strong><small>{sample.patient} · {sample.doctor}</small></div><span class:list={['ph-tag', a.status === 'Arrived' ? 'ph-tag--in' : '']}>{a.status}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </div>
+</figure>

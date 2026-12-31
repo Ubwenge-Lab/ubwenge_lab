@@ -1,0 +1,45 @@
+---
+import { FLOWS, LANES } from '../data/flows';
+interface Props { only?: string; }
+const { only } = Astro.props;
+const flows = only ? FLOWS.filter((f) => f.id === only) : FLOWS;
+const laneIdx = (l: string) => LANES.indexOf(l as (typeof LANES)[number]);
+---
+<div class="flow" data-flow>
+  {flows.length > 1 && (
+    <div class="flow-tabs" role="group" aria-label="Choose a flow" data-flow-tabs>
+      {flows.map((f, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`flow-${f.id}`} data-flow-id={f.id}>{f.label}</button>)}
+    </div>
+  )}
+  {flows.map((f) => {
+    const n = f.steps.length;
+    return (
+      <section class="flow-panel" id={`flow-${f.id}`} data-flow-panel aria-label={f.label}>
+        <header class="flow-head"><h3>{f.label}</h3><p>{f.summary}</p></header>
+        <div class="seq" style={`--n:${n}`}>
+          {LANES.map((l, i) => <span class="lane" style={`grid-column:${i + 1}`}>{l}</span>)}
+          {LANES.map((_, i) => <span class="rail" aria-hidden="true" style={`grid-column:${i + 1};grid-row:2`}></span>)}
+          <ol class="seq-steps">
+            {f.steps.map((s, i) => {
+              const to = laneIdx(s.lane);
+              const from = i > 0 ? laneIdx(f.steps[i - 1]!.lane) : to;
+              const lo = Math.min(from, to), hi = Math.max(from, to);
+              return (
+                <li class="step" style={`grid-column:${to + 1};grid-row:${i + 1};--i:${i}`}>
+                  {i > 0 && lo !== hi && <span class:list={['hop', { 'hop--rtl': to < from }]} aria-hidden="true" style={`--span:${hi - lo + 1}`}></span>}
+                  <div class="step-card">
+                    <span class="step-n" aria-hidden="true">{i + 1}</span>
+                    <span class="step-lane">{s.lane}</span>
+                    <strong>{s.title}</strong>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <p class="note">Design view of what the code supports on staging. Not a live system. Sample steps only.</p>
+      </section>
+    );
+  })}
+</div>

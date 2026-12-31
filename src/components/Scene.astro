@@ -1,0 +1,87 @@
+---
+/**
+ * Pinned "Find medicine" scene (the site's signature scroll moment, rebuilt without GSAP, Lenis or OGL).
+ * Wide screens: a sticky stage (schematic map, route, phone, floating pack, stock ticker) follows the three steps
+ * as they pass the middle of the viewport. Phones, "Pause motion" and reduced motion: three plain stacked steps.
+ * Everything in the stage is a drawing with sample data and is hidden from assistive tech; the steps carry the words.
+ */
+import Chip from './Chip.astro';
+import { sample } from '../data/sample';
+const steps = [
+  { t: 'Search', d: 'Type the medicine. No account needed to look.', chip: 'Beta' as const },
+  { t: 'Compare', d: 'See which pharmacies have it recorded in stock.', chip: 'Beta' as const },
+  { t: 'Order for pickup', d: 'Reserve it and pay cash at the counter.', chip: 'Staging' as const },
+];
+// schematic pins (percent of the stage), sample names only
+const pins = [
+  { n: 'Sample A', x: 14, y: 36, hit: true, pick: true },
+  { n: 'Sample B', x: 24, y: 62, hit: true },
+  { n: 'Sample C', x: 8, y: 80, hit: false },
+  { n: 'Sample D', x: 12, y: 12, hit: false },
+];
+---
+<div class="scene" data-scene>
+  <ol class="scene-steps">
+    {steps.map((s, i) => (
+      <li class="scene-step" data-step={i}>
+        <span class="scene-n" aria-hidden="true">0{i + 1}</span>
+        <h3>{s.t}</h3>
+        <p>{s.d}</p>
+        <Chip status={s.chip} />
+      </li>
+    ))}
+  </ol>
+  <div class="pstage" data-stage data-active="0" aria-hidden="true">
+    <div class="stage-in">
+      <svg class="stage-map" viewBox="0 0 100 110" preserveAspectRatio="none" focusable="false">
+        <defs><pattern id="g" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#1F5D4C" stroke-opacity=".08" stroke-width=".25"/></pattern></defs>
+        <rect width="100" height="110" fill="url(#g)"/>
+        <path d="M-2 62C14 56 26 70 42 64S70 46 102 56" fill="none" stroke="#1F5D4C" stroke-opacity=".13" stroke-width="4" stroke-linecap="round"/>
+        <path d="M12 -2C16 20 8 40 20 60S28 96 22 112" fill="none" stroke="#B08A3E" stroke-opacity=".5" stroke-width=".4" stroke-dasharray=".4 1.6"/>
+        <path class="stage-route" pathLength="1" d="M49 24C38 24 26 30 15 39.6" fill="none" stroke="#1F5D4C" stroke-width=".9" stroke-linecap="round"/>
+      </svg>
+      <span class="stage-cap">Kigali · schematic · sample data</span>
+      {pins.map((p) => (
+        <span class:list={['pin', { 'pin--hit': p.hit, 'pin--pick': p.pick }]} style={`left:${p.x}%;top:${p.y}%`}><i></i><b>{p.n}</b></span>
+      ))}
+      <div class="stage-pack">
+        <svg viewBox="0 0 120 96" width="110" height="88" focusable="false">
+          <polygon points="20,34 40,22 104,22 84,34" fill="#F3EDE2" stroke="#1F5D4C" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="84,34 104,22 104,70 84,84" fill="#EAF2EE" stroke="#1F5D4C" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="20" y="34" width="64" height="50" rx="2" fill="#FFFDF9" stroke="#1F5D4C" stroke-width="1.5"/>
+          <rect x="28" y="44" width="48" height="30" rx="3" fill="#1F5D4C"/><path d="M52 50v18M43 59h18" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>Sample medicine</span>
+      </div>
+      <div class="phone phone--scene">
+        <div class="phone-body">
+          <div class="phone-notch"></div>
+          <div class="ph-screens">
+            <div class="ph-screen" data-screen="0">
+              <p class="ph-title">Find medicine</p>
+              <div class="ph-search">{sample.search}<span class="caret"></span></div>
+              <ul class="ph-list"><li><strong>Amoxicillin 500 mg</strong></li><li><strong>Amoxicillin 250 mg</strong></li></ul>
+            </div>
+            <div class="ph-screen" data-screen="1">
+              <p class="ph-title">{sample.search}</p>
+              <ul class="ph-list">
+                {sample.pharmacies.map((p) => (
+                  <li><div><strong>{p.name}</strong></div><span class:list={['ph-tag', p.stock === 'in' ? 'ph-tag--in' : 'ph-tag--none']}>{p.stock === 'in' ? 'In stock' : 'Not listed'}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div class="ph-screen" data-screen="2">
+              <p class="ph-title">{sample.pharmacies[0]!.name}</p>
+              <ul class="ph-list"><li><div><strong>Amoxicillin 500 mg</strong><small>1 pack · pickup</small></div><span class="ph-tag ph-tag--in">In stock</span></li></ul>
+              <div class="ph-cta">Order for pickup · pay cash</div>
+            </div>
+          </div>
+          <div class="scene-bar"><span></span></div>
+        </div>
+      </div>
+      <div class="stage-ticker"><ul>
+        {[0, 1].map(() => sample.stockRows.map((r) => <li><b>{r.medicine}</b> {r.state === 'in' ? 'in stock' : r.state === 'low' ? 'low' : 'out'}</li>))}
+      </ul></div>
+    </div>
+  </div>
+</div>

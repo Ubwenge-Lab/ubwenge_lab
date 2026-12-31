@@ -1,7 +1,7 @@
 ---
-export type Status = 'Live' | 'Beta' | 'In development' | 'Planned';
+import type { Status } from '../config/status';
 interface Props { status: Status; }
 const { status } = Astro.props;
-const cls = { Live: 'live', Beta: 'beta', 'In development': 'dev', Planned: 'planned' }[status];
+const k = status.toLowerCase().replace(/ /g, '-');
 ---
-<span class={`chip chip--${cls}`}>{status}</span>
+<span class={`chip chip--${k}`} data-status={status}>{status}</span>

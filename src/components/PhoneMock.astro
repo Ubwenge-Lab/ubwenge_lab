@@ -1,0 +1,41 @@
+---
+import { sample } from '../data/sample';
+interface Props { screen?: 'find' | 'order' | 'reminders'; label?: string; }
+const { screen = 'find', label = 'Illustration: the patient app, with sample data' } = Astro.props;
+---
+<figure class="phone" role="img" aria-label={label}>
+  <div class="phone-body" aria-hidden="true">
+    <div class="phone-notch"></div>
+    {screen === 'find' && (
+      <div class="ph-screen">
+        <p class="ph-title">Find medicine</p>
+        <div class="ph-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>{sample.search}</div>
+        <ul class="ph-list">
+          {sample.pharmacies.map((p) => (
+            <li><div><strong>{p.name}</strong><small>{p.area}</small></div><span class:list={['ph-tag', p.stock === 'in' ? 'ph-tag--in' : 'ph-tag--none']}>{p.stock === 'in' ? 'In stock' : 'Not listed'}</span></li>
+          ))}
+        </ul>
+        <div class="ph-cta">Order for pickup · pay cash</div>
+      </div>
+    )}
+    {screen === 'order' && (
+      <div class="ph-screen">
+        <p class="ph-title">Your order</p>
+        <ol class="ph-steps">
+          <li class="done">Placed</li><li class="done">Accepted</li><li class="done">Being prepared</li><li class="now">Ready for pickup</li><li>Collected</li>
+        </ol>
+        <div class="ph-note">Pay cash at {sample.pharmacies[0]!.name}.</div>
+      </div>
+    )}
+    {screen === 'reminders' && (
+      <div class="ph-screen">
+        <p class="ph-title">Reminders</p>
+        <ul class="ph-list">
+          <li><div><strong>Appointment</strong><small>Tomorrow, 09:00 (Kigali time)</small></div><span class="ph-tag ph-tag--in">Push</span></li>
+          <li><div><strong>Video visit</strong><small>10 minutes before</small></div><span class="ph-tag ph-tag--in">Push</span></li>
+          <li><div><strong>Take your medicine</strong><small>Set on this phone</small></div><span class="ph-tag">On device</span></li>
+        </ul>
+      </div>
+    )}
+  </div>
+</figure>

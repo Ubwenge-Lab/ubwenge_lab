@@ -1,0 +1,16 @@
+---
+import Chip from './Chip.astro';
+import { PARTS } from '../config/status';
+interface Props { limit?: number; details?: boolean; }
+const { limit, details = true } = Astro.props;
+const parts = limit ? PARTS.slice(0, limit) : PARTS;
+---
+<ul class="board" data-board>
+  {parts.map((p) => (
+    <li class="board-row" id={p.id} data-part={p.id}>
+      <h3>{p.name}</h3>
+      {details && <p>{p.detail}</p>}
+      <Chip status={p.status} />
+    </li>
+  ))}
+</ul>

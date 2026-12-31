@@ -1,0 +1,21 @@
+---
+/** Stages with no dates on purpose: we do not promise a launch date. */
+const stages = [
+  { n: 'Built', s: 'done', t: 'Patient, pharmacy, hospital and admin parts exist.' },
+  { n: 'Staging tests', s: 'now', t: 'Running on the staging environment.' },
+  { n: 'Patient beta', s: 'now', t: 'Android, by invitation.' },
+  { n: 'Pilot', s: 'next', t: 'Not started.' },
+  { n: 'Launch', s: 'next', t: 'No date.' },
+] as const;
+const word = { done: 'Done', now: 'Happening now', next: 'Not yet' } as const;
+---
+<ol class="stages">
+  {stages.map((x) => (
+    <li class={`stage stage--${x.s}`}>
+      <span class="stage-dot" aria-hidden="true"></span>
+      <strong>{x.n}</strong>
+      <span class="stage-w">{word[x.s]}</span>
+      <p>{x.t}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { NAV, url } from '../config/site';
+interface Props { current: string; }
+const { current } = Astro.props;
+// Phone navigation: five items. "About" sits in the top bar and the footer.
+const items = NAV.filter((n) => n.label !== 'About').map((n) => ({ ...n, href: url(n.href), active: url(n.href) === current }));
+---
+<nav class="bottom-nav" aria-label="Quick navigation">
+  {items.map((n) => (
+    <a href={n.href} aria-current={n.active ? 'page' : undefined}>
+      <Icon name={n.icon} /><span>{'short' in n ? n.short : n.label}</span>
+    </a>
+  ))}
+</nav>

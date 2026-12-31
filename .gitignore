@@ -4,3 +4,6 @@ dist/
 .env*
 *.log
 .vercel/
+test-results/
+playwright-report/
+lh-out/

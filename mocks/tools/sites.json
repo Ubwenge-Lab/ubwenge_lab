@@ -1,0 +1,10 @@
+[
+ {"key":"linear","url":"https://linear.app/","subs":[{"name":"about","url":"https://linear.app/about"},{"name":"careers","url":"https://linear.app/careers"}]},
+ {"key":"stripe","url":"https://stripe.com/","subs":[{"name":"about","url":"https://stripe.com/newsroom"},{"name":"jobs","url":"https://stripe.com/jobs"}]},
+ {"key":"vercel","url":"https://vercel.com/","subs":[{"name":"about","url":"https://vercel.com/about"},{"name":"careers","url":"https://vercel.com/careers"}]},
+ {"key":"browsercompany","url":"https://thebrowser.company/","subs":[{"name":"about","url":"https://thebrowser.company/about"}]},
+ {"key":"zipline","url":"https://www.flyzipline.com/","subs":[{"name":"about","url":"https://www.flyzipline.com/about"},{"name":"careers","url":"https://www.flyzipline.com/careers"}]},
+ {"key":"mpharma","url":"https://mpharma.com/","subs":[{"name":"about","url":"https://mpharma.com/about-us/"},{"name":"careers","url":"https://mpharma.com/careers/"}]},
+ {"key":"helium","url":"https://www.heliumhealth.com/","subs":[{"name":"about","url":"https://www.heliumhealth.com/about"},{"name":"careers","url":"https://www.heliumhealth.com/careers"}]},
+ {"key":"flutterwave","url":"https://flutterwave.com/","subs":[{"name":"about","url":"https://flutterwave.com/us/about-us"},{"name":"careers","url":"https://flutterwave.com/us/careers"}]}
+]

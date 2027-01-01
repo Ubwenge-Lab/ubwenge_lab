@@ -1,0 +1,139 @@
+diff -ruN org_v4/src/components/rb/HeroFx.jsx org_v4_proto/src/components/rb/HeroFx.jsx
+--- org_v4/src/components/rb/HeroFx.jsx	2027-01-01 14:44:42.920735042 +0200
++++ org_v4_proto/src/components/rb/HeroFx.jsx	2027-01-01 15:09:53.680678215 +0200
+@@ -27,11 +27,9 @@
+         glow={0.5}
+         haze={0}
+         intensity={1.25}
+-        followMouse
+-        mouseInfluence={0.12}
+-        cursorShadow
+-        clickPulse
+-        maxDevicePixelRatio={1.5}
++                mouseInfluence={0.12}
++                clickPulse
++        maxDevicePixelRatio={1}
+       />
+     </div>
+   );
+diff -ruN org_v4/src/scripts/engine.ts org_v4_proto/src/scripts/engine.ts
+--- org_v4/src/scripts/engine.ts	2027-01-01 14:44:42.920735042 +0200
++++ org_v4_proto/src/scripts/engine.ts	2027-01-01 15:09:58.000684869 +0200
+@@ -43,26 +43,17 @@
+     const hero = document.getElementById('hero');
+     if (hero) {
+       gsap.to('.hero__body', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+-      gsap.to('.hero__fx, .hero__rays', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+     }
+ 
+     // headline reveals: letters rise out of a mask
+     q('[data-split]').forEach((el) => {
+       SplitText.create(el, {
+-        type: 'words,chars', mask: 'chars', autoSplit: true,
+-        onSplit: (self) => gsap.from(self.chars, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.035, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }),
++        type: 'lines', mask: 'lines', autoSplit: true,
++        onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }),
+       });
+     });
+ 
+-    // story: the phone turns a little as the chapter scrolls; ghost numeral drifts
+-    const story = document.querySelector<HTMLElement>('[data-story]');
+-    if (story) {
+-      gsap.fromTo('.phone', { '--ry': '-7deg', '--rx': '2deg' }, { '--ry': '6deg', '--rx': '-1deg', ease: 'none', scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: 1 } });
+-      gsap.fromTo('.story__ghost', { yPercent: 6 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: true } });
+-    }
+ 
+-    // diagram nodes drift slightly against the scroll (depth)
+-    q('.net .node').forEach((n, i) => gsap.fromTo(n, { y: i % 2 ? 10 : -10 }, { y: i % 2 ? -10 : 10, ease: 'none', scrollTrigger: { trigger: '.net', start: 'top bottom', end: 'bottom top', scrub: 1.2 } }));
+ 
+     // team + cards rise in
+     q('.team li').forEach((li, i) => gsap.from(li, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 5) * 0.07, scrollTrigger: { trigger: li, start: 'top 92%', once: true } }));
+diff -ruN org_v4/src/scripts/lite.ts org_v4_proto/src/scripts/lite.ts
+--- org_v4/src/scripts/lite.ts	2027-01-01 14:44:42.920735042 +0200
++++ org_v4_proto/src/scripts/lite.ts	2027-01-01 15:09:53.680678215 +0200
+@@ -44,6 +44,8 @@
+ const railFill = rail?.querySelector<HTMLElement>('[data-rail-fill]');
+ const secs = railLinks.map((a) => document.getElementById(a.dataset.sec!)).filter(Boolean) as HTMLElement[];
+ let raf = 0;
++let tops: number[] = [];
++const measure = () => { tops = secs.map((el) => el.getBoundingClientRect().top + scrollY); };
+ 
+ function tick(force = false) {
+   raf = 0;
+@@ -57,7 +59,6 @@
+       $$('.scr', s).forEach((el, i) => el.classList.toggle('is-act', off || i + 1 === step));
+       $$('.story__g', s).forEach((el, i) => el.classList.toggle('is-on', i + 1 === step));
+     }
+-    s.style.setProperty('--p', p.toFixed(3));
+   }
+   for (const n of net) {
+     const svg = Array.from(n.querySelectorAll('svg.dia')).find((e) => (e as HTMLElement).offsetParent !== null) as HTMLElement | undefined;
+@@ -70,7 +71,7 @@
+   if (rail && secs.length) {
+     const mid = vh * 0.45;
+     let cur = 0;
+-    secs.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) cur = i; });
++    secs.forEach((el, i) => { if (tops[i] - scrollY <= mid) cur = i; });
+     railLinks.forEach((a, i) => { a.classList.toggle('is-on', i === cur); i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+     const max = document.documentElement.scrollHeight - vh;
+     railFill?.style.setProperty('--rp', '1');
+@@ -79,7 +80,9 @@
+ }
+ const req = () => { if (!raf) raf = requestAnimationFrame(() => tick()); };
+ addEventListener('scroll', req, { passive: true });
+-addEventListener('resize', req);
++addEventListener('resize', () => { measure(); req(); });
++measure();
++addEventListener('load', measure);
+ tick(true);
+ addEventListener('load', () => tick(true));
+ 
+diff -ruN org_v4/src/styles/global.css org_v4_proto/src/styles/global.css
+--- org_v4/src/styles/global.css	2027-01-01 14:44:42.920735042 +0200
++++ org_v4_proto/src/styles/global.css	2027-01-01 15:09:53.680678215 +0200
+@@ -71,7 +71,7 @@
+ .linkarrow .ic { transition: transform 0.35s var(--ease); }
+ 
+ /* ---------- header (floating glass pill) ---------- */
+-.hdr { position: fixed; z-index: 60; top: 14px; left: 50%; translate: -50% 0; width: min(1240px, calc(100% - 2 * var(--gut) + 24px)); height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 10px 0 20px; border-radius: 999px; background: rgba(251, 248, 243, 0.94); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgba(176, 138, 62, 0.35); box-shadow: 0 10px 40px -18px rgba(0, 0, 0, 0.5); }
++.hdr { position: fixed; z-index: 60; top: 14px; left: 50%; translate: -50% 0; width: min(1240px, calc(100% - 2 * var(--gut) + 24px)); height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 10px 0 20px; border-radius: 999px; background: rgba(251, 248, 243, 0.94);  border: 1px solid rgba(176, 138, 62, 0.35); box-shadow: 0 10px 40px -18px rgba(0, 0, 0, 0.5); }
+ .hdr__brand { min-width: 44px; display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-disp); font-size: 1.25rem; letter-spacing: -0.01em; min-height: 44px; }
+ .hdr__nav { display: flex; gap: 2px; margin-left: auto; }
+ .hdr__nav a { position: relative; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 0.9375rem; font-weight: 500; color: var(--ink); border-radius: 999px; }
+@@ -156,7 +156,7 @@
+ .story[data-step='1'] [data-t='1']::after, .story[data-step='2'] :is([data-t='1'], [data-t='2'])::after, .story[data-step='3'] :is([data-t='1'], [data-t='2'], [data-t='3'])::after, .story[data-step='4'] .story__ticks i::after { transform: none; }
+ 
+ .phone-wrap { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; }
+-.phone { --ph: min(76svh, 700px); height: var(--ph); aspect-ratio: 300 / 620; padding: 9px; border-radius: 46px; background: linear-gradient(160deg, #1d3a2f, var(--forest) 55%); box-shadow: 0 0 0 1.5px rgba(176, 138, 62, 0.7), 0 50px 100px -30px rgba(15, 42, 34, 0.6), 0 0 120px -20px rgba(176, 138, 62, 0.3); position: relative; transform: perspective(1400px) rotateY(var(--ry, -6deg)) rotateX(var(--rx, 2deg)); transition: transform 0.4s var(--ease); }
++.phone { --ph: min(76svh, 700px); height: var(--ph); aspect-ratio: 300 / 620; padding: 9px; border-radius: 46px; background: linear-gradient(160deg, #1d3a2f, var(--forest) 55%); box-shadow: 0 0 0 1.5px rgba(176, 138, 62, 0.7), 0 24px 48px -20px rgba(15, 42, 34, 0.55); position: relative; transform: perspective(1400px) rotateY(-4deg) rotateX(1deg); }
+ .phone__notch { position: absolute; z-index: 3; top: 17px; left: 50%; translate: -50% 0; width: 22%; height: 14px; border-radius: 10px; background: var(--forest); }
+ .phone__screens { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: var(--tile); display: grid; }
+ .scr { grid-area: 1 / 1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; font-family: var(--f-text); }
+@@ -246,9 +246,9 @@
+ @media (max-width: 760px) { .dia--wide { display: none; } .dia--tall { display: block; } }
+ .edge__track { fill: none; stroke: rgba(216, 188, 126, 0.16); stroke-width: 1.5; }
+ .net:not([data-live]) :is(.edge__flow, .edge__dot) { animation-play-state: paused; }
+-.edge__flow { fill: none; stroke: var(--brass-lt); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 11; opacity: 0; transition: opacity 0.8s; animation: flow 1.4s linear infinite; }
++.edge__flow { fill: none; stroke: var(--brass-lt); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 11; opacity: 0; transition: opacity 0.8s;  }
+ .edge__flow--b { animation-duration: 1.9s; stroke: #9fd0bf; }
+-.edge__dot { fill: var(--brass-lt); opacity: 0; transition: opacity 0.8s; filter: drop-shadow(0 0 6px rgba(216, 188, 126, 0.9)); }
++.edge__dot { fill: var(--brass-lt); opacity: 0; transition: opacity 0.8s; }
+ .edge__dot--b { fill: #bfe6d6; }
+ @keyframes flow { to { stroke-dashoffset: -26; } }
+ .badge circle { fill: var(--forest); stroke: rgba(216, 188, 126, 0.4); stroke-width: 1.2; transition: fill 0.6s, stroke 0.6s; }
+@@ -258,7 +258,7 @@
+ .node--hub .node__ico { color: var(--brass-lt); }
+ .node__t { font-family: var(--f-disp); fill: rgba(244, 239, 228, 0.6); letter-spacing: -0.01em; transition: fill 0.7s; }
+ .net[data-dstep='1'] .node[data-n='1'], .net[data-dstep='2'] :is(.node[data-n='1'], .node[data-n='2']), .net[data-dstep='3'] :is(.node[data-n='1'], .node[data-n='2'], .node[data-n='3']), .net[data-dstep='4'] :is(.node[data-n='1'], .node[data-n='2'], .node[data-n='3'], .node[data-n='4']), .net[data-dstep='5'] .node {
+-  .node__box { fill: rgba(216, 188, 126, 0.12); stroke: var(--brass-lt); filter: drop-shadow(0 0 22px rgba(216, 188, 126, 0.28)); }
++  .node__box { fill: rgba(216, 188, 126, 0.12); stroke: var(--brass-lt); }
+   .node__ico, .node__ico use { stroke: var(--brass-lt); } .node__t { fill: var(--on-dark); }
+ }
+ .net[data-dstep='2'] .edge[data-n='2'], .net[data-dstep='3'] :is(.edge[data-n='2'], .edge[data-n='3']), .net[data-dstep='4'] :is(.edge[data-n='2'], .edge[data-n='3'], .edge[data-n='4']), .net[data-dstep='5'] .edge {
+@@ -408,3 +408,6 @@
+ @media (prefers-reduced-motion: reduce) {
+   html:not([data-motion='on']) * { animation: none !important; transition: none !important; }
+ }
++
++.teamsec, .contact, .today, .ftr { content-visibility: auto; contain-intrinsic-size: auto 700px; }
++.story__pin { contain: layout style; }

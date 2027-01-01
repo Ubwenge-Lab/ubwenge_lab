@@ -8,9 +8,9 @@ import { url } from '../config/site';
   <div class="wrap">
     <h2 class="sr" id="where-h">Where we are</h2>
     <ul class="counts">
-      <li class="count"><b>{BOARD.live.length}</b><span>Built and tested</span></li>
-      <li class="count"><b>{BOARD.progress.length}</b><span>In progress</span></li>
-      <li class="count"><b>{BOARD.soon.length}</b><span>Coming next</span></li>
+      <li class="count" data-spot><b data-count={BOARD.live.length}>{BOARD.live.length}</b><span>Built and tested</span></li>
+      <li class="count" data-spot><b data-count={BOARD.progress.length}>{BOARD.progress.length}</b><span>In progress</span></li>
+      <li class="count" data-spot><b data-count={BOARD.soon.length}>{BOARD.soon.length}</b><span>Coming next</span></li>
     </ul>
     <p style="margin-top:24px"><a class="linkarrow" href={url('progress/')}>Full progress <Icon name="arrow" /></a></p>
     <div style="margin-top:clamp(40px,6vw,72px)"><Soon /></div>

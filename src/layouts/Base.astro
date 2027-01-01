@@ -3,6 +3,7 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/home.css';
 import '../styles/pages.css';
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Dock from '../components/Dock.astro';
 import Footer from '../components/Footer.astro';
@@ -17,6 +18,8 @@ const fullTitle = title === ORG_NAME ? `${ORG_NAME}: E-Vuze, healthcare access f
 const path = new URL(Astro.url.pathname, 'http://x').pathname;
 const canonical = new URL(path, Astro.site).href;
 const og = new URL(url('og.png'), Astro.site).href;
+const pa = { old: { name: 'ul-out', duration: '0.16s', delay: '0s', easing: 'ease-in', fillMode: 'forwards', direction: 'normal' }, new: { name: 'ul-in', duration: '0.34s', delay: '0s', easing: 'cubic-bezier(.22,1,.36,1)', fillMode: 'backwards', direction: 'normal' } };
+const pageAnim = { forwards: pa, backwards: pa };
 const range = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212';
 const fontCss = `
 @font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fraunces}) format('woff2-variations');unicode-range:${range}}
@@ -50,6 +53,7 @@ const fontCss = `
     <meta name="twitter:image" content={og} />
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
     <style is:inline set:html={fontCss}></style>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
@@ -61,7 +65,7 @@ const fontCss = `
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1" transition:animate={pageAnim}><slot /></main>
     <Footer />
     <Dock current={path} />
     <script>import '../scripts/site';</script>

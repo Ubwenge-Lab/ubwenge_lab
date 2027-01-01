@@ -6,12 +6,12 @@ import { TEAM } from '../config/team';
 import { url } from '../config/site';
 ---
 <Base title="Team" description="The five people behind Ubwenge Lab and E-Vuze, based in Kigali, Rwanda.">
-  <PageHero label="Team" title="The people behind it." sub="Five people, based in Kigali." tight />
+  <PageHero label="Team" title="The people behind it." sub="Five people, based in Kigali." tight art="team" page="team" />
   <section class="sec" aria-label="Team members">
     <div class="wrap">
       <ul class="team">
         {TEAM.map((m) => (
-          <li class="member">
+          <li class="member" data-spot>
             <span class="avatar" aria-hidden="true">{m.initials}</span>
             <div><h2>{m.name}</h2><p class="role">{m.role}</p></div>
             <div class="member__links">

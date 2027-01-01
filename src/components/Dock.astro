@@ -4,7 +4,8 @@ import { NAV, url } from '../config/site';
 const { current } = Astro.props as { current: string };
 const norm = (p: string) => p.replace(/\/+$/, '');
 ---
-<nav class="dock" id="dock" aria-label="Primary">
+<nav class="dock" id="dock" aria-label="Primary" transition:persist="dock">
+  <span class="dock__pill" aria-hidden="true"></span>
   {NAV.map((n) => {
     const href = url(n.href);
     const on = norm(current) === norm(href);

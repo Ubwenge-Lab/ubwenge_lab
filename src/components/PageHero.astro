@@ -1,12 +1,17 @@
 ---
-interface Props { label: string; title: string; sub?: string; tight?: boolean }
-const { label, title, sub, tight = false } = Astro.props;
+import HeroArt from './HeroArt.astro';
+interface Props { label: string; title: string; sub?: string; tight?: boolean; art?: 'products' | 'how' | 'progress' | 'team' | 'about' | 'careers' | 'contact'; page?: string }
+const { label, title, sub, tight = false, art, page } = Astro.props;
+const words = title.split(' ');
 ---
-<section class:list={['pghero', 'on-dark', tight && 'pghero--tight']}>
-  <div class="wrap">
-    <p class="label">{label}</p>
-    <h1 class="h1">{title}</h1>
-    {sub && <p class="lede">{sub}</p>}
-    <slot />
+<section class:list={['pghero', 'on-dark', tight && 'pghero--tight', page && `pg--${page}`]}>
+  <div class="wrap pghero__grid">
+    <div class="pghero__txt">
+      <p class="label">{label}</p>
+      <h1 class="h1">{words.map((w, i) => <><span class="rise" style={`--i:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}</h1>
+      {sub && <p class="lede">{sub}</p>}
+      <slot />
+    </div>
+    {art && <HeroArt kind={art} />}
   </div>
 </section>

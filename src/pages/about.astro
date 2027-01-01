@@ -4,22 +4,127 @@ import PageHero from '../components/PageHero.astro';
 import Decide from '../components/Decide.astro';
 import Icon from '../components/Icon.astro';
 import { LOCATION, REGULATORY_LINE, url } from '../config/site';
+/* Wording comes from the organisation's first website (repo main, about/index/projects/impact pages).
+   Copied as written where true; the AI-triage, launch-date and projection claims are cut or reworded.
+   The founder quote is the old site's text and needs Daniel Gakumba Ntwali's approval before launch. */
+const pillars = [
+  ['01', 'Mission', 'Advance healthcare access', 'To advance healthcare access through innovative technology that connects patients, healthcare providers, and pharmacies into one connected ecosystem.'],
+  ['02', 'Vision', 'Healthcare for every African', 'A future where every person in Africa has seamless access to quality healthcare services through intelligent, connected digital infrastructure.'],
+  ['03', 'Approach', 'Long-term platforms, not patches', 'We build long-term platforms, not short-term solutions. Every system we create is designed for sustainability, scalability, and meaningful impact on people’s lives.'],
+];
+const barriers = [
+  ['Long wait times', 'Patients often wait hours, sometimes days, for appointments and consultations, leading to delayed treatment and worsened health outcomes.', 'cal'],
+  ['Fragmented systems', 'Hospitals, pharmacies, and clinics operate in silos, creating massive inefficiencies and making care navigation unnecessarily complex.', 'route'],
+  ['Medicine access', 'Finding consistent medication availability requires visiting multiple pharmacies, wasting valuable time and transportation costs for patients.', 'pill'],
+  ['Information gaps', 'Patients lack guidance on when they need hospital care versus pharmacy support, leading to unnecessary emergency visits or untreated conditions.', 'info'],
+];
+const parts = [
+  ['Pharmacy system', 'The foundation of E-Vuze: find which pharmacy has your medicine in stock, and reserve it.', 'Built and tested', 'live', 'store'],
+  ['Hospital system', 'Appointment booking, doctor schedules and patient flow.', 'On staging', 'progress', 'hosp'],
+  ['Telemedicine', 'Video consultation inside the same platform.', 'Not proven in a real call', 'progress', 'video'],
+];
+const values = [
+  ['Impact-driven', 'Every decision is guided by the question: “Does this improve a patient’s life?” We measure success in real-world outcomes, not features shipped.', 'check'],
+  ['Innovation', 'We embrace cutting-edge technology, but only when it solves real problems. Technology is a tool; patients’ wellbeing is the goal.', 'leaf'],
+  ['Collaboration', 'We work closely with healthcare providers, patients, and stakeholders to co-create solutions that truly reflect the needs of the communities we serve.', 'users'],
+  ['Sustainability', 'We build systems designed to last and scale, creating long-term value for communities rather than short-lived interventions that fade when funding does.', 'shield'],
+];
+const story = [
+  ['Dec 2025', 'E-Vuze design work begins', 'The first E-Vuze workflow repository is created.'],
+  ['Jan 2026', 'Back end and pharmacy web app', 'Code starts for the platform and the pharmacy tools.'],
+  ['Feb 2026', 'Hospital workflow', 'Design of appointments and doctor flows.'],
+  ['Aug 2026', 'Patient app', 'The mobile app for patients is started.'],
+  ['Now', 'Beta on staging', 'Patient app in beta. Everything runs on staging; nothing is in production yet.'],
+  ['Next', 'One pharmacy first', 'A pilot with a single pharmacy, before anything wider.'],
+] as const;
 ---
-<Base title="About" description="Ubwenge Lab is a small team in Kigali building tools that connect patients, pharmacies and hospitals.">
-  <PageHero label="About" title="Built in Kigali." sub="Making care easier to reach." tight />
-  <section class="sec" aria-labelledby="mis-h">
-    <div class="wrap">
-      <h2 class="mission" id="mis-h">We build tools that connect patients, pharmacies and hospitals.</h2>
+<Base title="About" description="Ubwenge Lab is a lab built for smarter healthcare in Africa: a small team in Kigali building platforms that connect patients, pharmacies and hospitals.">
+  <PageHero label="About" title="A lab built for smarter healthcare in Africa." sub="A technology company focused on creating scalable platforms that transform how healthcare services are delivered across Rwanda and Africa." art="about" page="about" tight />
+
+  <section class="sec" aria-labelledby="who-h">
+    <div class="wrap who">
+      <div data-rv><p class="label">Who we are</p><h2 class="h2" id="who-h">Technology with a <em>systemic</em> mindset.</h2></div>
+      <div class="who__txt" data-rv style="--d:1">
+        <p class="big">Ubwenge Lab is a technology company focused on creating scalable platforms that drive real-world impact in healthcare. We don’t just create applications — we design complete digital infrastructure.</p>
+        <p>Founded in Rwanda, we understand the unique challenges facing African healthcare systems. Our solutions are built to work in real-world conditions, addressing issues like limited healthcare access, geographical barriers, and fragmented delivery.</p>
+      </div>
     </div>
   </section>
+
+  <section class="quote quote--philo on-dark" aria-label="Our philosophy">
+    <div class="wrap" data-rv><p class="label">Our philosophy</p><p class="quote__t">“We build systems for scale, sustainability, and real-world impact.”</p></div>
+  </section>
+
+  <section class="sec" aria-labelledby="pil-h">
+    <div class="wrap">
+      <div class="sec__head" data-rv><p class="label">Our pillars</p><h2 class="h2" id="pil-h">Mission, vision and approach.</h2></div>
+      <div class="pillars">
+        {pillars.map(([n, k, t, d], i) => (
+          <article class="pillar" data-spot data-rv style={`--d:${i}`}><span class="pillar__n">{n} — {k}</span><h3>{t}</h3><p>{d}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" aria-labelledby="prob-h">
+    <div class="wrap">
+      <div class="sec__head" data-rv><p class="label">The problem</p><h2 class="h2" id="prob-h">The barriers we’re breaking.</h2>
+        <p class="lede">Healthcare is fundamental to human wellbeing, yet many people across Africa face barriers to accessing quality care. Healthcare in many African countries is fragmented: patients struggle to find available medications, and hospitals are overwhelmed with non-urgent cases.</p></div>
+      <div class="barriers">
+        {barriers.map(([t, d, ic], i) => <article class="barrier" data-spot data-rv style={`--d:${i}`}><Icon name={ic} /><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="sol-h">
+    <div class="wrap">
+      <div class="sec__head" data-rv><p class="label">Our solution</p><h2 class="h2" id="sol-h">One connected place for care.</h2>
+        <p class="lede">E-Vuze creates a unified digital ecosystem where patients find the pharmacy that has their medicine, and hospitals manage appointments and patient flow efficiently, saving time and improving outcomes.</p></div>
+      <div class="parts">
+        {parts.map(([t, d, chip, st, ic], i) => <article class="part" data-spot data-rv style={`--d:${i}`}><Icon name={ic} /><h3>{t}</h3><p>{d}</p><span class={`chip chip--${st}`}>{chip}</span></article>)}
+      </div>
+      <p class="principle" data-rv>We measure success not by downloads or revenue, but by the number of people whose healthcare experience we improve.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--tile" aria-labelledby="val-h">
+    <div class="wrap">
+      <div class="sec__head" data-rv><p class="label">Our values</p><h2 class="h2" id="val-h">What drives us.</h2><p class="lede">Every decision, every feature, every line of code is shaped by these four principles.</p></div>
+      <div class="values">
+        {values.map(([t, d, ic], i) => <article class="value" data-spot data-rv style={`--d:${i}`}><Icon name={ic} /><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="sec__head" data-rv><p class="label">Our story</p><h2 class="h2" id="story-h">From a workflow to a beta.</h2></div>
+      <ol class="tl">
+        {story.map(([when, t, d], i) => <li class:list={['tl__i', i >= 4 && 'tl__i--now']} data-rv style={`--d:${i % 3}`}><span class="tl__when">{when}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="quote on-dark" aria-labelledby="ceo-h">
+    <div class="wrap ceo" data-rv>
+      <p class="label" id="ceo-h">From our Chief Executive Officer</p>
+      <blockquote class="quote__t">
+        <p>“I founded Ubwenge Lab because I saw firsthand how technology could transform lives, but I also saw how most tech solutions don’t address the real challenges people face daily.</p>
+        <p>We’re building systems that work for African contexts — systems that are intelligent, reliable, and designed to scale. E-Vuze is just the beginning of what we believe is possible when technology truly serves people’s needs.”</p>
+      </blockquote>
+      <p class="ceo__by"><span class="avatar" aria-hidden="true">DN</span><span><b>Daniel Gakumba Ntwali</b><br />Chief Executive Officer, Ubwenge Lab</span></p>
+    </div>
+  </section>
+
   <section class="sec sec--tint" aria-labelledby="dec-h">
     <div class="wrap"><div class="sec__head"><h2 class="h2" id="dec-h">How we decide.</h2></div><Decide /></div>
   </section>
+
   <section class="sec" aria-label="More about us">
     <div class="wrap tiles">
-      <div class="tile"><Icon name="info" /><h3>{LOCATION}</h3><p>{REGULATORY_LINE}</p></div>
-      <a class="tile" href={url('team/')}><Icon name="users" /><h3>Meet the team</h3><p>Five people.</p></a>
-      <a class="tile" href={url('careers/')}><Icon name="arrow" /><h3>Careers</h3><p>No roles open yet.</p></a>
+      <div class="tile" data-spot><Icon name="info" /><h3>{LOCATION}</h3><p>{REGULATORY_LINE}</p></div>
+      <a class="tile" data-spot href={url('team/')}><Icon name="users" /><h3>Meet the team</h3><p>Five people.</p></a>
+      <a class="tile" data-spot href={url('careers/')}><Icon name="arrow" /><h3>Careers</h3><p>No roles open yet.</p></a>
     </div>
   </section>
 </Base>

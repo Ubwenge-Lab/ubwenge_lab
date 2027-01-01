@@ -15,7 +15,7 @@
   --t-label:.8125rem;
   --gut:clamp(20px,5vw,72px);--max:1240px;
   --ease:cubic-bezier(.22,1,.36,1);
-  --dock-h:84px;
+  --dock-h:84px;--hdr-safe:72px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--forest);scroll-padding-top:84px;scroll-padding-bottom:calc(var(--dock-h) + 16px);scroll-behavior:auto}

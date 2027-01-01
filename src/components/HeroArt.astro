@@ -1,0 +1,43 @@
+---
+import OrgMark from './OrgMark.astro';
+import { BOARD } from '../config/content';
+import { TEAM } from '../config/team';
+import { url } from '../config/site';
+/* Decorative art for each sub-page hero. Pure CSS/SVG (+ two captured crops). Always aria-hidden. */
+interface Props { kind: 'products' | 'how' | 'progress' | 'team' | 'about' | 'careers' | 'contact' }
+const { kind } = Astro.props;
+const nums = [[BOARD.live.length, 'Built'], [BOARD.progress.length, 'Building'], [BOARD.soon.length, 'Next']] as const;
+const pts = [[60, 150], [150, 80], [250, 120], [340, 60], [430, 130]];
+---
+<div class={`art art--${kind}`} aria-hidden="true">
+  <span class="art__ring art__ring--a"></span><span class="art__ring art__ring--b"></span>
+  {kind === 'products' && (<>
+    <div class="art__web"><img src={url('captures/w-patient.webp')} alt="" width="1100" height="688" decoding="async" fetchpriority="low" /></div>
+    <div class="art__phone"><img src={url('captures/m-find.webp')} alt="" width="560" height="1213" decoding="async" fetchpriority="low" /></div>
+  </>)}
+  {kind === 'how' && (
+    <svg class="art__svg" viewBox="0 0 520 340" fill="none">
+      <path class="art__path" d="M30 290C120 290 110 190 210 190S330 260 380 150 470 40 500 60" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55" />
+      <path d="M30 290C120 290 110 190 210 190S330 260 380 150 470 40 500 60" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".08" />
+      {[[30, 290, 'Admin'], [210, 190, 'Patient'], [380, 150, 'Pharmacy'], [500, 60, 'Hospital']].map(([x, y, l], i) => (
+        <g class="art__node" style={`--i:${i}`}><circle cx={x as number} cy={y as number} r="26" class="art__halo" /><circle cx={x as number} cy={y as number} r="9" fill="currentColor" /><text x={x as number} y={(y as number) + 46} text-anchor="middle" font-size="15" fill="currentColor" opacity=".8">{l}</text></g>
+      ))}
+    </svg>
+  )}
+  {kind === 'progress' && (
+    <div class="art__nums">
+      {nums.map(([n, l], i) => <div class="art__num" style={`--i:${i}`}><b data-count={n}>{n}</b><span>{l}</span></div>)}
+    </div>
+  )}
+  {kind === 'team' && (
+    <svg class="art__svg" viewBox="0 0 500 220" fill="none">
+      <polyline points={pts.map((p) => p.join(',')).join(' ')} stroke="currentColor" stroke-width="1.5" opacity=".4" />
+      {pts.map(([x, y], i) => (
+        <g class="art__node" style={`--i:${i}`}><circle cx={x as number} cy={y as number} r="34" fill="rgba(15,42,34,.7)" stroke="currentColor" stroke-width="2" /><text x={x as number} y={(y as number) + 7} text-anchor="middle" font-size="20" fill="currentColor" font-family="Fraunces Variable, Georgia, serif">{TEAM[i]?.initials}</text></g>
+      ))}
+    </svg>
+  )}
+  {kind === 'about' && <div class="art__mark"><OrgMark size={340} /></div>}
+  {kind === 'careers' && <div class="art__glyph">0</div>}
+  {kind === 'contact' && <div class="art__glyph art__glyph--at">@</div>}
+</div>

@@ -4,12 +4,12 @@ import Icon from './Icon.astro';
 import { CONTACT_EMAIL, BETA_MAIL, LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, WEB_APP_URL, GITHUB_URL, REGULATORY_LINE, url } from '../config/site';
 /* Links here are deliberately NOT the ones in the dock. */
 ---
-<footer class="ftr" id="footer">
+<footer class="ftr" id="footer" transition:persist="footer">
   <div class="wrap">
     <div class="ftr__cta">
       <h2>Join the <em>E-Vuze beta.</em></h2>
       <div class="row">
-        <a class="btn btn--brass btn--lg" href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
+        <a class="btn btn--brass btn--lg" data-magnet href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
         <a class="linkarrow" style="color:var(--on-dark);border-color:var(--brass-lt)" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
     </div>

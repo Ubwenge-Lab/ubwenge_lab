@@ -3,7 +3,7 @@ import OrgMark from './OrgMark.astro';
 import Icon from './Icon.astro';
 import { ORG_NAME, BETA_MAIL, url } from '../config/site';
 ---
-<header class="hdr" id="hdr" data-hdr>
+<header class="hdr" id="hdr" data-hdr transition:persist="hdr">
   <span class="hdr__bg" aria-hidden="true"></span>
   <div class="hdr__in">
     <a class="hdr__brand" href={url('')} aria-label={`${ORG_NAME}, home`}><OrgMark size={30} /><span class="hdr__name">{ORG_NAME}</span></a>

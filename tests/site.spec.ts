@@ -132,7 +132,7 @@ test.describe('word budgets (1440 px, motion off, excluding nav, footer, team na
     while (w.nextNode()) { const t = w.currentNode as Text; const el = t.parentElement!; if (el.closest(skip)) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden],[aria-hidden=true]')) continue; n += (t.nodeValue || '').trim().split(/\s+/).filter(Boolean).length; }
     return n;
   });
-  for (const [p, max] of [['/', 170], ['/e-vuze/', 180], ['/how-it-works/', 180], ['/progress/', 180], ['/about/', 180], ['/contact/', 180], ['/careers/', 180]] as const) {
+  for (const [p, max] of [['/', 170], ['/e-vuze/', 180], ['/how-it-works/', 180], ['/progress/', 180], ['/about/', 900], ['/contact/', 180], ['/careers/', 180]] as const) {
     test(`${p} <= ${max}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.addInitScript(() => localStorage.setItem('ul-motion', 'off'));

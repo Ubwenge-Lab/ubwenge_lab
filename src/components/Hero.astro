@@ -13,12 +13,12 @@ import { BETA_MAIL, url } from '../config/site';
   </div>
   <div class="wrap hero__body">
     <p class="hero__chip"><span class="chip chip--beta">Patient app in beta</span></p>
-    <h1 class="hero__h"><span class="hl">Find medicine.</span><span class="hl hl--it">Skip the walk.</span></h1>
+    <h1 class="hero__h"><span class="hl"><span class="rise" style="--i:0">Find medicine.</span></span><span class="hl hl--it"><span class="rise" style="--i:3">Skip the walk.</span></span></h1>
     <div class="hero__row">
       <div>
         <p class="hero__sub">See which pharmacy has your medicine <b>in stock</b>, reserve it or have it delivered, then book your doctor.</p>
         <div class="hero__cta">
-          <a class="btn btn--brass btn--lg" href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
+          <a class="btn btn--brass btn--lg" data-magnet href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
           <a class="btn btn--line btn--lg" href={url('how-it-works/')}>How it works</a>
         </div>
       </div>

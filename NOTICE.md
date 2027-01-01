@@ -51,3 +51,15 @@ SOFTWARE.
 - Lenis: MIT.
 - React, React DOM, Astro: MIT.
 - Fraunces and Inter (self-hosted via Fontsource): SIL Open Font Licence 1.1.
+
+## Variant prototypes (`variants/`, branch `redesign/v4-variants`, not for production)
+
+| Item | Where | Status |
+| --- | --- | --- |
+| React Bits **Aurora** (free) | `variants/src/shared/aurora.js` | **Copied and ported to vanilla JS**: fragment shader, colour maths and render logic from `Aurora.jsx`; React removed, paused by the site's Pause switch. Used in Family A hero 1, Family C hero 2. |
+| React Bits Magnet, SpotlightCard, GlowCursor, Dock, Stack, StaggeredMenu, Topography (free) | `variants/src/shared/fx.js`, `variants/src/b/b.js`, `variants/src/c/c.js` | **Ideas only, own implementations** (no source copied): magnetic buttons, pointer spotlight on cards, soft cursor glow, magnifying dock, draggable card stack, staggered full-screen menu. The contour lines are this project's own SVG generator. |
+| GSAP 3.15.1 (+ ScrollTrigger) | `variants/*/assets/vendor/` | GSAP "Standard no charge" licence, as already used by the v3 site. |
+| Lenis 1.3.32 | `variants/*/assets/vendor/lenis.min.js` | MIT. Only on fine pointers, off on touch and low-end devices. |
+| Fraunces (incl. italic), Inter, JetBrains Mono (Family C only) | `variants/*/assets/fonts/` | SIL Open Font Licence 1.1, self-hosted, no Google runtime calls. |
+
+No React Bits Pro or paid template was opened or copied. React Bits licence: MIT + Commons Clause (copy in `variants/src/shared/REACTBITS-LICENSE.md`, copyright 2026 David Haz); we use components as part of a website and do not redistribute them on their own.

@@ -1,0 +1,59 @@
+/* diagrams (original). Theme via CSS variables; motion = transform/opacity only */
+.dg-wrap{--dg-ink:#1B211C;--dg-mute:#5B6670;--dg-line:#CFC8B6;--dg-node:#FFFDF9;--dg-nodeline:#E6E1D6;--dg-acc:#1F5D4C;--dg-hubfill:#1F5D4C;--dg-hubink:#FFFFFF;--dg-wash:#EAF2EE;--dg-dot:#B08A3E;--dg-slab:#FFFDF9;--dg-lit:#1F5D4C;display:block;width:100%}
+.dg-wrap[data-theme=dark]{--dg-ink:#F4EFE4;--dg-mute:#B9C7BF;--dg-line:#3F6354;--dg-node:#15372D;--dg-nodeline:#2F5648;--dg-acc:#D8BC7E;--dg-hubfill:#D8BC7E;--dg-hubink:#0F2A22;--dg-wash:#12332A;--dg-dot:#D8BC7E;--dg-slab:#15372D;--dg-lit:#D8BC7E}
+.dg{width:100%;height:auto;display:block;overflow:visible}
+.dg text{font-family:var(--f-text,Inter,system-ui,sans-serif);fill:var(--dg-ink);font-weight:600;letter-spacing:0}
+.dg use{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dg--tall{display:none}
+@media (max-width:760px){.dg--wide{display:none}.dg--tall{display:block;max-width:440px;margin-inline:auto}}
+.dg-node{color:var(--dg-acc)}
+.dg-node rect,.dg-node circle{fill:var(--dg-node);stroke:var(--dg-nodeline);stroke-width:1.5}
+.dg-hub{color:var(--dg-hubink)}.dg-hub rect,.dg-hub circle{fill:var(--dg-hubfill);stroke:none}.dg-hub text{fill:var(--dg-hubink)}
+.dg-track{fill:none;stroke:var(--dg-line);stroke-width:2;stroke-linecap:round}
+.dg-dot{fill:var(--dg-dot)}
+.dg-badge{color:var(--dg-acc)}.dg-badge circle{fill:var(--dg-node);stroke:var(--dg-dot);stroke-width:1.5}
+.dg-ring{fill:none;stroke:var(--dg-line);stroke-width:1.5;stroke-dasharray:3 9}
+.dg-spoke{stroke:var(--dg-line);stroke-width:2}
+.dg-orb{color:var(--dg-acc)}
+/* layers */
+.dg-slab{fill:var(--dg-slab);stroke:var(--dg-nodeline);stroke-width:1.5}
+.dg-lay{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.78;color:var(--dg-acc)}
+.dg-lay.is-on{opacity:1}.dg-lay.is-on .dg-slab{stroke:var(--dg-dot);stroke-width:2}
+.dg-chip rect{fill:var(--dg-wash);stroke:none}.dg-chip text{fill:var(--dg-ink)}
+.dg-laytitle text{fill:var(--dg-ink)}
+/* route map */
+.dg-land{fill:var(--dg-wash);stroke:none}.dg-border{fill:none;stroke:var(--dg-dot);stroke-width:2;opacity:.9}
+.dg-contours ellipse{fill:none;stroke:var(--dg-dot);stroke-opacity:.28;stroke-width:1}
+.dg-seg{fill:none;stroke:var(--dg-acc);stroke-width:4;stroke-linecap:round;opacity:.12;transition:opacity .4s}
+.dg-stop{color:var(--dg-acc);opacity:.45;transition:opacity .4s}.dg-stop.is-on{opacity:1}
+.dg-pin{fill:var(--dg-node);stroke:var(--dg-acc);stroke-width:2}
+.dg-pulse{fill:none;stroke:var(--dg-dot);stroke-opacity:.5;stroke-width:1.5}
+.dg-stop.is-on .dg-pin{fill:var(--dg-wash)}
+.dg-note{font:500 .8125rem/1.3 var(--f-text,Inter,sans-serif);color:var(--dg-mute);margin:10px 0 0;text-align:center}
+/* journey */
+.dg-jline{stroke-width:3}.dg-jtick{stroke:var(--dg-line);stroke-width:2}
+.dg-jcard{fill:var(--dg-node);stroke:var(--dg-nodeline);stroke-width:1.5}
+.dg-js,.dg-jtime{fill:var(--dg-mute)!important;font-weight:500!important}
+.dg-jstop{color:var(--dg-acc);opacity:.66;transition:opacity .4s}.dg-jstop.is-on{opacity:1}
+/* flows */
+.dg-lane{fill:var(--dg-wash);opacity:.55}.dg-lanet{fill:var(--dg-mute)!important;letter-spacing:.14em!important}
+.dg-ftrack{stroke-width:3}
+.dg-fstep{color:var(--dg-acc);opacity:.66;transition:opacity .4s}.dg-fstep.is-on{opacity:1}
+.dg-fl{font-weight:600}
+/* roadmap */
+.dg-rmline{stroke-width:3}
+.dg-rmd{fill:var(--dg-node);stroke:var(--dg-line);stroke-width:2}
+.dg-rms text{fill:var(--dg-ink);font-weight:500}
+.dg-rms--done{color:#fff}.dg-rms--done .dg-rmd{fill:var(--dg-acc);stroke:var(--dg-acc)}
+.dg-wrap[data-theme=dark] .dg-rms--done{color:#0F2A22}
+.dg-rms--now .dg-rmd{stroke:var(--dg-dot);stroke-width:4;fill:var(--dg-node)}
+.dg-rms--next .dg-rmd{stroke-dasharray:3 4;stroke:var(--dg-mute)}
+.dg-rms.is-ping .dg-rmd{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+.dg-rmd{transition:transform .3s}
+.dg-zone{fill:var(--dg-mute)!important;letter-spacing:.16em!important}
+.dg-jtick{stroke-dasharray:none}
+/* rings */
+.dg-rc{fill:var(--dg-acc);fill-opacity:.07;stroke:var(--dg-acc);stroke-opacity:.5;stroke-width:1.5;transition:fill-opacity .5s}
+.dg-rc.is-on{fill-opacity:.2}
+.dg-rts{fill:var(--dg-mute)!important;font-weight:500!important}
+@media (prefers-reduced-motion:reduce){.dg-lay,.dg-stop,.dg-fstep,.dg-jstop,.dg-rc,.dg-rmd,.dg-seg{transition:none}}

@@ -1,0 +1,100 @@
+{
+ "A home: pinned phone story scroll": {
+  "frames": 410,
+  "fps": 17.8,
+  "p95ms": 116.7,
+  "maxms": 1967,
+  "longTasks": 1
+ },
+ "A home: whole page wheel scroll": {
+  "frames": 528,
+  "fps": 40.6,
+  "p95ms": 66.6,
+  "maxms": 350,
+  "longTasks": 0
+ },
+ "A progress page wheel scroll (no story)": {
+  "frames": 345,
+  "fps": 60.2,
+  "p95ms": 16.8,
+  "maxms": 17,
+  "longTasks": 0
+ },
+ "A hero 1 idle (Aurora WebGL, software GL)": {
+  "frames": 27,
+  "fps": 9.2,
+  "p95ms": 216.7,
+  "maxms": 233,
+  "longTasks": 0
+ },
+ "A home phone 390: story scroll (touch, 2x throttle)": {
+  "frames": 87,
+  "fps": 59.4,
+  "p95ms": 16.7,
+  "maxms": 33,
+  "longTasks": 0
+ },
+ "B hero: draggable card stack (5 drags)": {
+  "frames": 508,
+  "fps": 59.8,
+  "p95ms": 16.8,
+  "maxms": 33,
+  "longTasks": 0
+ },
+ "B dock magnification sweep": {
+  "frames": 192,
+  "fps": 60.3,
+  "p95ms": 16.8,
+  "maxms": 17,
+  "longTasks": 0
+ },
+ "B products: stacked sheets scroll": {
+  "frames": 606,
+  "fps": 58.9,
+  "p95ms": 16.8,
+  "maxms": 150,
+  "longTasks": 0
+ },
+ "B home bento wheel scroll": {
+  "frames": 500,
+  "fps": 59.7,
+  "p95ms": 16.7,
+  "maxms": 33,
+  "longTasks": 0
+ },
+ "C home: pinned horizontal chapters + route map": {
+  "frames": 835,
+  "fps": 59.7,
+  "p95ms": 16.7,
+  "maxms": 33,
+  "longTasks": 0
+ },
+ "C hero 1 (route map idle)": {
+  "frames": 180,
+  "fps": 60.1,
+  "p95ms": 16.7,
+  "maxms": 17,
+  "longTasks": 0
+ },
+ "C hero 2 (Aurora WebGL, software GL)": {
+  "frames": 30,
+  "fps": 10.1,
+  "p95ms": 133.4,
+  "maxms": 150,
+  "longTasks": 0
+ },
+ "C menu open/close x5": {
+  "frames": 606,
+  "fps": 57.9,
+  "p95ms": 16.8,
+  "maxms": 67,
+  "longTasks": 1
+ },
+ "C home phone 390 (vertical stack) scroll": {
+  "frames": 124,
+  "fps": 60.4,
+  "p95ms": 16.7,
+  "maxms": 17,
+  "longTasks": 0
+ }
+}

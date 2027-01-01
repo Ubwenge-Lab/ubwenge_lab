@@ -1,6 +1,6 @@
 # Third-party notices
 
-This site ships **no third-party JavaScript libraries** and **no React Bits code**. The hero light, the tap overlay, the velocity-linked status line, the two-lane network diagram, the dock and the journey diagram are original implementations (ideas only: velocity marquees, macOS-style dock, Apple-style scroll-scrubbed product pages).
+This site ships **no third-party JavaScript libraries** and **no React Bits code**. The hero light, the tap overlay, the velocity-linked status line, the two-lane network diagram, the dock and the journey diagram are original implementations (ideas only: velocity marquees, macOS-style dock, Apple-style scroll-scrubbed product pages, and from the free React Bits catalogue the ideas of split-text reveals, spotlight cards, magnetic buttons and count-up numbers, written from scratch in CSS and about 30 lines of TypeScript; no React Bits source is included). Page transitions use Astro's built-in ClientRouter (MIT).
 
 | Item | Licence | Where |
 | --- | --- | --- |

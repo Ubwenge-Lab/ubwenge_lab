@@ -221,3 +221,5 @@ html[data-motion=off] [data-rv]{opacity:1!important;transform:none!important;tra
 a.tile:hover{border-color:var(--brass)}
 @media (max-width:760px){.tiles{grid-template-columns:1fr}}
 .pg--about .h1{max-width:17ch}
+@media (min-width:1100px){.tl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:860px){.art__svg text{font-size:22px}.art__nums b{font-size:4.2rem}}

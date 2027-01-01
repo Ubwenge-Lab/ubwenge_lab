@@ -11,24 +11,24 @@ const pillars = [
   ['01', 'Mission', 'Advance healthcare access', 'To advance healthcare access through innovative technology that connects patients, healthcare providers, and pharmacies into one connected ecosystem.'],
   ['02', 'Vision', 'Healthcare for every African', 'A future where every person in Africa has seamless access to quality healthcare services through intelligent, connected digital infrastructure.'],
   ['03', 'Approach', 'Long-term platforms, not patches', 'We build long-term platforms, not short-term solutions. Every system we create is designed for sustainability, scalability, and meaningful impact on people’s lives.'],
-];
+] as const;
 const barriers = [
   ['Long wait times', 'Patients often wait hours, sometimes days, for appointments and consultations, leading to delayed treatment and worsened health outcomes.', 'cal'],
   ['Fragmented systems', 'Hospitals, pharmacies, and clinics operate in silos, creating massive inefficiencies and making care navigation unnecessarily complex.', 'route'],
   ['Medicine access', 'Finding consistent medication availability requires visiting multiple pharmacies, wasting valuable time and transportation costs for patients.', 'pill'],
   ['Information gaps', 'Patients lack guidance on when they need hospital care versus pharmacy support, leading to unnecessary emergency visits or untreated conditions.', 'info'],
-];
+] as const;
 const parts = [
   ['Pharmacy system', 'The foundation of E-Vuze: find which pharmacy has your medicine in stock, and reserve it.', 'Built and tested', 'live', 'store'],
   ['Hospital system', 'Appointment booking, doctor schedules and patient flow.', 'On staging', 'progress', 'hosp'],
   ['Telemedicine', 'Video consultation inside the same platform.', 'Not proven in a real call', 'progress', 'video'],
-];
+] as const;
 const values = [
   ['Impact-driven', 'Every decision is guided by the question: “Does this improve a patient’s life?” We measure success in real-world outcomes, not features shipped.', 'check'],
   ['Innovation', 'We embrace cutting-edge technology, but only when it solves real problems. Technology is a tool; patients’ wellbeing is the goal.', 'leaf'],
   ['Collaboration', 'We work closely with healthcare providers, patients, and stakeholders to co-create solutions that truly reflect the needs of the communities we serve.', 'users'],
   ['Sustainability', 'We build systems designed to last and scale, creating long-term value for communities rather than short-lived interventions that fade when funding does.', 'shield'],
-];
+] as const;
 const story = [
   ['Dec 2025', 'E-Vuze design work begins', 'The first E-Vuze workflow repository is created.'],
   ['Jan 2026', 'Back end and pharmacy web app', 'Code starts for the platform and the pharmacy tools.'],

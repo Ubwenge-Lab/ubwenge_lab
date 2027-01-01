@@ -1,3 +1,4 @@
+export {};
 /* Site behaviour. Transform and opacity only. Works with Astro's ClientRouter (page transitions):
    global things are bound once (pause, header, dock, scroll loop); page things are (re)bound on
    `astro:page-load` and torn down on `astro:before-swap` through one AbortController per page. */

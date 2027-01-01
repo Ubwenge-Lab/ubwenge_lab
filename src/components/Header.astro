@@ -1,36 +1,15 @@
 ---
 import OrgMark from './OrgMark.astro';
-import { NAV, ORG_NAME, mailto, url } from '../config/site';
-interface Props { current: string; }
-const { current } = Astro.props;
-const items = NAV.map((n) => ({ ...n, href: url(n.href), active: url(n.href) === current }));
-const beta = mailto('E-Vuze beta access request');
+import Icon from './Icon.astro';
+import { ORG_NAME, BETA_MAIL, url } from '../config/site';
 ---
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href={url()}><OrgMark size={34} /><span>{ORG_NAME}</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      {items.map((n) => <a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
-    </nav>
-    <a class="btn header-cta" href={beta}>Request beta</a>
-    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+<header class="hdr" id="hdr" data-hdr>
+  <span class="hdr__bg" aria-hidden="true"></span>
+  <div class="hdr__in">
+    <a class="hdr__brand" href={url('')} aria-label={`${ORG_NAME}, home`}><OrgMark size={30} /><span class="hdr__name">{ORG_NAME}</span></a>
+    <div class="hdr__tools">
+      <button class="pause" type="button" data-pause><Icon name="pause" class="ic--pause" /><Icon name="play" class="ic--play" /><span class="pause__t" data-pause-t>Pause motion</span></button>
+      <a class="btn btn--brass btn--sm hdr__cta" href={BETA_MAIL}>Request beta</a>
+    </div>
   </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
-    <ul>
-      {items.map((n) => <li><a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></li>)}
-      <li><a class="btn" href={beta}>Request beta</a></li>
-    </ul>
-  </nav>
 </header>
-<script is:inline>
-  (function () {
-    var b = document.getElementById('menu-btn'), m = document.getElementById('mobile-nav');
-    if (!b || !m) return;
-    function set(open) { m.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Close' : 'Menu'; }
-    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
-    });
-    m.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) set(false); });
-  })();
-</script>

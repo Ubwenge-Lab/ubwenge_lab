@@ -1,0 +1,21 @@
+---
+import { RAIL, STATE_LABEL } from '../config/content';
+---
+<div class="rail" data-rail>
+  <div class="wrap">
+    <div class="rail__head">
+      <b>Status</b>
+      <span class="rail__key" aria-hidden="true"><span>Live on staging</span><span class="k-progress">In progress</span><span class="k-soon">Coming</span></span>
+    </div>
+  </div>
+  <div class="rail__vp" role="region" aria-label="What is live, in progress and coming">
+    <div class="rail__track" data-track>
+      <ul class="rail__set">
+        {RAIL.map((i) => <li class={`rail__i rail__i--${i.state}`}>{i.label}<span class="sr"> ({STATE_LABEL[i.state]})</span></li>)}
+      </ul>
+      <ul class="rail__set rail__set--dup" aria-hidden="true">
+        {RAIL.map((i) => <li class={`rail__i rail__i--${i.state}`}>{i.label}</li>)}
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+---
+const qs = [
+  ['Is it safe?', 'If unsure, it waits.'],
+  ['Can we check it?', 'If not, we say so.'],
+  ['Does it save a trip?', 'If not, it is not first.'],
+  ['Then we build it.', 'In beta first.'],
+];
+---
+<ol class="decide" data-decide>
+  <div class="decide__line" aria-hidden="true"><i></i></div>
+  {qs.map((q, i) => <li><span class="decide__n" aria-hidden="true">{i + 1}</span><h3>{q[0]}</h3><p>{q[1]}</p></li>)}
+</ol>

@@ -1,0 +1,12 @@
+---
+interface Props { label: string; title: string; sub?: string; tight?: boolean }
+const { label, title, sub, tight = false } = Astro.props;
+---
+<section class:list={['pghero', 'on-dark', tight && 'pghero--tight']}>
+  <div class="wrap">
+    <p class="label">{label}</p>
+    <h1 class="h1">{title}</h1>
+    {sub && <p class="lede">{sub}</p>}
+    <slot />
+  </div>
+</section>

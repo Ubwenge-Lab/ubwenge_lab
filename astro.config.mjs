@@ -1,11 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages project site by default. For a custom domain, build with
-//   SITE_URL=https://example.org SITE_BASE=/ npm run build
-// (see README: "Custom domain").
-const site = process.env.SITE_URL ?? 'https://ubwenge-lab.github.io';
-const base = process.env.SITE_BASE ?? '/ubwenge_lab';
+// Canonical host is the Vercel site. For another host or a sub-path build with
+//   SITE_URL=https://example.org SITE_BASE=/sub npm run build
+const site = process.env.SITE_URL ?? 'https://ubwenge-lab.vercel.app';
+const base = process.env.SITE_BASE ?? '/';
 
 export default defineConfig({
   site,
@@ -13,5 +12,14 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],
-  build: { inlineStylesheets: 'always' },
+  // Old and likely URLs keep working.
+  redirects: {
+    '/products/': '/e-vuze/',
+    '/product/': '/e-vuze/',
+    '/how/': '/how-it-works/',
+    '/status/': '/progress/',
+    '/trust/': '/progress/',
+    '/roadmap/': '/progress/',
+  },
+  build: { inlineStylesheets: 'auto' },
 });

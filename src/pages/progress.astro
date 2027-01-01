@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { BOARD } from '../config/content';
+import { GITHUB_URL } from '../config/site';
+const cols = [
+  { key: 'live', title: 'Built and tested', chip: 'live', label: 'Live on staging' },
+  { key: 'progress', title: 'In progress', chip: 'progress', label: 'In progress' },
+  { key: 'soon', title: 'Coming next', chip: 'soon', label: 'Coming' },
+] as const;
+---
+<Base title="Progress" description="What E-Vuze has built and tested, what is in progress, and what is coming next. Everything runs on staging; nothing is in production yet.">
+  <PageHero label="Progress" title="What is built, and what is next." sub="All of it is on staging. Updated 2 January 2027." tight />
+  <section class="sec" aria-label="Progress board">
+    <div class="wrap">
+      <div class="board">
+        {cols.map((c) => (
+          <section class={`col col--${c.key}`} aria-labelledby={`c-${c.key}`}>
+            <div class="col__h"><h2 id={`c-${c.key}`}>{c.title}</h2><b>{BOARD[c.key].length}</b></div>
+            {BOARD[c.key].map((i) => (
+              <div class="pi" id={`p-${i.id}`}>
+                <strong>{i.label}</strong>
+                {i.note && <small><span class={`chip chip--${i.state === 'soon' ? 'soon' : i.state === 'progress' ? 'progress' : 'live'}`}>{i.note}</span></small>}
+                {i.proof && <a class="proof" href={GITHUB_URL + '/back-end'} rel="noopener">Check it: {i.proof}</a>}
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+      <ul class="facts">
+        <li class="fact"><b>Staging only</b><span>Not in production</span></li>
+        <li class="fact"><b>0</b><span>In production</span></li>
+        <li class="fact"><b>Not proven</b><span>Video in a real call</span></li>
+        <li class="fact"><b>English only</b><span>For now</span></li>
+      </ul>
+    </div>
+  </section>
+</Base>

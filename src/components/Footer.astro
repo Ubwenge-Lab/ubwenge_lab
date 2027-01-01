@@ -1,31 +1,48 @@
 ---
 import OrgMark from './OrgMark.astro';
-import { LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, mailto, url, REGULATORY_LINE } from '../config/site';
+import Icon from './Icon.astro';
+import { CONTACT_EMAIL, BETA_MAIL, LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, WEB_APP_URL, GITHUB_URL, REGULATORY_LINE, url } from '../config/site';
+/* Links here are deliberately NOT the ones in the dock. */
 ---
-<footer class="site-footer">
+<footer class="ftr" id="footer">
   <div class="wrap">
-    <div class="grid grid--4">
-      <div class="stack" style="gap:12px">
-        <span class="footer-brand"><OrgMark size={34} /> {ORG_NAME}</span>
-        <p class="footer-note">Building E-Vuze for calmer healthcare access in Rwanda.</p>
-        <p class="footer-note">{REGULATORY_LINE}.</p>
-      </div>
-      <div>
-        <h2>Product</h2>
-        <ul><li><a href={url('e-vuze/')}>E-Vuze</a></li><li><a href={url('#find-medicine')}>Find medicine</a></li></ul>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <ul><li><a href={url('about/')}>About</a></li><li><a href={url('contact/')}>Contact</a></li><li><a href={mailto()}>Write to us</a></li></ul>
-      </div>
-      <div>
-        <h2>Legal (drafts)</h2>
-        <ul>
-          <li><a href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">Privacy policy (draft)</a></li>
-          <li><a href={TERMS_URL} rel="noopener noreferrer" target="_blank">Terms (draft)</a></li>
-        </ul>
+    <div class="ftr__cta">
+      <h2>Try E-Vuze <em>in beta.</em></h2>
+      <div class="row">
+        <a class="btn btn--brass btn--lg" href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
+        <a class="linkarrow" style="color:var(--on-dark);border-color:var(--brass-lt)" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
     </div>
-    <div class="fine"><span>{LOCATION}</span><span>© 2026 {ORG_NAME}</span></div>
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <p class="mark"><OrgMark size={28} /><span>{ORG_NAME}</span></p>
+        <p class="ftr__reg">{REGULATORY_LINE}</p>
+      </div>
+      <nav aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href={url('careers/')}>Careers</a></li>
+          <li><a href={GITHUB_URL} rel="noopener">GitHub<Icon name="ext" /></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Product">
+        <h3>E-Vuze</h3>
+        <ul>
+          <li><a href={WEB_APP_URL} rel="noopener">Web app (staging)<Icon name="ext" /></a></li>
+          <li><a href={BETA_MAIL}>Beta access</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href={PRIVACY_URL} rel="noopener">Privacy (draft)<Icon name="ext" /></a></li>
+          <li><a href={TERMS_URL} rel="noopener">Terms (draft)<Icon name="ext" /></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ftr__fine">
+      <span>{LOCATION} · © 2027 {ORG_NAME} · English only for now</span>
+      <button class="pause" type="button" data-pause><Icon name="pause" class="ic--pause" /><Icon name="play" class="ic--play" /><span class="pause__t" data-pause-t>Pause motion</span></button>
+    </div>
   </div>
 </footer>

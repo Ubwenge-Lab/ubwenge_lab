@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { NAV, url } from '../config/site';
+const { current } = Astro.props as { current: string };
+const norm = (p: string) => p.replace(/\/+$/, '');
+---
+<nav class="dock" id="dock" aria-label="Primary">
+  {NAV.map((n) => {
+    const href = url(n.href);
+    const on = norm(current) === norm(href);
+    return (
+      <a class="dk" href={href} aria-label={n.label} aria-current={on ? 'page' : undefined}>
+        <Icon name={n.icon} />
+        <span class="dk__l" aria-hidden="true"><span class="dk__f">{n.label}</span><span class="dk__s">{n.short}</span></span>
+      </a>
+    );
+  })}
+</nav>

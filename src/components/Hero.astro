@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import Rail from './Rail.astro';
+import { BETA_MAIL, url } from '../config/site';
+---
+<section class="hero on-dark" id="top">
+  <div class="hero__sky" aria-hidden="true">
+    <div class="hero__glow"></div>
+    <div class="hero__fan"></div>
+    <svg class="hero__arcs" viewBox="0 0 1000 1000" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="500" cy="500" r="180" /><circle cx="500" cy="500" r="290" /><circle cx="500" cy="500" r="400" /><circle cx="500" cy="500" r="490" />
+    </svg>
+  </div>
+  <div class="wrap hero__body">
+    <p class="hero__chip"><span class="chip chip--beta">In beta</span></p>
+    <h1 class="hero__h"><span class="hl">Find medicine.</span><span class="hl hl--it">Skip the walk.</span></h1>
+    <div class="hero__row">
+      <div>
+        <p class="hero__sub">See which pharmacy near you has your medicine <b>in stock</b>, reserve it or have it delivered, then book your doctor.</p>
+        <div class="hero__cta">
+          <a class="btn btn--brass btn--lg" href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
+          <a class="btn btn--line btn--lg" href={url('how-it-works/')}>How it works</a>
+        </div>
+      </div>
+      <div class="sample" aria-hidden="true" data-capture>
+        <span class="sample__tag">Sample</span>
+        <div class="sample__top"><span class="sample__name">Amoxicillin 500mg</span><span class="sample__km">0 km</span></div>
+        <div class="sample__pharm">MedPlus Pharmacy · Main Branch</div>
+        <div class="sample__foot"><span class="chip chip--live">200 in stock</span><span class="sample__price">2,500 RWF</span></div>
+      </div>
+    </div>
+  </div>
+  <Rail />
+</section>

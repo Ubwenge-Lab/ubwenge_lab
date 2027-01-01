@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { PORTALS } from '../config/content';
+import { BETA_MAIL, WEB_APP_URL, url } from '../config/site';
+interface Props { full?: boolean; heading?: boolean }
+const { full = false, heading = true } = Astro.props;
+const icon = { patient: 'phone', pharmacy: 'store', hospital: 'hosp' } as const;
+---
+<section class:list={['sec', 'show']} id="product" aria-labelledby="show-h" data-tabs>
+  <div class="wrap">
+    <div class="sec__head">
+      {heading && <h2 class="h2" id="show-h">E-Vuze, <em>in beta.</em></h2>}
+      {!heading && <h2 class="sr" id="show-h">E-Vuze portals</h2>}
+    </div>
+    <div class="show__tabs" role="tablist" aria-label="E-Vuze portals">
+      {PORTALS.map((p, i) => (
+        <button class="tab" role="tab" type="button" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <Icon name={icon[p.id]} />{p.name}
+        </button>
+      ))}
+    </div>
+    {PORTALS.map((p, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-panel>
+        <div class="panel__copy">
+          <p><span class={`chip chip--${p.chip}`}>{p.status === 'Beta' ? 'Patient app in beta' : 'Staging'}</span></p>
+          <h3 class="h3">{p.line}</h3>
+          {full && <ul class="panel__bul">{p.bullets.map((b) => <li>{b}</li>)}</ul>}
+          <div class="panel__cta">
+            <a class="btn" href={BETA_MAIL}>Request beta <Icon name="arrow" /></a>
+            {full ? <a class="btn btn--ghost" href={WEB_APP_URL} rel="noopener">Open the web app <Icon name="ext" /></a> : <a class="linkarrow" href={url('e-vuze/')}>See E-Vuze <Icon name="arrow" /></a>}
+          </div>
+        </div>
+        <figure class="shot" data-capture>
+          <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.name} portal</span></div>
+          <img src={url(`captures/${p.img}.webp`)} alt={p.alt} width="1100" height="688" loading="lazy" decoding="async" />
+          <span class="sample-tag">Sample data</span>
+        </figure>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { mailto } from '../config/site';
+---
+<Base title="Careers" description="No roles are open at Ubwenge Lab yet. Write to us and we will tell you first when that changes.">
+  <PageHero label="Careers" title="No roles open yet." sub="We will post them here first." tight />
+  <section class="sec" aria-labelledby="hear-h">
+    <div class="wrap">
+      <div class="empty">
+        <Icon name="mail" />
+        <h2 class="h2" id="hear-h" style="font-size:var(--t-h2)">Want to hear first?</h2>
+        <p class="lede">Write to us and say what you do.</p>
+        <a class="btn btn--lg" href={mailto('Careers at Ubwenge Lab')}>Write to us <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

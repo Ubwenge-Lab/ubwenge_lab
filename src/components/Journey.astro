@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+/* One day across four sides. Column number = order in time. */
+const cols = ['Setup', 'Find', 'Reserve', 'Collect', 'Book', 'Visit', 'Remember'];
+const lanes = [
+  { who: 'Patient', icon: 'phone', cells: { 1: 'Searches stock', 2: 'Reserves', 3: 'Picks up or receives', 4: 'Books a slot', 5: 'Joins the visit', 6: 'Gets reminders' } },
+  { who: 'Pharmacy', icon: 'store', cells: { 2: 'Reviews the order', 3: 'Hands over or sends out' } },
+  { who: 'Hospital', icon: 'hosp', cells: { 4: 'Confirms the slot', 5: 'Doctor sees the patient' } },
+  { who: 'Admin', icon: 'shield', cells: { 0: 'Verifies both sides' } },
+] as Array<{ who: string; icon: string; cells: Record<number, string> }>;
+---
+<div class="jr" data-journey>
+  <div class="jr__axis" aria-hidden="true"><span></span><div>{cols.map((c) => <span>{c}</span>)}</div></div>
+  {lanes.map((l) => (
+    <div class="jr__lane">
+      <div class="jr__who"><Icon name={l.icon} />{l.who}</div>
+      <ol class="jr__cells">
+        {cols.map((c, i) => l.cells[i] ? <li class:list={['jr__cell', 'jr__cell--on', l.who === 'Hospital' && i === 5 && 'jr__cell--video']} data-n={i + 1}><span class="sr">{c}: </span>{l.cells[i]}</li> : <li class="jr__cell" aria-hidden="true"></li>)}
+      </ol>
+    </div>
+  ))}
+  <p class="jr__note">Samples. Video visits are not proven in a real call.</p>
+</div>

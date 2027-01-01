@@ -1,0 +1,22 @@
+---
+const flows = [
+  { id: 'order', tab: 'Request to delivery', steps: [
+    ['Patient', 'Searches', ''], ['Patient', 'Picks a pharmacy', ''], ['Pharmacy', 'Reviews the order', ''], ['Pharmacy', 'Hands over or sends', ''], ['Patient', 'Receives it', ''] ] },
+  { id: 'visit', tab: 'Appointment and video', steps: [
+    ['Patient', 'Picks doctor and slot', ''], ['Hospital', 'Confirms the slot', ''], ['Patient', 'Gets a reminder', ''], ['Patient', 'Joins the room', 'Opens 15 minutes before'], ['Hospital', 'Doctor sees patient', 'Video not proven'] ] },
+  { id: 'remind', tab: 'Reminders', steps: [
+    ['Patient', 'Sets a reminder', ''], ['Phone', 'Alerts at the time', 'Not yet on real devices'], ['Patient', 'Taken or skipped', ''], ['E-Vuze', 'Keeps a private log', '12 months, then purged'] ] },
+] as Array<{ id: string; tab: string; steps: string[][] }>;
+---
+<div data-tabs class="flows">
+  <div class="ftabs" role="tablist" aria-label="Request flows">
+    {flows.map((f, i) => <button class="tab" role="tab" type="button" id={`ft-${f.id}`} aria-controls={`fp-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{f.tab}</button>)}
+  </div>
+  {flows.map((f, i) => (
+    <div role="tabpanel" id={`fp-${f.id}`} aria-labelledby={`ft-${f.id}`} hidden={i !== 0} data-panel><ol class="flow">
+      {f.steps.map((s, k) => (
+        <li class="fl"><span class="fl__dot" aria-hidden="true">{k + 1}</span><span class="who">{s[0]}</span><b>{s[1]}</b>{s[2] && <p>{s[2]}</p>}</li>
+      ))}
+    </ol></div>
+  ))}
+</div>

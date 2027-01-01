@@ -1,0 +1,47 @@
+---
+import { FRAMES, STEPS } from '../config/content';
+import { url } from '../config/site';
+const img = (id: string) => url(`captures/${id}.webp`);
+const stepFirst = (id: string) => FRAMES.find((f) => f.id === id)!;
+---
+<section class="story" id="story" data-story data-step="1" aria-labelledby="story-h">
+  <div class="story__pin">
+    <div class="wrap">
+      <div class="story__head">
+        
+        <h2 class="sr" id="story-h">How a patient uses E-Vuze</h2>
+      </div>
+      <div class="story__grid">
+        <ol class="steps">
+          {STEPS.map((s) => {
+            const f = stepFirst(s.first);
+            return (
+              <li class="step" data-n={s.n}>
+                <span class="step__n" aria-hidden="true">0{s.n}</span>
+                <h3 class="step__t">{s.title}</h3>
+                <p class="step__c">{s.benefit}</p>
+                <ul class="step__chips" data-capture>{s.chips.map((c) => <li class="rchip">{c}</li>)}</ul>
+                {s.note && <p class="step__note"><span class="tag">{s.note}</span></p>}
+                <div class="step__shot" data-capture><img src={img(f.img)} alt={f.alt} width="560" height="1213" loading="lazy" decoding="async" /></div>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="story__stage" aria-hidden="true">
+          <div class="phone" data-phone>
+                        <div class="phone__scr" data-scr>
+              {FRAMES.map((f, i) => <img src={img(f.img)} alt="" width="560" height="1213" loading="lazy" decoding="async" data-i={i} data-step={f.step} data-tx={f.tap[0]} data-ty={f.tap[1]} data-cap={f.cap} class={i === 0 ? 'is-act' : ''} />)}
+              <span class="tap" data-tap></span>
+            </div>
+          </div>
+        </div>
+        <div class="story__side" aria-hidden="true">
+          <div class="story__num" data-num>{STEPS.map((s) => <span class={s.n === 1 ? 'is-on' : ''}>0{s.n}</span>)}</div>
+          <p class="story__cap" data-cap>{FRAMES[0]?.cap}</p>
+          <div class="story__dots" data-dots>{STEPS.map((s) => <i class={s.n === 1 ? 'is-on' : ''}></i>)}</div>
+        </div>
+      </div>
+      <p class="story__foot"><span class="sample-tag">Sample data</span></p>
+    </div>
+  </div>
+</section>

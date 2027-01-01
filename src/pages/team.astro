@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { TEAM } from '../config/team';
+import { url } from '../config/site';
+---
+<Base title="Team" description="The five people behind Ubwenge Lab and E-Vuze, based in Kigali, Rwanda.">
+  <PageHero label="Team" title="The people behind it." sub="Five people, based in Kigali." tight />
+  <section class="sec" aria-label="Team members">
+    <div class="wrap">
+      <ul class="team">
+        {TEAM.map((m) => (
+          <li class="member">
+            <span class="avatar" aria-hidden="true">{m.initials}</span>
+            <div><h2>{m.name}</h2><p class="role">{m.role}</p></div>
+            <div class="member__links">
+              {m.email && <a class="iconbtn" href={`mailto:${m.email}`} aria-label={`Email ${m.name}`}><Icon name="mail" /></a>}
+              {m.linkedin && <a class="iconbtn" href={m.linkedin} rel="noopener" aria-label={`${m.name} on LinkedIn`}><Icon name="linkedin" /></a>}
+            </div>
+          </li>
+        ))}
+        <li class="member member--join">
+          <span class="avatar" aria-hidden="true">+</span>
+          <div><h2>Join us</h2><p class="role">No roles open yet.</p></div>
+          <div class="member__links"><a class="iconbtn" href={url('careers/')} aria-label="Careers"><Icon name="arrow" /></a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

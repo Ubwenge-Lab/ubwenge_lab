@@ -10,14 +10,16 @@ writeFileSync('public/favicon.svg', mark('#FBF8F3'));
 await sharp(Buffer.from(mark('#FBF8F3')), { density: 300 }).resize(180, 180).png().toFile('public/apple-touch-icon.png');
 
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#FBF8F3"/>
-<rect x="0" y="0" width="1200" height="14" fill="#0F2A22"/>
-<rect x="72" y="150" width="64" height="3" fill="#B08A3E"/>
-<g transform="translate(72 44) scale(0.2791)"><path fill="#1B211C" d="${U}"/></g>
-<text x="150" y="104" font-family="Georgia, 'DejaVu Serif', serif" font-size="40" fill="#1B211C">Ubwenge Lab</text>
-<text font-family="Georgia, 'DejaVu Serif', serif" font-size="68" fill="#1B211C" letter-spacing="-1.5">
-<tspan x="72" y="260">Finding medicine and care</tspan><tspan x="72" y="340">in Rwanda should not</tspan><tspan x="72" y="420">take a day.</tspan></text>
-<text x="72" y="520" font-family="Arial, 'DejaVu Sans', sans-serif" font-size="30" fill="#565D54">E-Vuze · healthcare access for Rwanda</text>
+<rect width="1200" height="630" fill="#0F2A22"/>
+<circle cx="1080" cy="640" r="380" fill="none" stroke="#D8BC7E" stroke-opacity=".3" stroke-width="2"/>
+<circle cx="1080" cy="640" r="260" fill="none" stroke="#D8BC7E" stroke-opacity=".3" stroke-width="2"/>
+<circle cx="1080" cy="640" r="140" fill="none" stroke="#D8BC7E" stroke-opacity=".3" stroke-width="2"/>
+<g transform="translate(72 52) scale(0.2791)"><path fill="#F4EFE4" d="${U}"/></g>
+<text x="150" y="104" font-family="Georgia, 'DejaVu Serif', serif" font-size="40" fill="#F4EFE4">Ubwenge Lab</text>
+<text font-family="Georgia, 'DejaVu Serif', serif" font-size="112" fill="#F4EFE4" letter-spacing="-3">
+<tspan x="72" y="330">Find medicine.</tspan></text>
+<text font-family="Georgia, 'DejaVu Serif', serif" font-style="italic" font-size="112" fill="#D8BC7E" letter-spacing="-3"><tspan x="150" y="450">Skip the walk.</tspan></text>
+<text x="72" y="540" font-family="Arial, 'DejaVu Sans', sans-serif" font-size="30" fill="#C9D3CB">E-Vuze · in beta on staging · Kigali, Rwanda</text>
 <rect x="0" y="616" width="1200" height="14" fill="#B08A3E"/>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('public/og.png');

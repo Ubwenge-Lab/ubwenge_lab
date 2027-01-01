@@ -1,0 +1,24 @@
+---
+/* Flows verified against the back-end: patient <-> platform (stock search, orders, appointments, reminders),
+   platform <-> pharmacy (stock, orders, prescriptions), platform <-> hospital (appointments, video rooms),
+   admin -> platform (verification). "Out" = requests, "back" = answers. */
+---
+<section class="net on-dark" id="network" aria-labelledby="net-h">
+  <div class="wrap">
+    <div class="net__head">
+      <h2 class="h2" id="net-h">One network.</h2>
+      <p class="net__legend" aria-hidden="true"><span>Out: requests</span><span class="back">Back: answers</span></p>
+    </div>
+    <div class="nd" role="img" aria-label="Diagram. The patient app sends requests to E-Vuze and gets answers back. E-Vuze does the same with pharmacies and hospitals. Admin verifies pharmacies and hospitals.">
+      <div class="nd__node pat"><b>Patient app</b><span>Search, reserve, book</span></div>
+      <div class="nd__node adm"><b>Admin</b><span>Verifies both sides</span></div>
+      <div class="lp lp--pat"><span class="ln ln--out"><i></i></span><span class="ln ln--back"><i></i></span></div>
+      <div class="lp lp--adm"><span class="ln ln--out"><i></i></span><span class="ln ln--back"><i></i></span></div>
+      <div class="nd__node nd__node--hub hub"><b>E-Vuze</b><span>One platform</span></div>
+      <div class="lp lp--ph"><span class="ln ln--out"><i></i></span><span class="ln ln--back"><i></i></span></div>
+      <div class="lp lp--ho"><span class="ln ln--out"><i></i></span><span class="ln ln--back"><i></i></span></div>
+      <div class="nd__node ph"><b>Pharmacy</b><span>Stock, orders</span></div>
+      <div class="nd__node ho"><b>Hospital</b><span>Visits, video</span></div>
+    </div>
+  </div>
+</section>

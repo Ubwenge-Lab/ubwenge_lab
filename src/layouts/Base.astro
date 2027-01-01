@@ -1,23 +1,30 @@
 ---
-import '../styles/global.css';
-import '../styles/motion.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/home.css';
+import '../styles/pages.css';
 import Header from '../components/Header.astro';
+import Dock from '../components/Dock.astro';
 import Footer from '../components/Footer.astro';
 import { ORG_NAME, url } from '../config/site';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import frauncesIt from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url';
 
-interface Props { title: string; description: string; noindex?: boolean; }
-const { title, description, noindex = false } = Astro.props;
-const fullTitle = title === ORG_NAME ? title : `${title} · ${ORG_NAME}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+interface Props { title: string; description: string; noindex?: boolean; jsonLd?: object }
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const fullTitle = title === ORG_NAME ? `${ORG_NAME}: E-Vuze, healthcare access for Rwanda` : `${title} · ${ORG_NAME}`;
+const path = new URL(Astro.url.pathname, 'http://x').pathname;
+const canonical = new URL(path, Astro.site).href;
 const og = new URL(url('og.png'), Astro.site).href;
+const range = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212';
 const fontCss = `
-@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fraunces}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}`;
+@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fraunces}) format('woff2-variations');unicode-range:${range}}
+@font-face{font-family:'Fraunces Variable';font-style:italic;font-display:swap;font-weight:100 900;src:url(${frauncesIt}) format('woff2-variations');unicode-range:${range}}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format('woff2-variations');unicode-range:${range}}`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="on">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +32,7 @@ const fontCss = `
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#FBF8F3" />
+    <meta name="theme-color" content="#0F2A22" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
@@ -36,7 +43,7 @@ const fontCss = `
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ubwenge Lab and E-Vuze: healthcare access for Rwanda" />
+    <meta property="og:image:alt" content="Ubwenge Lab and E-Vuze: find medicine, skip the walk" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -44,17 +51,19 @@ const fontCss = `
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
-      // Pre-paint: same condition as src/scripts/motion-gate.ts. Lets the pinned "Find medicine"
-      // layout apply before first paint (no layout shift). The gate removes it again on failure.
-      if (matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 1024px)').matches) document.documentElement.classList.add('scene-on');
+      // Before first paint, so layout does not change afterwards: motion off if the visitor paused it,
+      // prefers reduced motion, or the device looks low-end.
+      (function(){try{var d=document.documentElement,s=localStorage.getItem('ul-motion'),r=matchMedia('(prefers-reduced-motion: reduce)').matches,n=navigator,low=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);d.classList.add('js');d.dataset.motion=s?s:(r||low?'off':'on');if(r)d.dataset.reduced='1';}catch(e){}})();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={new URL(Astro.url.pathname, 'http://x').pathname} />
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
-    <script>import '../scripts/motion-gate';</script>
+    <Dock current={path} />
+    <script>import '../scripts/site';</script>
   </body>
 </html>

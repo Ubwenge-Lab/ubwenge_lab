@@ -1,39 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import { CONTACT_EMAIL, LOCATION, PRIVACY_URL, mailto } from '../config/site';
-const roles = ['Patient', 'Pharmacy', 'Hospital or clinic', 'Partner'];
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT_EMAIL, mailto } from '../config/site';
+const roles = [['Patient', 'phone', 'Find and reserve medicine'], ['Pharmacy', 'store', 'Manage stock and orders'], ['Hospital', 'hosp', 'Run visits and prescriptions'], ['Partner', 'users', 'Build together']] as const;
 ---
-<Base title="Contact" description="Write to Ubwenge Lab or request beta access to E-Vuze. We reply by email.">
-  <section class="page-hero section--wash" data-chapter="Contact"><div class="wrap">
-    <span class="eyebrow">Contact and beta</span>
-    <h1 class="kinetic"><Kinetic text="Ask for beta access or write to us." /></h1>
-    <p class="lede">We are based in {LOCATION}. Email us and a person will reply.</p>
-  </div></section>
-
-  <section class="section" id="write" data-chapter="Write to us" aria-labelledby="write-h"><div class="wrap grid grid--2" style="align-items:start">
-    <div class="stack reveal">
-      <h2 id="write-h">Write to us</h2>
-      <p class="muted">This opens your email app. We do not run a contact form yet, so nothing you type here is sent anywhere until you send the email yourself.</p>
-      <div class="btn-row"><a class="btn" href={mailto('Hello from the Ubwenge Lab website')}>Write to us</a></div>
-      <p class="muted">Or email <a href={mailto()}>{CONTACT_EMAIL}</a> directly.</p>
-    </div>
-    <div class="card gborder stack reveal" data-card>
-      <h2 style="font-size:1.75rem">Request beta access</h2>
-      <p class="muted">Pick the description that fits you. It starts an email with the right subject.</p>
-      <ul class="link-list">
-        {roles.map((r) => <li><a href={mailto(`E-Vuze beta access request: ${r}`)}>{r}</a></li>)}
-      </ul>
-      <p class="note">We only use what you send to reply to your request. See the <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy (draft)</a>.</p>
-    </div>
-  </div></section>
-
-  <section class="section section--dark chapter chapter--last grain" id="reply" data-chapter="We reply" aria-labelledby="reply-h">
-    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
-    <div class="wrap grid grid--2 reveal">
-      <div class="stack"><span class="eyebrow">A real person replies</span><h2 id="reply-h">From Kigali, by email.</h2></div>
-      <div class="stack"><p class="muted">Tell us whether you are a patient, pharmacy, hospital or partner, and we will answer from {LOCATION}.</p>
-        <div class="btn-row"><a class="btn btn--gold" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={mailto()}>Write to us</a></div></div>
+<Base title="Contact" description="Write to Ubwenge Lab in Kigali, Rwanda. Ask for E-Vuze beta access as a patient, pharmacy, hospital or partner. We reply by email.">
+  <PageHero label="Contact" title="Talk to us." sub="We reply by email." tight />
+  <section class="sec" aria-labelledby="mail-h">
+    <div class="wrap" style="display:grid;gap:clamp(36px,5vw,64px)">
+      <div class="sec__head" style="margin:0"><h2 class="label" id="mail-h">Email</h2><a class="mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+      <div>
+        <h2 class="label" style="margin-bottom:16px">Request beta as</h2>
+        <div class="rolegrid">
+          {roles.map(([r, ic, d]) => <a class="rolebtn" href={mailto(`E-Vuze beta access request: ${r}`)}><Icon name={ic} /><b>{r}</b><small>{d}</small></a>)}
+        </div>
+      </div>
+      <div>
+        <h2 class="label" style="margin-bottom:8px">Good to know</h2>
+        <ul class="facts-list">
+          <li><Icon name="info" />Kigali, Rwanda</li>
+          <li><Icon name="mail" />We reply by email</li>
+          <li><Icon name="check" />English only, for now</li>
+        </ul>
+      </div>
     </div>
   </section>
 </Base>

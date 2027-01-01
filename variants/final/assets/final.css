@@ -1,0 +1,48 @@
+/* Final view additions (on top of A's v3.css/mocks.css/a.css). Original work. */
+/* header: brand + pause + request only; nav lives in the dock */
+.hdr__nav,.hdr__menu{display:none!important}
+.hdr__tools{margin-left:auto}
+@media (max-width:760px){.hdr__cta{display:none}}
+/* labelled dock (idea: macOS dock / React Bits Dock; own implementation) */
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:65;display:flex;gap:2px;padding:6px;border-radius:26px;background:var(--forest);border:1px solid rgba(216,188,126,.5);box-shadow:0 14px 36px rgba(15,42,34,.34)}
+.dk{display:grid;justify-items:center;align-content:center;gap:3px;width:84px;height:58px;border-radius:20px;color:var(--on-dark);text-decoration:none;font:600 .8125rem/1.1 var(--f-text);transition:background-color .2s;will-change:transform}
+.dk .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dk:hover{background:rgba(216,188,126,.18)}.dk:focus-visible{outline:2px solid var(--brass-lt);outline-offset:-2px;background:rgba(216,188,126,.18)}
+.dk[aria-current=page]{background:var(--brass-lt);color:var(--forest)}
+.dk__s{display:none}
+@media (max-width:640px){.dock{padding:5px;gap:0;border-radius:24px;max-width:calc(100vw - 16px)}.dk{width:calc((100vw - 28px) / 7);max-width:56px;height:54px;font-size:.6875rem;gap:2px;border-radius:18px}.dk .ic{width:21px;height:21px}.dk__f{display:none}.dk__s{display:inline}}
+.ftr{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+/* promoted layers for the pinned story: opacity/transform only */
+.scr{will-change:opacity;transform:translateZ(0)}.step{will-change:opacity,transform}
+/* route section */
+.route{background:var(--canvas)}
+.routebox{width:min(760px,100%);margin:clamp(20px,4vw,40px) auto 0}
+.routebox .dg--map{max-height:72svh}
+@media (max-width:640px){.routebox .dg-lab{font-size:34px}.routebox .dg-pin{r:21}}
+/* progress counts on Home */
+.cnts{list-style:none;margin:28px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cnts li{background:var(--tile);border:1px solid var(--rule);border-radius:20px;padding:20px 22px;display:grid;gap:4px;border-top:3px solid var(--action)}
+.cnts li:nth-child(2){border-top-color:var(--brass)}.cnts li:nth-child(3){border-top-color:var(--rule)}
+.cnts b{font:340 clamp(2.4rem,5vw,3.5rem)/1 var(--f-disp);letter-spacing:-.04em}.cnts span{color:var(--muted)}
+@media (max-width:520px){.cnts{gap:10px}.cnts li{padding:14px 12px}.cnts span{font-size:.875rem}}
+/* how we decide (About) */
+.decide{list-style:none;margin:28px 0 8px;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.decide__line{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--rule);z-index:0}
+.decide__line i{position:absolute;inset:0;background:var(--brass);transform-origin:left center;transform:scale(0,1)}
+.decide li{position:relative;z-index:1;display:grid;align-content:start;gap:6px}.decide__n{opacity:.45;transition:opacity .5s,background-color .4s}.decide li.is-on .decide__n{opacity:1}
+.decide__n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tile);border:2px solid var(--brass);font:400 1.125rem var(--f-disp);color:var(--ink)}
+.decide li:last-child .decide__n{background:var(--action);border-color:var(--action);color:#fff}
+.decide h3{margin:8px 0 0;font:400 1.25rem/1.15 var(--f-disp)}.decide p{margin:0;color:var(--muted)}
+.decide__no{display:inline-block;width:max-content;margin-top:2px;padding:2px 10px;border-radius:999px;background:var(--wash);color:var(--action);font:600 .8125rem var(--f-text)}
+@media (max-width:760px){.decide{grid-template-columns:1fr;gap:22px;padding-left:0}.decide__line{left:21px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.decide__line i{transform-origin:top center;transform:scale(1,0)}.decide li{grid-template-columns:44px 1fr;column-gap:16px}.decide__n{grid-row:1/4}.decide h3{margin-top:0}}
+html[data-motion=off] .decide__n{opacity:1}.dsec--decide>h2{font:400 clamp(1.6rem,3vw,2.25rem)/1.1 var(--f-disp);margin:0}html[data-motion=off] .decide__line i{transform:none}
+/* progress: calmer */
+.facts{margin-top:28px}
+/* review fixes */
+html{scroll-padding-bottom:110px}
+main{padding-bottom:0}
+.hero{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media (max-width:640px){.dk{min-width:44px;font-size:.7188rem}}
+.dk[aria-current=page]:focus-visible{outline-color:var(--forest);background:var(--brass-lt)}
+.decide__n{opacity:1!important;border-color:var(--rule);transition:border-color .4s,background-color .4s}.decide li.is-on .decide__n{border-color:var(--brass)}
+html[data-motion=off] .decide__n{border-color:var(--brass)}

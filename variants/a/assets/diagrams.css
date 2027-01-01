@@ -25,7 +25,7 @@
 .dg-land{fill:var(--dg-wash);stroke:none}.dg-border{fill:none;stroke:var(--dg-dot);stroke-width:2;opacity:.9}
 .dg-contours ellipse{fill:none;stroke:var(--dg-dot);stroke-opacity:.28;stroke-width:1}
 .dg-seg{fill:none;stroke:var(--dg-acc);stroke-width:4;stroke-linecap:round;opacity:.12;transition:opacity .4s}
-.dg-stop{color:var(--dg-acc);opacity:.45;transition:opacity .4s}.dg-stop.is-on{opacity:1}
+.dg-stop{color:var(--dg-acc)}.dg-stop .dg-pin,.dg-stop .dg-pulse{opacity:.6;transition:opacity .4s}.dg-stop.is-on .dg-pin,.dg-stop.is-on .dg-pulse{opacity:1}.dg-stop:not(.is-on) .dg-lab{fill:var(--dg-mute)}
 .dg-pin{fill:var(--dg-node);stroke:var(--dg-acc);stroke-width:2}
 .dg-pulse{fill:none;stroke:var(--dg-dot);stroke-opacity:.5;stroke-width:1.5}
 .dg-stop.is-on .dg-pin{fill:var(--dg-wash)}
@@ -57,3 +57,4 @@
 .dg-rc.is-on{fill-opacity:.2}
 .dg-rts{fill:var(--dg-mute)!important;font-weight:500!important}
 @media (prefers-reduced-motion:reduce){.dg-lay,.dg-stop,.dg-fstep,.dg-jstop,.dg-rc,.dg-rmd,.dg-seg{transition:none}}
+.dg-wrap{position:relative}.dg-hd{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--dg-dot);pointer-events:none;will-change:transform}

@@ -63,3 +63,6 @@ SOFTWARE.
 | Fraunces (incl. italic), Inter, JetBrains Mono (Family C only) | `variants/*/assets/fonts/` | SIL Open Font Licence 1.1, self-hosted, no Google runtime calls. |
 
 No React Bits Pro or paid template was opened or copied. React Bits licence: MIT + Commons Clause (copy in `variants/src/shared/REACTBITS-LICENSE.md`, copyright 2026 David Haz); we use components as part of a website and do not redistribute them on their own.
+
+### Final view (variants/final)
+No React Bits source code is copied into the final view (the Aurora port is used only in the earlier variant prototypes, not here). The bottom dock magnification, soft cursor glow and route map are original implementations; React Bits Dock and GlowCursor were ideas only. GSAP and Lenis are not loaded. Fonts: Fraunces and Inter (OFL), self-hosted.

@@ -40,6 +40,25 @@
   function pt(path, f) { var L = path.getTotalLength(); return path.getPointAtLength(Math.max(0, Math.min(1, f)) * L); }
   var ease = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
 
+
+  /* ---------- travelling dots as composited HTML overlays (no SVG repaint per frame: transform only) ---------- */
+  var geo = new WeakMap(), ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { geo.delete(e.target); if (e.target.querySelector) e.target.querySelectorAll('svg').forEach(function (v) { geo.delete(v); }); }); }) : null;
+  function geoOf(wrap, svg) {
+    var g = geo.get(svg);
+    if (!g) { var vb = svg.viewBox.baseVal, rs = svg.getBoundingClientRect(), rw = wrap.getBoundingClientRect(), w = rs.width; g = { k: vb && vb.width ? w / vb.width : 0, x: rs.left - rw.left, y: rs.top - rw.top }; if (!g.k) return g; geo.set(svg, g); if (ro) { ro.observe(svg); ro.observe(wrap); geo.set(wrap, 1); } }
+    return g;
+  }
+  function moveDot(c, x, y) {
+    var o = c.__o;
+    if (!o) {
+      var wrap = c.closest('.dg-wrap'); if (!wrap) { c.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'); return; }
+      o = c.__o = document.createElement('i'); o.className = 'dg-hd'; o.setAttribute('aria-hidden', 'true'); wrap.appendChild(o); c.style.display = 'none'; c.__w = wrap; c.__s = c.ownerSVGElement;
+    }
+    var g = geoOf(c.__w, c.__s);
+    if (!g.k) { o.style.display = 'none'; return; }
+    o.style.display = ''; o.style.transform = 'translate3d(' + (g.x + x * g.k - 6).toFixed(1) + 'px,' + (g.y + y * g.k - 6).toFixed(1) + 'px,0)';
+  }
+
   /* ---------- generic dots travelling on paths ---------- */
   function dotsCtl(svg, specs) {
     // specs: [{path: SVGPathElement, dot: SVGElement, period, phase, rev}]
@@ -47,12 +66,12 @@
       specs.forEach(function (s) {
         var f = ((t / s.period) + s.phase) % 1; if (s.rev) f = 1 - f;
         var p = pt(s.path, f);
-        s.dot.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+        moveDot(s.dot, p.x, p.y);
       });
     };
   }
   function staticDots(specs) {
-    specs.forEach(function (s) { var p = pt(s.path, 0.5); s.dot.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')'); });
+    specs.forEach(function (s) { var p = pt(s.path, 0.5); moveDot(s.dot, p.x, p.y); });
   }
 
   /* ======================= 1. NETWORK (One network) ======================= */
@@ -169,14 +188,14 @@
     for (var c = 1; c <= 9; c++) s += '<ellipse cx="' + (330 + c * 3) + '" cy="' + (330 + c * 2) + '" rx="' + (c * 38) + '" ry="' + (c * 27) + '" transform="rotate(-18 330 330)"/>';
     s += '</g><path class="dg-border" d="' + d + '"/><path class="dg-track" id="rt" d="' + rd + '" style="opacity:0"/>' + segs;
     PL.forEach(function (p, i) { s += '<g class="dg-stop" data-k="' + i + '" transform="translate(' + P[i][0].toFixed(0) + ' ' + P[i][1].toFixed(0) + ')"><circle class="dg-pulse" r="22"/><circle class="dg-pin" r="17"/>' + ic(p[1], -9, -9, 18) + '<text class="dg-lab" x="' + (i === 2 || i === 4 ? 28 : -28) + '" y="8" text-anchor="' + (i === 2 || i === 4 ? 'start' : 'end') + '" font-size="24">' + p[0] + '</text></g>'; });
-    s += '<circle class="dg-dot" id="rdot" r="6"/></svg><p class="dg-note">Sample route. Outline is stylised; places are illustrative.</p>';
+    s += '<circle class="dg-dot" id="rdot" r="6"/></svg><p class="dg-note">Sample route. Stylised outline.</p>';
     el.innerHTML = s;
     var rt = el.querySelector('#rt'), dot = el.querySelector('#rdot'), segEls = el.querySelectorAll('.dg-seg'), stops = el.querySelectorAll('.dg-stop');
     function paint(p) {
       var n = segEls.length, q = p * n;
       segEls.forEach(function (sg, i) { sg.style.opacity = q >= i + 1 ? 1 : q > i ? 0.35 + 0.65 * (q - i) : 0.12; });
       stops.forEach(function (st, i) { st.classList.toggle('is-on', q >= i - 0.02); });
-      var q2 = pt(rt, p); dot.setAttribute('transform', 'translate(' + q2.x.toFixed(1) + ' ' + q2.y.toFixed(1) + ')');
+      var q2 = pt(rt, p); moveDot(dot, q2.x, q2.y);
     }
     var ctl = { progress: 0, ext: false, setProgress: function (p) { ctl.ext = true; paint(p); },
       frame: function (t) { if (!ctl.ext) paint(ease((t % 9) / 9)); }, settle: function (on) { if (on) paint(1); } };
@@ -197,7 +216,7 @@
     t += '<circle class="dg-dot" r="6"/></svg><p class="dg-note">Sample day. Times are illustrative.</p>';
     el.innerHTML = w + t;
     var svs = el.querySelectorAll('svg'), dw = svs[0].querySelector('.dg-dot'), dt = svs[1].querySelector('.dg-dot'), sw = svs[0].querySelectorAll('.dg-jstop'), stt = svs[1].querySelectorAll('.dg-jstop');
-    function paint(p) { var x = 60 + p * 1080; dw.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 210)'); var y = 40 + p * (st.length * 118 - 60); dt.setAttribute('transform', 'translate(50 ' + y.toFixed(1) + ')');
+    function paint(p) { var x = 60 + p * 1080; moveDot(dw, x, 210); var y = 40 + p * (st.length * 118 - 60); moveDot(dt, 50, y);
       sw.forEach(function (g, i) { g.classList.toggle('is-on', x >= 120 + i * 240 - 8); }); stt.forEach(function (g, i) { g.classList.toggle('is-on', y >= 60 + i * 118 - 8); }); }
     var ctl = { ext: false, setProgress: function (p) { ctl.ext = true; paint(p); }, frame: function (t2) { if (!ctl.ext) paint(ease((t2 % 10) / 10)); }, settle: function (on) { if (on) paint(1); } };
     paint(1); return reg(el, ctl);
@@ -230,7 +249,7 @@
     }
     el.innerHTML = build('wide') + build('tall') + (F.note ? '<p class="dg-note">' + F.note + '.</p>' : '');
     var V = [].map.call(el.querySelectorAll('svg'), function (sv) { return { ft: sv.querySelector('.dg-ftrack'), fd: sv.querySelector('.dg-dot'), steps: sv.querySelectorAll('.dg-fstep') }; });
-    function paint(p) { V.forEach(function (v) { var q = pt(v.ft, p); v.fd.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ')'); v.steps.forEach(function (g, i) { g.classList.toggle('is-on', p * (n - 1) >= i - 0.05); }); }); }
+    function paint(p) { V.forEach(function (v) { var q = pt(v.ft, p); moveDot(v.fd, q.x, q.y); v.steps.forEach(function (g, i) { g.classList.toggle('is-on', p * (n - 1) >= i - 0.05); }); }); }
     var ctl = { ext: false, setProgress: function (p) { ctl.ext = true; paint(p); }, frame: function (t) { if (!ctl.ext) paint(ease((t % 8) / 8)); }, settle: function (on) { if (on) paint(1); } };
     paint(1); return reg(el, ctl);
   }

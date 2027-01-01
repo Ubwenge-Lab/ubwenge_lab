@@ -22,7 +22,7 @@
     root.setAttribute('data-motion', on ? 'on' : 'off');
     if (persist) { try { localStorage.setItem('ul-motion', on ? 'on' : 'off'); } catch (e) {} }
     doc.querySelectorAll('[data-pause]').forEach(function (b) {
-      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      b.removeAttribute('aria-pressed');
       var t = b.querySelector('.pause__t'); if (t) t.textContent = on ? 'Pause motion' : 'Play motion';
       var u = b.querySelector('use'); if (u) u.setAttribute('href', on ? '#i-pause' : '#i-play');
     });

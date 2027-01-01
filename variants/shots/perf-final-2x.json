@@ -1,0 +1,44 @@
+{
+ "Final home: pinned phone story scroll (desktop)": {
+  "frames": 424,
+  "fps": 50.3,
+  "p95ms": 33.4,
+  "maxms": 200,
+  "longTasks": 0
+ },
+ "Final home: whole page wheel scroll": {
+  "frames": 495,
+  "fps": 52.2,
+  "p95ms": 33.4,
+  "maxms": 67,
+  "longTasks": 0
+ },
+ "Final home: One network + route map section scroll": {
+  "frames": 267,
+  "fps": 55.5,
+  "p95ms": 33.3,
+  "maxms": 50,
+  "longTasks": 0
+ },
+ "Final home phone 390: whole page touch scroll": {
+  "frames": 334,
+  "fps": 59.1,
+  "p95ms": 16.8,
+  "maxms": 50,
+  "longTasks": 0
+ },
+ "Final dock magnification sweep": {
+  "frames": 338,
+  "fps": 59.1,
+  "p95ms": 16.8,
+  "maxms": 33,
+  "longTasks": 0
+ },
+ "Final how-it-works: journey + flow diagrams scroll": {
+  "frames": 319,
+  "fps": 59.9,
+  "p95ms": 16.7,
+  "maxms": 33,
+  "longTasks": 0
+ }
+}

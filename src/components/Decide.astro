@@ -6,7 +6,9 @@ const qs = [
   ['Then we build it.', 'In beta first.'],
 ];
 ---
-<ol class="decide" data-decide>
+<div class="decide" data-decide>
   <div class="decide__line" aria-hidden="true"><i></i></div>
+  <ol class="decide__ol">
   {qs.map((q, i) => <li><span class="decide__n" aria-hidden="true">{i + 1}</span><h3>{q[0]}</h3><p>{q[1]}</p></li>)}
-</ol>
+  </ol>
+</div>

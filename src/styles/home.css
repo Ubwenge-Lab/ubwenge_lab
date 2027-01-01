@@ -198,3 +198,4 @@ html[data-motion=off] .rise{animation:none}
 /* phones and short screens: the decorative sample card goes (the real screens follow right below); buttons sit side by side */
 @media (max-width:820px){.sample{display:none}.hero__cta .btn{flex:1 1 auto;justify-content:center;padding-inline:16px}.hero__sub{font-size:1rem}}
 @media (max-height:640px) and (min-width:821px),(max-height:480px) and (orientation:landscape){.hero{min-height:calc(100svh + 140px)}.hero__body{align-self:start}.sample{display:none}.hero__row{grid-template-columns:1fr}.hero__sub{font-size:1rem;max-width:40em}.hero__h{font-size:2.25rem}.rail__head{display:none}.hero__cta{margin-top:6px}.hero__cta .btn{min-height:44px;padding-block:8px}.hero__body{gap:8px}}
+@media (max-width:820px) and (orientation:portrait){.hero__body{align-self:center;padding-top:calc(var(--hdr-safe,72px) + 12px)}.hero__arcs{right:-40vmax;bottom:-8vmax;opacity:.4}}

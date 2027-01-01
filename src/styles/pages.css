@@ -231,3 +231,4 @@ a.tile:hover{border-color:var(--brass)}
 
 .art__num b,[data-count]{font-variant-numeric:tabular-nums}
 a,button,.btn,.dk,.tab,[role=tab]{touch-action:manipulation}
+@media (max-width:860px){.art{justify-self:stretch;width:100%}.art__svg{max-width:420px}.art__web{left:50%;margin-left:calc(min(78vw,340px) / -2)}}

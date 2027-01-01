@@ -30,7 +30,7 @@
 html[data-motion=off] .hero__fan,html[data-motion=off] .sample{animation:none}
 
 /* STATUS RAIL: closes the hero. Live / in progress / coming, each one checkable in the repos. */
-.rail{min-width:0;overflow:hidden;position:relative;margin-bottom:calc(var(--dock-h) + 6px);border-top:1px solid rgba(216,188,126,.4);background:rgba(10,30,24,.72)}
+.rail{min-width:0;overflow:hidden;position:relative;margin-bottom:calc(var(--dock-h) + 12px);border-top:1px solid rgba(216,188,126,.4);background:rgba(10,30,24,.72)}
 .rail__head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:clamp(6px,1.4svh,12px) 0 0;font-size:.8125rem;color:var(--on-dark-2)}
 .rail__head b{font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-lt);font-size:.75rem}
 .rail__key{display:flex;flex-wrap:wrap;gap:4px 16px}

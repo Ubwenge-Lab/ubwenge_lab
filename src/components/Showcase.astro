@@ -9,7 +9,7 @@ const icon = { patient: 'phone', pharmacy: 'store', hospital: 'hosp' } as const;
 <section class:list={['sec', 'show']} id="product" aria-labelledby="show-h" data-tabs>
   <div class="wrap">
     <div class="sec__head">
-      {heading && <h2 class="h2" id="show-h">E-Vuze, <em>in beta.</em></h2>}
+      {heading && <h2 class="h2" id="show-h">One product, <em>three portals.</em></h2>}
       {!heading && <h2 class="sr" id="show-h">E-Vuze portals</h2>}
     </div>
     <div class="show__tabs" role="tablist" aria-label="E-Vuze portals">
@@ -20,7 +20,7 @@ const icon = { patient: 'phone', pharmacy: 'store', hospital: 'hosp' } as const;
       ))}
     </div>
     {PORTALS.map((p, i) => (
-      <div class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-panel>
+      <div class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-panel tabindex="0">
         <div class="panel__copy">
           <p><span class={`chip chip--${p.chip}`}>{p.status === 'Beta' ? 'Patient app in beta' : 'Staging'}</span></p>
           <h3 class="h3">{p.line}</h3>

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Soon from './Soon.astro';
 import { BOARD } from '../config/content';
 import { url } from '../config/site';
 ---
@@ -12,5 +13,6 @@ import { url } from '../config/site';
       <li class="count"><b>{BOARD.soon.length}</b><span>Coming next</span></li>
     </ul>
     <p style="margin-top:24px"><a class="linkarrow" href={url('progress/')}>Full progress <Icon name="arrow" /></a></p>
+    <div style="margin-top:clamp(40px,6vw,72px)"><Soon /></div>
   </div>
 </section>

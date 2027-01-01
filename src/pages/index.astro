@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import Story from '../components/Story.astro';
 import Network from '../components/Network.astro';
 import Showcase from '../components/Showcase.astro';
-import Soon from '../components/Soon.astro';
 import Counts from '../components/Counts.astro';
 import { ORG_NAME, url } from '../config/site';
 const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: ORG_NAME, url: Astro.site?.href, logo: new URL(url('apple-touch-icon.png'), Astro.site).href, address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressCountry: 'RW' } };
@@ -14,6 +13,5 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: OR
   <Story />
   <Network />
   <Showcase />
-  <div class="wrap" style="padding-bottom:clamp(56px,8vw,104px)"><Soon /></div>
   <Counts />
 </Base>

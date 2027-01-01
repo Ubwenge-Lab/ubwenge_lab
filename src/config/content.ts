@@ -17,7 +17,7 @@ export const BOARD: Record<State, Item[]> = {
     { id: 'dose', label: 'Dose reminders and log', state: 'live', proof: 'back-end: src/dose-events' },
   ],
   progress: [
-    { id: 'beta', label: 'Patient app in beta', state: 'progress' },
+    { id: 'beta', label: 'Patient app in beta', note: 'Other portals on staging', state: 'progress' },
     { id: 'video', label: 'Video visits', note: 'Not proven in a real call', state: 'progress' },
     { id: 'alerts', label: 'Phone alerts', note: 'Not yet tested on real devices', state: 'progress' },
     { id: 'lang', label: 'French and Kinyarwanda', note: 'Waiting for native review', state: 'progress' },
@@ -63,7 +63,7 @@ export const FRAMES: Frame[] = [
 
 export interface Step { n: 1 | 2 | 3 | 4; title: string; benefit: string; chips: string[]; note?: string; first: string }
 export const STEPS: Step[] = [
-  { n: 1, title: 'Find', benefit: 'See who has it in stock, and how far.', chips: ['200 in stock', '0.7 km', 'Prescription needed'], first: 'find' },
+  { n: 1, title: 'Find', benefit: 'See who has it in stock, and how far.', chips: ['200 in stock', '0 km', '2,500 RWF'], first: 'find' },
   { n: 2, title: 'Reserve or deliver', benefit: 'Pick it up, or have it brought.', chips: ['Pickup: no fee', 'Delivery: about 2,000 RWF'], first: 'delivery' },
   { n: 3, title: 'See a doctor', benefit: 'Book a slot, or join by video.', chips: ['09:00 Kigali time', 'Audio-only option'], note: 'Video: not proven in a real call', first: 'slots' },
   { n: 4, title: 'Remember', benefit: 'Reminders for every dose.', chips: ['8:00 AM and 8:00 PM', 'Taken or skipped'], first: 'reminder' },

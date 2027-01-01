@@ -13,7 +13,7 @@ const flows = [
     {flows.map((f, i) => <button class="tab" role="tab" type="button" id={`ft-${f.id}`} aria-controls={`fp-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{f.tab}</button>)}
   </div>
   {flows.map((f, i) => (
-    <div role="tabpanel" id={`fp-${f.id}`} aria-labelledby={`ft-${f.id}`} hidden={i !== 0} data-panel><ol class="flow">
+    <div tabindex="0" role="tabpanel" id={`fp-${f.id}`} aria-labelledby={`ft-${f.id}`} hidden={i !== 0} data-panel><ol class="flow">
       {f.steps.map((s, k) => (
         <li class="fl"><span class="fl__dot" aria-hidden="true">{k + 1}</span><span class="who">{s[0]}</span><b>{s[1]}</b>{s[2] && <p>{s[2]}</p>}</li>
       ))}

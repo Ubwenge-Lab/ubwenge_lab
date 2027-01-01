@@ -1,17 +1,19 @@
 ---
 import '../styles/global.css';
-import '../styles/motion.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { ORG_NAME, url } from '../config/site';
+import Icons from '../components/Icons.astro';
+import OrgMark from '../components/OrgMark.astro';
+import { NAV, LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, REGULATORY_LINE, mailto, url } from '../config/site';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description: string; noindex?: boolean; }
-const { title, description, noindex = false } = Astro.props;
-const fullTitle = title === ORG_NAME ? title : `${title} · ${ORG_NAME}`;
+interface Props { title: string; description: string; noindex?: boolean; rail?: boolean; }
+const { title, description, noindex = false, rail = false } = Astro.props;
+const fullTitle = title === ORG_NAME ? `${ORG_NAME}: find medicine, skip the walk` : `${title} · ${ORG_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(url('og.png'), Astro.site).href;
+const current = new URL(Astro.url.pathname, 'http://x').pathname;
+const items = NAV.map((n) => ({ ...n, href: url(n.href), active: url(n.href) === current }));
+const beta = mailto('E-Vuze beta access request');
 const fontCss = `
 @font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fraunces}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}`;
@@ -25,7 +27,7 @@ const fontCss = `
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#FBF8F3" />
+    <meta name="theme-color" content="#0F2A22" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
@@ -36,7 +38,7 @@ const fontCss = `
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ubwenge Lab and E-Vuze: healthcare access for Rwanda" />
+    <meta property="og:image:alt" content="Ubwenge Lab and E-Vuze: find medicine, skip the walk" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -45,16 +47,66 @@ const fontCss = `
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
     <script is:inline>
-      // Pre-paint: same condition as src/scripts/motion-gate.ts. Lets the pinned "Find medicine"
-      // layout apply before first paint (no layout shift). The gate removes it again on failure.
-      if (matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 1024px)').matches) document.documentElement.classList.add('scene-on');
+      // Pre-paint: choose the motion mode so nothing jumps. "on" = full, "off" = designed static layout.
+      (function () {
+        var d = document.documentElement, pref = null, off = false;
+        try { pref = localStorage.getItem('evuze-motion'); } catch (e) {}
+        if (pref === 'off') off = true;
+        else if (pref !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+        d.dataset.motion = off ? 'off' : 'on';
+        d.classList.add('js');
+        if (!off && matchMedia('(min-width: 1024px) and (pointer: fine)').matches) d.classList.add('fx');
+      })();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={new URL(Astro.url.pathname, 'http://x').pathname} />
+    <Icons />
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hdr" id="hdr">
+      <a class="hdr__brand" href={url()} aria-label="Ubwenge Lab, home"><OrgMark size={30} /><span class="hdr__name">{ORG_NAME}</span></a>
+      <nav class="hdr__nav" aria-label="Primary">
+        {items.map((n) => <a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <div class="hdr__tools">
+        <button class="pause" type="button" data-pause aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pause" /></svg><span data-pause-label>Pause motion</span></button>
+        <a class="btn btn--sm hdr__cta" href={beta}>Request beta</a>
+        <button class="hdr__menu" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+    <nav class="menu" id="menu" aria-label="Mobile" hidden>
+      <ul>
+        {items.map((n, i) => <li style={`--i:${i}`}><a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+      <a class="btn" href={beta}>Request beta</a>
+    </nav>
+    {rail && (
+      <nav class="rail" aria-label="Page sections" data-rail>
+        <span class="rail__line" aria-hidden="true"><i data-rail-fill></i></span>
+        <a href="#hero" data-sec="hero"><span>Start</span></a>
+        <a href="#story" data-sec="story"><span>Story</span></a>
+        <a href="#network" data-sec="network"><span>Network</span></a>
+        <a href="#today" data-sec="today"><span>Today</span></a>
+        <a href="#team" data-sec="team"><span>Team</span></a>
+        <a href="#contact" data-sec="contact"><span>Contact</span></a>
+      </nav>
+    )}
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
-    <script>import '../scripts/motion-gate';</script>
+    <footer class="ftr">
+      <div class="ftr__in">
+        <a class="ftr__brand" href={url()}><OrgMark size={34} /><span>{ORG_NAME}</span></a>
+        <p class="ftr__line">{REGULATORY_LINE}.</p>
+        <ul class="ftr__links">
+          <li><a href={url('e-vuze/')}>E-Vuze</a></li>
+          <li><a href={url('status/')}>Status</a></li>
+          <li><a href={url('about/')}>About</a></li>
+          <li><a href={url('contact/')}>Contact</a></li>
+          <li><a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Privacy (draft)</a></li>
+          <li><a href={TERMS_URL} target="_blank" rel="noopener noreferrer">Terms (draft)</a></li>
+        </ul>
+        <p class="ftr__fine">{LOCATION} · © {new Date().getFullYear()} {ORG_NAME}</p>
+      </div>
+    </footer>
+    <script>import '../scripts/lite';</script>
+    <script>import '../scripts/gate';</script>
   </body>
 </html>

@@ -1,0 +1,125 @@
+---
+// How E-Vuze connects four parties. Flows verified against the back-end code:
+//  patient <-> platform : pharmacy stock search, orders (pickup/delivery, cash), appointments, push + dose reminders
+//  platform <-> pharmacy: stock, order review, prescriptions, POS
+//  platform <-> hospital: appointments, video-visit rooms (telemedicine window)
+//  admin -> platform    : verification review of pharmacies and hospitals
+type P = [number, number];
+interface Node { fs?: number; id: string; label: string; icon: string; x: number; y: number; w: number; h: number; n: number; hub?: boolean }
+interface Badge { icon: string; at: number; label: string }
+interface Edge { id: string; from: string; to: string; axis: 'h' | 'v'; n: number; badges: Badge[] }
+
+const layouts: Record<'wide' | 'tall', { vb: [number, number]; nodes: Node[]; edges: Edge[] }> = {
+  wide: {
+    vb: [1200, 640],
+    nodes: [
+      { id: 'patient', label: 'Patient app', icon: 'i-phone', x: 140, y: 340, w: 220, h: 96, n: 1 },
+      { id: 'hub', label: 'E-Vuze', icon: 'i-leaf', x: 600, y: 340, w: 250, h: 120, n: 2, hub: true },
+      { id: 'pharmacy', label: 'Pharmacy', icon: 'i-pharm', x: 1060, y: 150, w: 220, h: 96, n: 3 },
+      { id: 'hospital', label: 'Hospital', icon: 'i-hosp', x: 1060, y: 530, w: 220, h: 96, n: 4 },
+      { id: 'admin', label: 'Admin', icon: 'i-shield', x: 600, y: 70, w: 200, h: 84, n: 5 },
+    ],
+    edges: [
+      { id: 'e1', from: 'patient', to: 'hub', axis: 'h', n: 2, badges: [{ icon: 'i-search', at: 0.2, label: 'Stock search' }, { icon: 'i-bag', at: 0.5, label: 'Orders' }, { icon: 'i-bell', at: 0.8, label: 'Reminders' }] },
+      { id: 'e2', from: 'hub', to: 'pharmacy', axis: 'h', n: 3, badges: [{ icon: 'i-box', at: 0.5, label: 'Stock and orders' }] },
+      { id: 'e3', from: 'hub', to: 'hospital', axis: 'h', n: 4, badges: [{ icon: 'i-cal', at: 0.34, label: 'Appointments' }, { icon: 'i-video', at: 0.68, label: 'Video visits' }] },
+      { id: 'e4', from: 'admin', to: 'hub', axis: 'v', n: 5, badges: [{ icon: 'i-shield', at: 0.5, label: 'Verification' }] },
+    ],
+  },
+  tall: {
+    vb: [360, 860],
+    nodes: [
+      { id: 'patient', label: 'Patient app', icon: 'i-phone', x: 180, y: 70, w: 230, h: 84, n: 1 },
+      { id: 'hub', label: 'E-Vuze', icon: 'i-leaf', x: 180, y: 330, w: 250, h: 104, n: 2, hub: true },
+      { id: 'pharmacy', label: 'Pharmacy', icon: 'i-pharm', x: 90, y: 590, w: 150, h: 84, n: 3, fs: 19 },
+      { id: 'hospital', label: 'Hospital', icon: 'i-hosp', x: 270, y: 590, w: 150, h: 84, n: 4, fs: 19 },
+      { id: 'admin', label: 'Admin', icon: 'i-shield', x: 180, y: 790, w: 170, h: 70, n: 5 },
+    ],
+    edges: [
+      { id: 'e1', from: 'patient', to: 'hub', axis: 'v', n: 2, badges: [{ icon: 'i-search', at: 0.22, label: 'Stock search' }, { icon: 'i-bag', at: 0.5, label: 'Orders' }, { icon: 'i-bell', at: 0.78, label: 'Reminders' }] },
+      { id: 'e2', from: 'hub', to: 'pharmacy', axis: 'v', n: 3, badges: [{ icon: 'i-box', at: 0.5, label: 'Stock and orders' }] },
+      { id: 'e3', from: 'hub', to: 'hospital', axis: 'v', n: 4, badges: [{ icon: 'i-video', at: 0.5, label: 'Appointments and video' }] },
+      { id: 'e4', from: 'admin', to: 'hub', axis: 'v', n: 5, badges: [{ icon: 'i-shield', at: 0.14, label: 'Verification' }] },
+    ],
+  },
+};
+
+const byId = (l: (typeof layouts)['wide'], id: string) => l.nodes.find((n) => n.id === id)!;
+function anchors(a: Node, b: Node, axis: 'h' | 'v', lane: number): [P, P] {
+  if (axis === 'h') {
+    const dir = b.x > a.x ? 1 : -1;
+    // anchors on facing sides; lane shifts perpendicular
+    const p0: P = [a.x + (dir * a.w) / 2, a.y + lane];
+    const p1: P = [b.x - (dir * b.w) / 2, b.y + lane];
+    return [p0, p1];
+  }
+  const dir = b.y > a.y ? 1 : -1;
+  return [[a.x + lane, a.y + (dir * a.h) / 2], [b.x + lane, b.y - (dir * b.h) / 2]];
+}
+function d(p0: P, p1: P, axis: 'h' | 'v') {
+  if (axis === 'h') { const m = (p0[0] + p1[0]) / 2; return `M${p0[0]} ${p0[1]}C${m} ${p0[1]} ${m} ${p1[1]} ${p1[0]} ${p1[1]}`; }
+  const m = (p0[1] + p1[1]) / 2; return `M${p0[0]} ${p0[1]}C${p0[0]} ${m} ${p1[0]} ${m} ${p1[0]} ${p1[1]}`;
+}
+const LANE = (k: string) => (k === 'tall' ? 9 : 12);
+const built = (['wide', 'tall'] as const).map((k) => {
+  const l = layouts[k];
+  const edges = l.edges.map((e) => {
+    const a = byId(l, e.from), b = byId(l, e.to);
+    const [f0, f1] = anchors(a, b, e.axis, -LANE(k));
+    const [r0, r1] = anchors(b, a, e.axis, LANE(k));
+    const mid = anchors(a, b, e.axis, 0);
+    const badges = e.badges.map((bd) => {
+      // point on the centre line by cubic bezier at t
+      const [p0, p3] = mid; const axis = e.axis;
+      const c1: P = axis === 'h' ? [(p0[0] + p3[0]) / 2, p0[1]] : [p0[0], (p0[1] + p3[1]) / 2];
+      const c2: P = axis === 'h' ? [(p0[0] + p3[0]) / 2, p3[1]] : [p3[0], (p0[1] + p3[1]) / 2];
+      const t = bd.at, u = 1 - t;
+      const x = u ** 3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * p3[0];
+      const y = u ** 3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * p3[1];
+      return { ...bd, x, y };
+    });
+    return { ...e, fwd: d(f0, f1, e.axis), back: d(r0, r1, e.axis), badges };
+  });
+  return { key: k, vb: l.vb, nodes: l.nodes, edges };
+});
+---
+<section class="net" id="network" data-net data-dstep="0" aria-labelledby="net-h">
+  <div class="net__in">
+    <div class="net__head">
+      <h2 id="net-h" class="h2" data-split>One network.</h2>
+      <p class="net__cap">Every flow runs through one platform.</p>
+    </div>
+    {built.map((L) => (
+      <svg class={`dia dia--${L.key}`} viewBox={`0 0 ${L.vb[0]} ${L.vb[1]}`} role="img" aria-labelledby={`dia-${L.key}-t`} focusable="false">
+        <title id={`dia-${L.key}-t`}>How E-Vuze connects the patient app, pharmacies, hospitals and admin. Patients search pharmacy stock, place cash orders for pickup or delivery, book appointments and video visits, and receive reminders. Pharmacies and hospitals work through the same platform. Admins verify pharmacies and hospitals.</title>
+        <g class="dia-edges">
+          {L.edges.map((e) => (
+            <g class="edge" data-n={e.n}>
+              <path class="edge__track" d={e.fwd} /><path class="edge__track" d={e.back} />
+              <path class="edge__flow" d={e.fwd} /><path class="edge__flow edge__flow--b" d={e.back} />
+              <circle class="edge__dot" r="4.5"><animateMotion dur="3.6s" repeatCount="indefinite" path={e.fwd} /></circle>
+              <circle class="edge__dot edge__dot--b" r="4.5"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path={e.back} /></circle>
+              {e.badges.map((b) => (
+                <g class="badge" transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`}>
+                  <circle r="19" /><use href={`#${b.icon}`} x="-10" y="-10" width="20" height="20" />
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+        <g class="dia-nodes">
+          {L.nodes.map((n) => (
+            <g transform={`translate(${n.x - n.w / 2} ${n.y - n.h / 2})`}>
+            <g class:list={['node', n.hub && 'node--hub']} data-n={n.n}>
+              <rect class="node__box" width={n.w} height={n.h} rx={n.hub ? 28 : 22} />
+              <g transform={`translate(${n.fs ? 14 : n.hub ? 28 : 24} ${n.h / 2 - (n.fs ? 12 : 16)})`} class="node__ico"><use href={`#${n.icon}`} width={n.fs ? 24 : 32} height={n.fs ? 24 : 32} /></g>
+              <text class="node__t" x={n.fs ? 46 : n.hub ? 76 : 70} y={n.h / 2 + (n.fs ? 6 : 8)} font-size={n.fs ?? (n.hub ? 30 : 24)}>{n.label}</text>
+            </g>
+            </g>
+          ))}
+        </g>
+      </svg>
+    ))}
+    <p class="net__note">Schematic</p>
+  </div>
+</section>

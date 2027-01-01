@@ -20,6 +20,8 @@ export const REGULATORY_LINE = 'Working towards Rwanda MOH and Rwanda FDA alignm
 export const NAV = [
   { href: '', label: 'Home' },
   { href: 'e-vuze/', label: 'E-Vuze' },
+  { href: 'how-it-works/', label: 'How it works' },
+  { href: 'status/', label: 'Status' },
   { href: 'about/', label: 'About' },
   { href: 'contact/', label: 'Contact' },
 ] as const;

@@ -32,16 +32,16 @@ export interface Member {
 }
 
 export const TEAM: ReadonlyArray<Member> = [
-  { name: 'Daniel Gakumba Ntwali', role: 'Chief Executive Officer and co-founder', initials: 'DN',
+  { name: 'Daniel Gakumba Ntwali', role: 'Chief Executive Officer', initials: 'DN',
     email: 'd.gakumban@alustudent.com', linkedin: 'https://linkedin.com/in/daniel-ntwali-b39abb216' },
   { name: 'Bwiza Annie Pierre', role: 'Chief Operating Officer', initials: 'BP',
     email: 'a.bwiza1@alustudent.com', linkedin: 'https://rw.linkedin.com/in/bwiza-annie-0457a131a' },
   // Samantha: email and LinkedIn only, by the owner's decision (no GitHub).
   { name: 'Samantha Umuhire Ineza', role: 'Chief Financial Officer', initials: 'SU',
     email: 's.umuhirei@alustudent.com', linkedin: 'https://www.linkedin.com/in/samantha-umuhire-ineza-083338356' },
+  { name: 'Robert Mitali Tony Niyonkuru', role: 'Chief Product Officer', initials: 'RN',
+    email: 'r.niyonkuru@alustudent.com', linkedin: 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b' },
   { name: 'Butera Teta Nelly', role: 'Chief Technology Officer', initials: 'BN',
     email: 't.nelly@alustudent.com', linkedin: 'https://www.linkedin.com/in/teta-butera-nelly/' },
-  { name: 'Robert Mitali Tony Niyonkuru', role: 'Chief Product Officer and HR', initials: 'RN',
-    email: 'r.niyonkuru@alustudent.com', linkedin: 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b' },
 ];
 

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { REGULATORY_LINE } from '../config/site';
+const rows = [
+  { i: 'i-db', t: 'Production', c: 'Nothing is live yet.', chip: '0', cls: '' },
+  { i: 'i-db', t: 'Staging', c: 'Everything runs here.', chip: 'Running', cls: 'chip--beta' },
+  { i: 'i-phone', t: 'Patient app', c: '', chip: 'In beta', cls: 'chip--beta' },
+  { i: 'i-cash', t: 'Payments', c: 'Cash first. Online built, off by default.', chip: 'Cash', cls: '' },
+  { i: 'i-video', t: 'Video visits', c: 'In staging, not proven in a real call.', chip: 'Staging', cls: 'chip--warn' },
+  { i: 'i-mail', t: 'Languages', c: 'English only. French and Kinyarwanda await native review.', chip: 'English', cls: '' },
+  { i: 'i-shield', t: 'Regulation', c: `${REGULATORY_LINE}.`, chip: 'Not yet approved', cls: '' },
+];
+---
+<Base title="Status" description="What is real today: E-Vuze runs in staging only, with 0 in production. Patient app in beta, cash first, video visits not proven in a real call, English only.">
+  <section class="pg-hero">
+    <div class="pg-hero__in">
+      <span class="label" style="color:var(--brass-lt)">Status</span>
+      <h1>The honest list.</h1>
+      <p class="pg-hero__cap">What is real today, and what is not.</p>
+    </div>
+  </section>
+  <section class="pg-sheet">
+    <div class="pg-in">
+      <ul class="rows2">
+        {rows.map((r) => (
+          <li class="row2" data-reveal>
+            <svg class="ic" aria-hidden="true"><use href={`#${r.i}`} /></svg>
+            <div><p class="row2__t">{r.t}</p>{r.c && <p class="row2__c">{r.c}</p>}</div>
+            <span class={`chip ${r.cls}`}>{r.chip}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

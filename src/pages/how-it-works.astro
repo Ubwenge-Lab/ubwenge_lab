@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config/site';
+const steps = [
+  { i: 'i-search', t: 'Find', c: 'See pharmacy stock near you.' },
+  { i: 'i-bag', t: 'Reserve or deliver', c: 'Pickup or delivery. Cash first.' },
+  { i: 'i-video', t: 'See a doctor', c: 'Book, or join by video.' },
+  { i: 'i-bell', t: 'Remember', c: 'Dose and visit reminders.' },
+];
+const order = ['Placed', 'Accepted', 'Preparing', 'Ready or on its way', 'Paid in cash'];
+---
+<Base title="How it works" description="How E-Vuze works: find medicine, reserve or get it delivered with cash first, book a visit or video call, and get reminders. Illustrated with sample data. Staging only.">
+  <section class="pg-hero">
+    <div class="pg-hero__in">
+      <span class="label" style="color:var(--brass-lt)">How it works</span>
+      <h1>Four steps.</h1>
+      <p class="pg-hero__cap">One platform behind them.</p>
+    </div>
+  </section>
+  <section class="pg-sheet">
+    <div class="pg-in">
+      <ol class="flow">
+        {steps.map((s) => (
+          <li data-reveal>
+            <span class="flow__i"><svg class="ic" aria-hidden="true"><use href={`#${s.i}`} /></svg></span>
+            <h2 class="flow__t">{s.t}</h2>
+            <p class="flow__c">{s.c}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="stack" style="display:grid;gap:20px">
+        <h2 class="label">An order, start to end</h2>
+        <ol class="order">
+          {order.map((o, i) => <li data-reveal style={`--d:${i * 90}`}><svg class="ic" aria-hidden="true"><use href={i === 4 ? '#i-cash' : i === 3 ? '#i-moped' : i === 2 ? '#i-box' : '#i-check'} /></svg>{o}</li>)}
+        </ol>
+      </div>
+      <div><a class="linkarrow" href={url('#network')}>See the network <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+    </div>
+  </section>
+</Base>

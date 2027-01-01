@@ -16,8 +16,8 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
 <g transform="translate(72 44) scale(0.2791)"><path fill="#1B211C" d="${U}"/></g>
 <text x="150" y="104" font-family="Georgia, 'DejaVu Serif', serif" font-size="40" fill="#1B211C">Ubwenge Lab</text>
 <text font-family="Georgia, 'DejaVu Serif', serif" font-size="68" fill="#1B211C" letter-spacing="-1.5">
-<tspan x="72" y="260">Finding medicine and care</tspan><tspan x="72" y="340">in Rwanda should not</tspan><tspan x="72" y="420">take a day.</tspan></text>
-<text x="72" y="520" font-family="Arial, 'DejaVu Sans', sans-serif" font-size="30" fill="#565D54">E-Vuze · healthcare access for Rwanda</text>
+<tspan x="72" y="300">Find medicine.</tspan><tspan x="72" y="400">Skip the walk.</tspan></text>
+<text x="72" y="520" font-family="Arial, 'DejaVu Sans', sans-serif" font-size="30" fill="#565D54">E-Vuze · in beta · staging only</text>
 <rect x="0" y="616" width="1200" height="14" fill="#B08A3E"/>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('public/og.png');

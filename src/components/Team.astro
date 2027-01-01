@@ -1,0 +1,11 @@
+---
+import TeamCard from './rb/TeamCard.jsx';
+import { TEAM } from '../config/team';
+---
+<ul class="team" data-team>
+  {TEAM.map((m) => (
+    <li>
+      <TeamCard client:media="(min-width: 1024px) and (pointer: fine)" name={m.name} role={m.role} initials={m.initials} email={m.email} linkedin={m.linkedin} />
+    </li>
+  ))}
+</ul>

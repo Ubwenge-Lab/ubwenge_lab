@@ -1,198 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chip from '../components/Chip.astro';
-import StockChip from '../components/StockChip.astro';
-import FindStage from '../components/FindStage.astro';
-import PhoneCard from '../components/PhoneCard.astro';
-import SearchIcon from '../components/SearchIcon.astro';
-import { DEMO_LABEL, demo, fmtDate, rwf, shortPharmacy, stockFor } from '../data/demo';
-import { PRIVACY_URL, REGULATORY_LINE, mailto, url } from '../config/site';
-const headline = 'Finding medicine and care in Rwanda should not take a day.'.split(' ');
-const amoxStock = stockFor('Amoxicillin');
-const amoxNames = [...new Set(amoxStock.map((m) => m.medicine))].slice(0, 3);
-const pick = amoxStock.find((m) => m.medicine === 'Amoxicillin 500mg')!;
-const alt = amoxStock.find((m) => m.medicine === 'Amoxicillin 40mg')!;
-const pickAddr = demo.pharmacies.find((p) => p.name === pick.pharmacy)?.address;
-const visits = demo.appointments.filter((a) => a.status === 'COMPLETED').slice(0, 3);
-const today = demo.appointments.filter((a) => a.date === '2026-12-14');
-const lastOrder = demo.orders.find((o) => o.status === 'COMPLETED');
-const stockPharm = 'Kacyiru Health Pharmacy';
-const stockRows = demo.stock.filter((s) => s.pharmacy === stockPharm).filter((s, i, a) => a.findIndex((t) => t.medicine === s.medicine) === i).slice(0, 4);
-const shortHospital = (h: string) => h.replace('Kigali University Teaching Hospital', 'CHUK').replace(/ \(CHUK\)/, '');
-const statusLabel = (st: string) => ({ ARRIVED: 'Arrived', IN_TRIAGE: 'In triage', READY_FOR_DOCTOR: 'Ready for doctor', COMPLETED: 'Completed' } as Record<string, string>)[st] ?? st;
-const status = [
-  ['Patient app', 'Beta'],
-  ['Pharmacy tools', 'In development'],
-  ['Hospital tools', 'In development'],
-  ['Records sharing', 'In development'],
-  ['Admin and audit', 'Planned'],
-  ['AI features', 'Planned'],
-] as const;
+import HeroFx from '../components/rb/HeroFx.jsx';
+import Story from '../components/home/Story.astro';
+import Network from '../components/home/Network.astro';
+import Team from '../components/Team.astro';
+import { mailto, url } from '../config/site';
+const today = [
+  { i: 'i-db', t: 'Staging only' },
+  { i: '0', t: '0 in production' },
+  { i: 'i-cash', t: 'Cash first' },
+  { i: 'i-phone', t: 'Patient app in beta' },
+  { i: 'i-video', t: 'Video: not proven in a real call' },
+];
 ---
-<Base title="Ubwenge Lab" description="Ubwenge Lab is building E-Vuze: a calmer way to find medicine, keep health records and connect with clinics and pharmacies in Rwanda.">
-  <section class="section section--wash hero grain" data-hero-bg data-chapter="Home">
-    <div class="wrap grid grid--7-5">
-      <div>
-        <span class="pill">Ubwenge Lab · E-Vuze for Rwanda</span>
-        <h1 class="kinetic">{headline.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}</h1>
-        <p class="lede">E-Vuze helps patients check nearby pharmacy stock, send prescriptions and keep health records in one calm place, while giving clinics and pharmacies clear daily tools.</p>
-        <div class="btn-row">
-          <a class="btn" href={url('e-vuze/')}>See E-Vuze</a>
-          <a class="btn btn--ghost" href={mailto('E-Vuze beta access request')}>Ask for beta access</a>
+<Base title="Ubwenge Lab" description="Ubwenge Lab builds E-Vuze for Rwanda: find medicine at nearby pharmacies, reserve or get it delivered, book visits and get reminders. In beta, staging only." rail>
+  <section class="hero" id="hero" data-sec-el>
+    <div class="hero__fx" aria-hidden="true"><i class="hero__beam"></i></div>
+    <HeroFx client:media="(min-width: 1024px) and (pointer: fine)" />
+    <div class="hero__body">
+      <p class="hero__chip">In beta, staging only</p>
+      <h1 class="hero__h" data-hero-h>
+        <span class="hl">Find medicine.</span>
+        <span class="hl hl--brass">Skip the walk.</span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__cap">Patients, pharmacies and hospitals, connected.</p>
+        <div class="hero__cta">
+          <a class="btn btn--brass" href={mailto('E-Vuze beta access request')}>Request beta</a>
+          <a class="btn btn--line" href={url('how-it-works/')}>How it works <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
       </div>
-      <div class="tilt" data-tilt><PhoneCard /></div>
     </div>
+    <a class="hero__cue" href="#story" aria-label="Scroll to the story"><i></i>Scroll</a>
   </section>
 
-  <div class="strip" data-strip>
-    <p class="sr-only">Honest status of each part of E-Vuze today.</p>
-    <button class="strip-toggle" type="button" aria-pressed="false" data-strip-toggle>Pause ticker</button>
-    <div class="strip-viewport">
-      <ul class="strip-track">
-        {[0, 1].map((k) => status.map(([n, st]) => <li aria-hidden={k === 1 ? 'true' : undefined}><span>{n}</span><Chip status={st} /></li>))}
+  <Story />
+  <Network />
+
+  <section class="today" id="today" data-sec-el aria-labelledby="today-h">
+    <div class="today__in">
+      <h2 id="today-h" class="label">Today</h2>
+      <ul class="today__list">
+        {today.map((x) => (
+          <li class="chipbig">
+            {x.i === '0'
+              ? <span class="chipbig__num" aria-hidden="true">0</span>
+              : <svg class="ic ic--xl" aria-hidden="true"><use href={`#${x.i}`} /></svg>}
+            <span class="chipbig__t">{x.t}</span>
+          </li>
+        ))}
       </ul>
-    </div>
-  </div>
-
-  <section class="section section--dark chapter grain" id="the-problem" data-chapter="The problem" aria-labelledby="problem">
-    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
-    <div class="wrap grid grid--2">
-      <div class="reveal">
-        <span class="eyebrow">The problem</span>
-        <h2 id="problem" class="sr-only">The problem</h2>
-        <p class="problem-text">You leave the clinic with a paper prescription. You walk to the nearest pharmacy, wait in line, and hear the medicine is out of stock. By the third pharmacy across town, half your day is gone and you still do not know where to go next.</p>
-      </div>
-      <div class="route reveal">
-        <svg viewBox="0 0 520 200" role="img" aria-label="Illustration: a route between three sample pharmacy stops, none of them with the medicine">
-          <path d="M0 55H520M0 150H520M140 0V200M380 0V200" stroke="#E6E1D6" stroke-width="1" />
-          <path d="M76 70C150 70 180 140 260 140C340 140 370 55 444 55" fill="none" stroke="#D3C8B4" stroke-width="2.5" stroke-dasharray="6 6" />
-          <path class="route-draw" pathLength="1" d="M76 70C150 70 180 140 260 140C340 140 370 55 444 55" fill="none" stroke="#1F5D4C" stroke-width="3" stroke-linecap="round" />
-          <g fill="#FFFDF9" stroke="#B08A3E" stroke-width="1.75"><circle class="stop stop--1" cx="76" cy="70" r="15" /><circle class="stop stop--2" cx="260" cy="140" r="15" /><circle class="stop stop--3" cx="444" cy="55" r="15" /></g>
-          <g font-family="Fraunces Variable, Georgia, serif" font-size="14" fill="#1B211C" text-anchor="middle"><text x="76" y="75">1</text><text x="260" y="145">2</text><text x="444" y="60">3</text></g>
-        </svg>
-        <ul class="stops">
-          <li>1. Sample Stop A <StockChip kind="out" /></li>
-          <li>2. Sample Stop B <StockChip kind="out" /></li>
-          <li>3. Sample Stop C <StockChip kind="out" /></li>
-        </ul>
-      </div>
+      <a class="linkarrow" href={url('status/')}>Full status <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a>
     </div>
   </section>
 
-  <section class="section" id="find-medicine" data-chapter="Find medicine" aria-labelledby="find-h">
-    <div class="wrap stack" style="gap:48px">
-      <div class="reveal"><span class="eyebrow">Find medicine</span><h2 id="find-h">Three calm steps to the right pharmacy.</h2></div>
-      <div class="find" data-scene="find">
-      <ol class="steps">
-        <li class="step reveal">
-          <div class="step-copy"><span class="num" aria-hidden="true">1</span><h3>Search</h3><Chip status="Beta" /><p>Type the medicine name from your prescription to see which pharmacies carry it.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 1 · Search</span><div class="search"><SearchIcon /> Amoxicillin</div><div class="result"><small>Suggestions: {amoxNames.join(' · ')}</small></div></div>
-        </li>
-        <li class="step reveal">
-          <div class="step-copy"><span class="num" aria-hidden="true">2</span><h3>Compare nearby pharmacies</h3><Chip status="Beta" /><p>See stock status side by side before you leave home.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 2 · Compare</span>
-            <div class="result"><div><strong>{shortPharmacy(pick.pharmacy)}</strong><small>{pick.medicine} · {rwf(pick.priceRwf)}</small></div><StockChip kind="in" /></div>
-            <div class="result"><div><strong>{shortPharmacy(alt.pharmacy)}</strong><small>{alt.medicine} · {rwf(alt.priceRwf)}</small></div><StockChip kind="in" /></div>
-            <div class="result"><div><strong>Kigali Central</strong><small>No Amoxicillin listed</small></div><span class="chip">Not listed</span></div></div>
-        </li>
-        <li class="step reveal">
-          <div class="step-copy"><span class="num" aria-hidden="true">3</span><h3>Open the pharmacy</h3><Chip status="In development" /><p>Check opening hours and directions, and reserve a pickup.</p></div>
-          <div class="step-card" aria-hidden="true"><span class="label">Step 3 · Open the pharmacy</span><h3>{pick.pharmacy}</h3><small class="muted">{pickAddr}</small><div class="btn-fake">Reserve for pickup (in development)</div></div>
-        </li>
-      </ol>
-      <FindStage />
-      </div>
-      <p class="note">{DEMO_LABEL}: pharmacy names, prices and stock come from the test data (captured {fmtDate(demo.capturedOn)}), not live stock. Map positions are schematic.</p>
+  <section class="teamsec" id="team" data-sec-el aria-labelledby="team-h">
+    <div class="teamsec__in">
+      <h2 id="team-h" class="h2" data-split>Team</h2>
+      <Team />
     </div>
   </section>
 
-  <section class="section section--sand" id="records" data-chapter="Records and clinics" aria-labelledby="records-h">
-    <div class="wrap stack" style="gap:48px">
-      <div class="reveal"><span class="eyebrow">One calm place</span><h2 id="records-h">Records, hospitals and pharmacies on the same page.</h2></div>
-      <ol class="deck">
-        <li class="panel" style="--n:0">
-          <div class="panel-tab"><span class="num" aria-hidden="true">01</span><span class="kicker-sm">Safe records</span><Chip status="In development" /></div>
-          <div class="panel-body">
-            <div class="panel-copy"><h3>Your visits and prescriptions, in one calm record.</h3><p class="muted">No lost paper slips, no repeating your history at every counter. The aim: you decide when a clinic or pharmacy can see an entry.</p></div>
-            <div class="panel-ui" role="img" aria-label={`Demo record screen for ${demo.patient.name}: ${visits.map((v) => `${v.reason} at ${v.hospital}`).join('; ')}, and a completed pickup of ${lastOrder?.items[0]?.medicine}`}>
-              <div aria-hidden="true">
-                <div class="card-head"><div><span class="kicker-sm">Patient record</span><h4>{demo.patient.name}</h4></div><span class="chip chip--live">Demo data</span></div>
-                <ul class="rows" style="margin-top:8px">
-                  {visits.map((v) => <li><div>{v.reason}<small>{v.specialty} · {shortHospital(v.hospital)} · {fmtDate(v.date)}</small></div><span class="chip">Visit</span></li>)}
-                  {lastOrder && <li><div>{lastOrder.items[0]?.medicine} pickup<small>{lastOrder.pharmacy} · {fmtDate(lastOrder.date)}</small></div><span class="chip">Pharmacy</span></li>}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="panel" style="--n:1">
-          <div class="panel-tab"><span class="num" aria-hidden="true">02</span><span class="kicker-sm">Hospitals</span><Chip status="In development" /></div>
-          <div class="panel-body">
-            <div class="panel-copy"><h3>Clinics see the day at a glance.</h3><p class="muted">Appointments and check-in in one list for the front desk, instead of paper and phone calls.</p></div>
-            <div class="panel-ui" role="img" aria-label={`Demo clinic appointments list for ${shortHospital(today[0]?.hospital ?? '')}: ${today.map((t) => `${t.reason}, ${statusLabel(t.status)}`).join('; ')}`}>
-              <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Hospital appointments · {today[0] ? fmtDate(today[0].date) : ''}</span><h4>{shortHospital(today[0]?.hospital ?? '')}</h4></div><span class="chip chip--live">Demo data</span></div>
-              <ul class="rows" style="margin-top:8px">{today.map((t) => <li><div>{demo.patient.name} · {t.reason}<small>{t.specialty} · Dr {t.doctor}</small></div><span class={t.status === 'ARRIVED' ? 'chip chip--live' : 'chip'}>{statusLabel(t.status)}</span></li>)}</ul></div>
-            </div>
-          </div>
-        </li>
-        <li class="panel" style="--n:2">
-          <div class="panel-tab"><span class="num" aria-hidden="true">03</span><span class="kicker-sm">Pharmacies</span><Chip status="In development" /></div>
-          <div class="panel-body">
-            <div class="panel-copy"><h3>Pharmacies keep stock honest.</h3><p class="muted">Staff mark what is in stock, low or out, so patients see the same status before they walk over.</p></div>
-            <div class="panel-ui" role="img" aria-label={`Demo pharmacy stock list for ${stockPharm}: ${stockRows.map((r) => `${r.medicine} ${rwf(r.priceRwf)}`).join('; ')}, all in stock`}>
-              <div aria-hidden="true"><div class="card-head"><div><span class="kicker-sm">Pharmacy stock list</span><h4>{stockPharm}</h4></div><span class="chip chip--live">Demo data</span></div>
-              <ul class="rows" style="margin-top:8px">{stockRows.map((r) => <li><div>{r.medicine} · {rwf(r.priceRwf)}<small>{r.quantity} units{r.rx ? ' · prescription needed' : ''}</small></div><StockChip kind="in" /></li>)}</ul></div>
-            </div>
-          </div>
-        </li>
-      </ol>
-      <p class="note">{DEMO_LABEL}: Alice M. is the demo patient. Entries are seeded test records, not real people.</p>
+  <section class="contact" id="contact" data-sec-el aria-labelledby="contact-h">
+    <div class="contact__fx" aria-hidden="true"></div>
+    <div class="contact__in">
+      <h2 id="contact-h" class="h1" data-split>Talk to us.</h2>
+      <a class="btn btn--brass btn--lg" href={mailto('Hello from the Ubwenge Lab website')}>Write to us <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a>
     </div>
   </section>
-
-  <section class="section" id="apps" data-chapter="The apps" aria-labelledby="apps-h">
-    <div class="wrap stack" style="gap:40px">
-      <div class="reveal"><span class="eyebrow">The apps</span><h2 id="apps-h">What exists today, and what does not yet.</h2></div>
-      <div class="grid grid--3">
-        <article class="card app-card gborder reveal" data-card><div><div class="card-head"><h3>Patient app</h3><Chip status="Beta" /></div><p class="muted">Search nearby pharmacy stock and send prescriptions.</p></div><div class="store-slot">App stores: coming soon</div></article>
-        <article class="card app-card gborder reveal" data-card><div><div class="card-head"><h3>Pharmacy and hospital tools</h3><Chip status="In development" /></div><p class="muted">Web tools for stock updates, prescription review and clinic queues.</p></div><div class="store-slot">Access: coming soon</div></article>
-        <article class="card app-card gborder reveal" data-card><div><div class="card-head"><h3>Admin</h3><Chip status="Planned" /></div><p class="muted">Onboarding and audit tools for partners with several branches.</p></div><div class="store-slot">Not yet available</div></article>
-      </div>
-      <p class="note">{REGULATORY_LINE}. Statuses on this page are kept honest: nothing is marked Live until it is.</p>
-    </div>
-  </section>
-
-  <section class="section section--sand" id="privacy" data-chapter="Privacy" aria-labelledby="privacy-h">
-    <div class="wrap card stack" style="gap:32px">
-      <div class="card-head" style="flex-wrap:wrap"><div><span class="eyebrow">Privacy</span><h2 id="privacy-h">Four things our policy has to answer.</h2></div><a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Read the privacy policy (draft)</a></div>
-      <ol class="commit grid grid--4">
-        <li><h3>What we collect</h3><p>Only what you choose to save or send.</p></li>
-        <li><h3>Who can see it</h3><p>Only you and the clinic or pharmacy you approve.</p></li>
-        <li><h3>How to delete it</h3><p>How to ask for your account and records to be deleted.</p></li>
-        <li><h3>Who to contact</h3><p>A real person you can write to, in Kigali.</p></li>
-      </ol>
-      <p class="note">The privacy policy is still a draft and may change. It lives in the E-Vuze web app and opens in a new tab.</p>
-    </div>
-  </section>
-
-  <section class="section section--dark chapter chapter--last grain" id="contact" data-chapter="Contact" aria-labelledby="contact-h">
-    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
-    <div class="wrap grid grid--2 reveal">
-      <div class="stack"><span class="eyebrow">Contact and beta</span><h2 id="contact-h">Ask for beta access or write to us.</h2></div>
-      <div class="stack"><p class="muted">Email us and a person will reply. Tell us whether you are a patient, pharmacy, hospital or partner.</p>
-        <div class="btn-row"><a class="btn btn--gold" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={mailto()}>Write to us</a></div></div>
-    </div>
-  </section>
-  <script is:inline>
-    (function () {
-      var b = document.querySelector('[data-strip-toggle]'), s = document.querySelector('[data-strip]');
-      if (!b || !s) return;
-      b.addEventListener('click', function () {
-        var p = s.classList.toggle('is-paused');
-        b.setAttribute('aria-pressed', String(p));
-        b.textContent = p ? 'Play ticker' : 'Pause ticker';
-      });
-    })();
-  </script>
 </Base>

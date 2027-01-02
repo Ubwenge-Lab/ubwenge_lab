@@ -126,7 +126,7 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 
 /* Small type floor: captions, chips and labels are at least 13px (.82rem of a 16px root). */
 .label,.mission__v b,.proto-flag,.footer h2,.glance__k,.mini__hub span,.mini__node span,.sample,.pframe .bar,
-.step b small,.nd .node span,.nd .lbl,.net__alt,.jr__axis .c,.jr__cell .sr,.fl .who,.day li b,.chip{font-size:.82rem}
+.step b small,.nd .node span,.nd .lbl,.net__alt,.jr__axis .c,.jr__cell .sr,.fl .role,.day li b,.chip{font-size:.82rem}
 .nav li a{font-size:.82rem}
 @media (max-width:420px) and (min-height:501px){.nav li a{font-size:.82rem}}
 @media (max-width:760px){.nd .node span{font-size:.82rem}}
@@ -134,9 +134,9 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 
 /* How it works on phones: role, title and note stack instead of sharing one squeezed row. */
 @media (max-width:560px){
-  .flow--v .fl{padding-left:52px}
-  .flow--v .fl .who,.flow--v .fl b,.flow--v .fl p{display:block;width:100%;max-width:none}
-  .flow--v .fl .who{white-space:normal;margin-bottom:2px}
+  .flow--v .fl{display:block;padding-left:52px}
+  .flow--v .fl .role,.flow--v .fl b,.flow--v .fl p{display:block;width:100%;max-width:none}
+  .flow--v .fl .role{white-space:normal;margin-bottom:2px}
   .flow--v .fl b{margin-top:2px}
   .flow--v .fl p{margin-top:6px}
 }

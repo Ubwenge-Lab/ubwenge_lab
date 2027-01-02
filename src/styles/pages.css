@@ -190,7 +190,7 @@ a.tile:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--dawn)}
 .fl{position:relative;padding:50px 16px 0 0}
 .fl::before{content:"";position:absolute;left:0;right:0;top:17px;height:2px;background:var(--rule)}
 .fl .dot{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--night);color:var(--cream);display:grid;place-items:center;font-weight:700;font-size:.9rem}
-.fl .who{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ember)}
+.fl .role{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ember)}
 .fl b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;margin-top:4px}
 .fl p{color:var(--muted);font-size:.9rem;margin-top:6px}
 @media (max-width:760px){.flow{grid-template-columns:1fr}.fl{padding:0 0 26px 54px}.fl::before{left:17px;right:auto;top:36px;bottom:0;width:2px;height:auto}.fl:last-child::before{display:none}}
@@ -377,7 +377,7 @@ a.tile:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--dawn)}
 .flowcard .pv{inset:clamp(20px,3vw,40px)}
 .flow--v .fl p{overflow-wrap:anywhere}
 @media (min-width:2400px){.flowcard{min-height:clamp(560px,60vh,760px)}.ch{min-height:min(60vh,700px)}}
-@media (max-width:560px){.fl .who{white-space:nowrap}.fl{overflow-wrap:anywhere}}
+@media (max-width:560px){.fl .role{white-space:nowrap}.fl{overflow-wrap:anywhere}}
 .hero--prod .note{color:var(--cream)}
 .chap--ceo .av{color:var(--night);background:var(--cream)}
 .proto-flag{color:var(--cream);background:rgba(6,32,27,.85)}

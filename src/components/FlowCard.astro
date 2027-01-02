@@ -6,6 +6,6 @@ const { steps, title, k, on = false } = Astro.props;
 <div class={k ? `pv${on ? ' on' : ''}` : ''} data-k={k}>
   {title && <p class="label">{title}</p>}
   <ol class="flow flow--v">
-    {steps.map((s, n) => <li class="fl"><span class="dot">{n + 1}</span><span class="who">{s.who}</span><b>{s.what}</b>{s.note && <p>{s.note}</p>}</li>)}
+    {steps.map((s, n) => <li class="fl"><span class="dot">{n + 1}</span><span class="role">{s.who}</span><b>{s.what}</b>{s.note && <p>{s.note}</p>}</li>)}
   </ol>
 </div>

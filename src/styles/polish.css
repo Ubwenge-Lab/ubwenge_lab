@@ -115,3 +115,11 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 .app__info .lede{font-size:1.05rem!important}
 .step span{font-size:1rem}
 .chap--ceo .quote,.chap--ceo .ceo .quote{max-width:none}
+
+/* --- review fixes --- */
+@media (min-width:2000px){.hero--prod h1{max-width:none;font-size:clamp(3rem,3.4vw,4.2rem)}.hero--prod .hero__in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+@media (max-width:699px) and (min-height:501px){.hero--page{min-height:min(64svh,500px)}}
+.hint{font-size:.92rem}
+.footer__bar{font-size:.92rem}
+.rail a{font-size:.98rem}
+.chip{font-size:.82rem}

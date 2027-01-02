@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ChapterLines from '../components/ChapterLines.astro';
+import Icon from '../components/Icon.astro';
+import { TEAM } from '../config/team';
+import { url } from '../config/site';
+const tints = [['#ffd89a', '#f6b36b'], ['#a9e0c6', '#5fbf98'], ['#f6c1a3', '#e8926a'], ['#b8d8e8', '#6fa6c4'], ['#cfe7a8', '#8fbf5f']] as const;
+---
+<Base title="Team | Ubwenge Lab" description="The five people behind Ubwenge Lab and E-Vuze, based in Kigali, Rwanda.">
+  <PageHero variant="team" seed={31} sub="Five people, based in Kigali, building connected healthcare.">The people behind <em>Ubwenge Lab.</em></PageHero>
+  <section class="sec fs paper" aria-label="Team members">
+    <div class="wrap">
+      <ul class="team">
+        {TEAM.map((m, k) => {
+          const [a, b] = tints[k % tints.length]!;
+          return (
+            <li class="mem rv" style={`--d:${k % 3}`}>
+              <div class="tileav" style={`--a:${a};--b:${b}`} aria-hidden="true"><ChapterLines seed={k * 3 + 2} /><span>{m.initials}</span></div>
+              <div><h2>{m.name}</h2><p class="role">{m.role}</p></div>
+              <div class="links">
+                {m.email && <a class="ib" href={`mailto:${m.email}`} aria-label={`Email ${m.name}`}><Icon name="mail" /></a>}
+                {m.linkedin && <a class="ib" href={m.linkedin} rel="noopener" aria-label={`${m.name} on LinkedIn`}><Icon name="in" /></a>}
+              </div>
+            </li>
+          );
+        })}
+        <li class="mem mem--join rv" style="--d:2">
+          <div class="tileav" aria-hidden="true"><span>+</span></div>
+          <div><h2>Join us</h2><p class="role">No roles open yet</p><p style="margin-top:8px">We will post them first on Careers.</p></div>
+          <div class="links"><a class="ib ib--go" href={url('/careers/')} aria-label="Careers"><Icon name="arrow" /></a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

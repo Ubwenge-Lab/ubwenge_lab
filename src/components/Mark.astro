@@ -1,0 +1,6 @@
+---
+import { MARK_PATH } from '../lib/mark';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 160 215" aria-hidden="true" focusable="false"><path fill="currentColor" d={MARK_PATH} /></svg>

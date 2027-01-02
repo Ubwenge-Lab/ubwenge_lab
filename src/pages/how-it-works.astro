@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SubNav from '../components/SubNav.astro';
+import ChapterLines from '../components/ChapterLines.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import StickyChapters from '../components/StickyChapters.astro';
+import FlowCard from '../components/FlowCard.astro';
+import Icon from '../components/Icon.astro';
+import { DAYS, FLOWS } from '../data/how';
+import { url } from '../config/site';
+---
+<Base title="How it works | E-Vuze | Ubwenge Lab" description="One day across four sides: patient, pharmacy, hospital and admin, and how a request travels from search to delivery, visit and reminder.">
+  <PageHero variant="how" seed={23} sub="One day, four sides, one platform.">
+    <SubNav slot="above" current="h" />
+    How E-Vuze <em>works.</em>
+  </PageHero>
+  <section class="sec paper" aria-labelledby="j-h">
+    <div class="quiet" aria-hidden="true"><ChapterLines seed={23} /></div>
+    <div class="wrap">
+      <SectionHeader num="01 · The journey" id="j-h" lede="Seven moments, four sides, one platform.">One <em>day.</em></SectionHeader>
+      <ol class="days">
+        {DAYS.map((d, k) => (
+          <li class="day rv" style={`--d:${k % 4}`}><span class="n" aria-hidden="true">0{k + 1}</span><h3>{d.t}</h3><ul>{d.rows.map(([w, a]) => <li><b>{w}</b>{a}</li>)}</ul></li>
+        ))}
+      </ol>
+      <p class="jr__note">Samples. Video visits are not proven in a real call.</p>
+    </div>
+  </section>
+  <StickyChapters id="flows" num="02 · Three requests" eyebrow="Three requests" items={FLOWS.map((f) => ({ key: f.key, name: f.name, line: f.line, points: f.points }))}>
+    <Fragment slot="title">Follow a <em>request.</em></Fragment>
+    <div slot="view" class="flowcard">{FLOWS.map((f, i) => <FlowCard k={f.key} on={i === 0} title={f.name} steps={f.steps} />)}</div>
+    {FLOWS.map((f) => <div slot={`pane-${f.key}`} class="flowcard"><FlowCard steps={f.steps} /></div>)}
+    <a slot="cta" class="link hint" href={url('/e-vuze/')}>Back to the product <Icon name="arrow" /></a>
+  </StickyChapters>
+</Base>

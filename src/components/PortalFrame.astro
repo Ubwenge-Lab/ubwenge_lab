@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import patient from '../assets/cap/w-patient.webp';
+import pharmacy from '../assets/cap/w-pharmacy.webp';
+import doctor from '../assets/cap/w-doctor.webp';
+interface Props { img: 'w-patient' | 'w-pharmacy' | 'w-doctor'; alt?: string; label?: string; on?: boolean; k?: string; pinned?: boolean }
+const { img, alt = '', label = '', on = false, k, pinned = false } = Astro.props;
+const src = { 'w-patient': patient, 'w-pharmacy': pharmacy, 'w-doctor': doctor }[img];
+---
+{pinned
+  ? <Image class={`pv${on ? ' on' : ''}`} data-k={k} src={src} alt="" width={1100} widths={[480, 800, 1100]} sizes="(max-width: 960px) 92vw, 56vw" loading="lazy" decoding="async" />
+  : <div class="pframe">
+      <div class="bar"><i></i><i></i><i></i><span>{label}</span><em class="sample">Sample data</em></div>
+      <Image src={src} alt={alt} width={1100} widths={[480, 800, 1100]} sizes="(max-width: 960px) 92vw, 56vw" loading="lazy" decoding="async" />
+    </div>}

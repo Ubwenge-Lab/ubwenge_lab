@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon: string; title: string; text: string; n?: string }
+const { icon, title, text, n } = Astro.props;
+---
+<article class="pcard">
+  <div class="pcard__top"><span class="pcard__ic"><Icon name={icon} /></span>{n && <span class="pcard__n" aria-hidden="true">{n}</span>}</div>
+  <h3>{title}</h3>
+  <p>{text}</p>
+</article>

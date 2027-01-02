@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeader from './SectionHeader.astro';
+import { APP_STEPS, FRAMES } from '../data/products';
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/cap/m-*.webp', { eager: true });
+const nn = (i: number) => `0${i + 1}`;
+---
+<section class="sec fs dark2" id="app" aria-labelledby="ap-h">
+  <div class="wrap">
+    <SectionHeader num="02 · The patient app" id="ap-h" lede="Real screens from the beta. Sample data.">In your pocket, <em>screen by screen.</em></SectionHeader>
+    <div class="app" data-app>
+      <div class="steps" role="tablist" aria-label="App steps" aria-orientation="vertical">
+        {APP_STEPS.map((s, i) => (
+          <button class="step" role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'} data-i={i} tabindex={i === 0 ? 0 : -1}><b><small>{nn(i)}</small>{s.t}</b><span>{s.b}</span></button>
+        ))}
+      </div>
+      <div class="phone"><div class="scr">
+        {Object.entries(FRAMES).map(([k, alt], i) => <Image class={i === 0 ? 'on' : ''} data-f={k} src={shots[`../assets/cap/m-${k}.webp`]!.default} alt={alt} width={420} widths={[220, 420]} sizes="(max-width: 1000px) 60vw, 320px" loading="lazy" decoding="async" />)}
+      </div></div>
+      <div class="app__info" aria-live="polite">
+        <p class="cap" id="appcap">Find</p><div class="chips" id="appchips"></div><p class="lede" id="appnote" style="font-size:1rem"></p>
+        <div class="dots" role="tablist" aria-label="Screens" id="appdots"></div><span class="sample" style="justify-self:start">Sample data</span>
+      </div>
+    </div>
+  </div>
+</section>

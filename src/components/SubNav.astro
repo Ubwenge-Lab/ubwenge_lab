@@ -1,0 +1,9 @@
+---
+import { url } from '../config/site';
+interface Props { current: 'p' | 'h' }
+const { current } = Astro.props;
+---
+<nav class="subnav rv" aria-label="Products">
+  <a href={url('/e-vuze/')} aria-current={current === 'p' ? 'page' : undefined}>E-Vuze</a>
+  <a href={url('/how-it-works/')} aria-current={current === 'h' ? 'page' : undefined}>How it works</a>
+</nav>

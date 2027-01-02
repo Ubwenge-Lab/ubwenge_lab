@@ -1,39 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import { CONTACT_EMAIL, LOCATION, PRIVACY_URL, mailto } from '../config/site';
-const roles = ['Patient', 'Pharmacy', 'Hospital or clinic', 'Partner'];
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { ROLES } from '../data/contact';
+import { CONTACT_EMAIL, mailto } from '../config/site';
 ---
-<Base title="Contact" description="Write to Ubwenge Lab or request beta access to E-Vuze. We reply by email.">
-  <section class="page-hero section--wash" data-chapter="Contact"><div class="wrap">
-    <span class="eyebrow">Contact and beta</span>
-    <h1 class="kinetic"><Kinetic text="Ask for beta access or write to us." /></h1>
-    <p class="lede">We are based in {LOCATION}. Email us and a person will reply.</p>
-  </div></section>
-
-  <section class="section" id="write" data-chapter="Write to us" aria-labelledby="write-h"><div class="wrap grid grid--2" style="align-items:start">
-    <div class="stack reveal">
-      <h2 id="write-h">Write to us</h2>
-      <p class="muted">This opens your email app. We do not run a contact form yet, so nothing you type here is sent anywhere until you send the email yourself.</p>
-      <div class="btn-row"><a class="btn" href={mailto('Hello from the Ubwenge Lab website')}>Write to us</a></div>
-      <p class="muted">Or email <a href={mailto()}>{CONTACT_EMAIL}</a> directly.</p>
-    </div>
-    <div class="card gborder stack reveal" data-card>
-      <h2 style="font-size:1.75rem">Request beta access</h2>
-      <p class="muted">Pick the description that fits you. It starts an email with the right subject.</p>
-      <ul class="link-list">
-        {roles.map((r) => <li><a href={mailto(`E-Vuze beta access request: ${r}`)}>{r}</a></li>)}
-      </ul>
-      <p class="note">We only use what you send to reply to your request. See the <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy (draft)</a>.</p>
-    </div>
-  </div></section>
-
-  <section class="section section--dark chapter chapter--last grain" id="reply" data-chapter="We reply" aria-labelledby="reply-h">
-    <svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg>
-    <div class="wrap grid grid--2 reveal">
-      <div class="stack"><span class="eyebrow">A real person replies</span><h2 id="reply-h">From Kigali, by email.</h2></div>
-      <div class="stack"><p class="muted">Tell us whether you are a patient, pharmacy, hospital or partner, and we will answer from {LOCATION}.</p>
-        <div class="btn-row"><a class="btn btn--gold" href={mailto('E-Vuze beta access request')}>Request beta access</a><a class="btn btn--ghost" href={mailto()}>Write to us</a></div></div>
+<Base title="Contact | Ubwenge Lab" description="Write to Ubwenge Lab in Kigali, Rwanda. We reply by email.">
+  <PageHero variant="contact" seed={41} sub="We reply by email. A person writes back.">Talk to <em>us.</em></PageHero>
+  <section class="sec fs paper" aria-label="Contact">
+    <div class="wrap contact">
+      <div>
+        <h2 class="label rv">Email</h2>
+        <a class="mailbig rv" id="mail" href={mailto()} style="margin-top:18px">{CONTACT_EMAIL}</a>
+        <p style="margin-top:22px" class="rv"><button class="copybtn" type="button" id="copybtn"><Icon name="copy" /><span>Copy address</span></button></p>
+        <ul class="good rv"><li><Icon name="info" />Kigali, Rwanda</li><li><Icon name="mail" />We reply by email</li><li><Icon name="check" />English only, for now</li></ul>
+      </div>
+      <div>
+        <h2 class="label rv" style="margin-bottom:18px">Write to us as</h2>
+        <div class="roles">
+          {ROLES.map((r, k) => <a class="role-card rv" style={`--d:${k}`} href={mailto(`Hello from a ${r.r.toLowerCase()}`)}><Icon name={r.icon} /><b>{r.r}</b><span>{r.d}</span></a>)}
+        </div>
+      </div>
     </div>
   </section>
 </Base>

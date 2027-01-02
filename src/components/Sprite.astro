@@ -1,0 +1,8 @@
+---
+import { ICONS } from '../lib/icons';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    {Object.entries(ICONS).map(([id, body]) => <symbol id={`i-${id}`} viewBox="0 0 24 24" set:html={body} />)}
+  </defs>
+</svg>

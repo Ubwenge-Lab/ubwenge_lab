@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ChapterLines from '../components/ChapterLines.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Careers | Ubwenge Lab" description="No roles are open at Ubwenge Lab yet. Write to us and we will tell you first when that changes.">
+  <PageHero variant="careers" seed={51} sub="We will post them here first.">No roles open <em>yet.</em></PageHero>
+  <section class="sec fs paper" aria-label="Careers">
+    <div class="quiet" aria-hidden="true"><ChapterLines seed={8} /></div>
+    <div class="wrap">
+      <ul class="good good--cards">
+        <li class="rv"><Icon name="cal" /><div><b>Nothing open today</b><span>When a role opens, it is posted on this page first.</span></div></li>
+        <li class="rv" style="--d:1"><Icon name="mail" /><div><b>Want to hear first?</b><span>Write to the address below and say what you do.</span></div></li>
+        <li class="rv" style="--d:2"><Icon name="users" /><div><b>A small team in Kigali</b><span>Five people building connected healthcare.</span></div></li>
+      </ul>
+    </div>
+  </section>
+</Base>

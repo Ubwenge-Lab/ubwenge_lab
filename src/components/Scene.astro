@@ -1,0 +1,10 @@
+---
+// Original SVG illustrations. Used ONLY for the four barrier cards (About) and the four values.
+import * as S from '../lib/scenes';
+interface Props { kind: 'value' | 'barrier'; index: number; uid?: string }
+const { kind, index, uid = '' } = Astro.props;
+const raw = (kind === 'value' ? S.valueScenes[index]?.() : S.barrierScenes[index]?.()) ?? '';
+// gradient ids must be unique per instance (a copy may sit inside a display:none pane)
+const svg = uid ? raw.replace(/(id="|url\(#)((?:sk|su)\w+)/g, `$1$2${uid}`) : raw;
+---
+<Fragment set:html={svg} />

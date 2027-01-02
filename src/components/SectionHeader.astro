@@ -1,0 +1,9 @@
+---
+interface Props { num?: string; id: string; dark?: boolean; lede?: string }
+const { num, id, lede } = Astro.props;
+---
+<div class="chap-head">
+  {num && <span class="chap-num rv">{num}</span>}
+  <h2 class="h2" id={id} data-split><slot /></h2>
+  {lede && <p class="lede rv">{lede}</p>}
+</div>

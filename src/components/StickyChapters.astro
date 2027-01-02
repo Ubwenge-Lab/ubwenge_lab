@@ -1,0 +1,43 @@
+---
+/**
+ * Sticky-scroll "portals" pattern. A pinned preview (slot "view") on the left, chapters on the right,
+ * and a rail of links that follows the chapter in view (aria-current="step"). Under 960px and under
+ * reduced motion the preview is stacked inside each chapter (slot "pane-<key>").
+ * Slots: title (h2 html), view, pane-<key> per item, cta (shown under the last chapter).
+ */
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+export interface StageItem { key: string; name: string; pname?: string; tag?: string; beta?: boolean; line: string; points: readonly string[] }
+interface Props { id: string; eyebrow: string; num?: string; items: StageItem[]; dark?: boolean; railLabel?: string }
+const { id, eyebrow, num, items, dark = false, railLabel = eyebrow } = Astro.props;
+const panes = await Promise.all(items.map((it) => Astro.slots.render(`pane-${it.key}`)));
+const nn = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class={`sec stg ${dark ? 'dark2' : 'paper'}`} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <SectionHeader num={num ?? eyebrow} id={`${id}-h`}><Fragment set:html={await Astro.slots.render('title')} /></SectionHeader>
+    <div class={`stage${dark ? ' stage--dark' : ''}`} data-stage>
+      <div class="stage__pin">
+        <nav class="stage__rail" aria-label={railLabel}>
+          <ol>{items.map((it, i) => <li><a href={`#${id}-${it.key}`} data-k={it.key} aria-current={i === 0 ? 'step' : undefined}><b>{nn(i)}</b>{it.name}</a></li>)}</ol>
+        </nav>
+        <div class="stage__view" aria-hidden="true"><slot name="view" /></div>
+      </div>
+      <div class="stage__chs">
+        {items.map((it, i) => (
+          <article class={`ch${i === 0 ? ' act' : ''}`} id={`${id}-${it.key}`} data-k={it.key} data-name={it.pname ?? it.name} aria-labelledby={`${id}-${it.key}-t`}>
+            <span class="n" aria-hidden="true">{nn(i)}</span>
+            {it.tag && <div><span class={`chip chip--paper${it.beta ? ' chip--beta' : ''}`}>{it.tag}</span></div>}
+            <h3 class="h3" id={`${id}-${it.key}-t`}>{it.name}</h3>
+            <p class="lede">{it.line}</p>
+            <ul>{it.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+            <div class="pimg" set:html={panes[i]} />
+            {i < items.length - 1
+              ? <a class="hint" href={`#${id}-${items[i + 1]!.key}`}>Scroll to see next: {nn(i + 1)} {items[i + 1]!.name} <Icon name="arrow" /></a>
+              : <slot name="cta" />}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

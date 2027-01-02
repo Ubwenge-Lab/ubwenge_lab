@@ -1,0 +1,9 @@
+---
+import { ridgePath } from '../lib/hills';
+interface Props { seed?: number; parallax?: boolean }
+const { seed = 7, parallax = true } = Astro.props;
+const layers = [[0, 190, 42, 'l1', 0.1], [3, 250, 46, 'l2', 0.22], [8, 310, 40, 'l3', 0.38], [13, 365, 30, 'l4', 0.55]] as const;
+---
+<svg class="hills" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  {layers.map(([o, b, a, c, d]) => <g class="ly" data-d={parallax ? d : undefined}><path class={c} d={ridgePath(seed + o, b, a)} /></g>)}
+</svg>

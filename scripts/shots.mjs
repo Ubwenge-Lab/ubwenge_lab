@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 const out = process.argv[2] ?? 'shots';
 const base = process.argv[3] ?? 'http://127.0.0.1:4321';
 const pages = (process.argv[4] ?? '/,/about/,/e-vuze/,/how-it-works/,/team/,/contact/,/careers/,/nope/').split(',');
-const sizes = [['d', 1440, 900, 1], ['p', 390, 844, 2]];
+const sizes = (process.env.SIZES ?? 'd:1440x900,p:390x844').split(',').map((x) => { const [t, wh] = x.split(':'); const [w, h] = wh.split('x').map(Number); return [t, w, h, t === 'p' ? 2 : 1]; });
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
 for (const [tag, w, h, dpr] of sizes) {

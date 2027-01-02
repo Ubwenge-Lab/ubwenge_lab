@@ -20,19 +20,30 @@ import { REGULATORY_LINE, LOCATION, url } from '../config/site';
       <div class="chapters">
         <section class="chap" id="who" aria-labelledby="c1">
           <div class="chap-head" style="margin:0"><span class="chap-num">01 · Who we are</span><h2 class="h2" id="c1">Technology with a <em>systemic</em> mindset.</h2></div>
+          <div class="chap__cols">
+          <div class="chap__main">
           <p class="big">Ubwenge Lab is a technology company focused on creating scalable platforms that drive real-world impact in healthcare. We don’t just create applications. We design complete digital infrastructure.</p>
           <p class="txt">Founded in Rwanda, we understand the unique challenges facing African healthcare systems. Our solutions are built to work in real-world conditions, addressing issues like limited healthcare access, geographical barriers, and fragmented delivery.</p>
-          <ul class="facts3 facts3--row">
+          </div>
+          <ul class="facts3 facts3--col">
             <li><Icon name="leaf" /><div><b>Founded in Rwanda</b><span>Made for the conditions people live in.</span></div></li>
             <li><Icon name="users" /><div><b>Five people</b><span>Based in Kigali.</span></div></li>
             <li><Icon name="route" /><div><b>Platforms, not patches</b><span>Built to last and to scale.</span></div></li>
           </ul>
+          </div>
         </section>
 
         <section class="chap chap--dark chap--bg" id="philosophy" aria-labelledby="c2">
           <div class="quiet" aria-hidden="true"><ChapterLines seed={31} /></div>
           <span class="chap-num" id="c2">02 · Our philosophy</span>
-          <p class="quote">We build systems for scale, sustainability, and real-world impact.”</p>
+          <div class="chap__cols chap__cols--even">
+            <p class="quote">We build systems for scale, sustainability, and real-world impact.”</p>
+            <ul class="trio3">
+              <li><Icon name="route" /><div><b>Scale</b><span>Systems designed to last and scale.</span></div></li>
+              <li><Icon name="leaf" /><div><b>Sustainability</b><span>Long-term value for communities.</span></div></li>
+              <li><Icon name="heart" /><div><b>Real-world impact</b><span>Outcomes over features shipped.</span></div></li>
+            </ul>
+          </div>
         </section>
 
         <section class="chap" id="pillars" aria-labelledby="c3">
@@ -60,9 +71,17 @@ import { REGULATORY_LINE, LOCATION, url } from '../config/site';
 
         <section class="chap" id="solution" aria-labelledby="c5">
           <div class="chap-head" style="margin:0"><span class="chap-num">05 · Our solution</span><h2 class="h2" id="c5">One connected place for <em>care.</em></h2></div>
-          <p class="big">E-Vuze creates a unified digital ecosystem where patients find the pharmacy that has their medicine, and hospitals manage appointments and patient flow efficiently, saving time and improving outcomes.</p>
-          <p class="txt">We measure success not by downloads or revenue, but by the number of people whose healthcare experience we improve.</p>
-          <p><a class="link" href={url('/e-vuze/')}>See the product <Icon name="arrow" /></a></p>
+          <div class="chap__cols">
+            <div class="chap__main">
+              <p class="big">E-Vuze creates a unified digital ecosystem where patients find the pharmacy that has their medicine, and hospitals manage appointments and patient flow efficiently, saving time and improving outcomes.</p>
+              <p class="txt">We measure success not by downloads or revenue, but by the number of people whose healthcare experience we improve.</p>
+              <p><a class="link" href={url('/e-vuze/')}>See the product <Icon name="arrow" /></a></p>
+            </div>
+            <ul class="facts3 facts3--col">
+              <li><Icon name="phone" /><div><b>Patients</b><span>Find the pharmacy that has their medicine.</span></div></li>
+              <li><Icon name="hosp" /><div><b>Hospitals</b><span>Manage appointments and patient flow efficiently.</span></div></li>
+            </ul>
+          </div>
         </section>
 
         <section class="chap" id="values" aria-labelledby="c6">

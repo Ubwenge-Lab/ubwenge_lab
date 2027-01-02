@@ -74,3 +74,44 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 .chap--decide{background:var(--night)}
 @media (min-width:1500px){.chap .big{max-width:50ch}.chap .quote{max-width:26ch}}
 .chap{min-height:0;padding:clamp(28px,4vw,64px)}
+
+/* --- tap targets >= 44px --- */
+.link{min-height:44px;border-bottom:0;padding-bottom:0;background:linear-gradient(currentColor,currentColor) left calc(50% + .8em)/100% 1.5px no-repeat}
+.hint{min-height:44px}
+.footer a:not(.btn){min-height:44px}
+.footer li+li{margin-top:0}
+@media (max-width:699px) and (min-height:501px){.nav__mark{width:44px;height:44px}}
+.subnav a{min-height:44px}
+.mailbig{padding-block:8px}
+.mailbig{padding-block:12px}
+
+/* --- about: use the width on wide screens (no empty right halves) --- */
+.chap__cols{display:grid;gap:clamp(20px,3vw,44px);align-items:start}
+.chap__main{display:grid;gap:clamp(16px,2vw,24px);align-content:start}
+.facts3--col{grid-template-columns:minmax(0,1fr)}
+.facts3--col li{padding:clamp(16px,1.8vw,22px)}
+.chap--dark .trio3 li{background:rgba(244,238,225,.06)}
+@media (min-width:1100px){
+  .chap__cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .chap__cols--even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
+.chap--bg{justify-content:center}
+.chap--bg .quote{max-width:18ch}
+@media (min-width:1500px){
+  .barr{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vals{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tl{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+  .tl li{grid-template-columns:1fr;border-left:0;border-top:1px solid var(--rule);padding:22px 20px 0 0}
+  .tl li::before{left:0;top:-6px}
+  .tl p{grid-column:1}
+}
+.philo::before{font-size:1.1em;line-height:.7;margin-bottom:.2em}
+/* home: tighter gaps around the sticky values stage */
+.stg{padding-bottom:clamp(40px,5vw,72px)}
+.ch{min-height:min(56vh,480px)}
+/* products: the patient-app caption and chips read at a glance */
+.app .cap{font-size:clamp(2rem,1.3rem + 1.6vw,2.8rem);line-height:1}
+.app__info .chip{min-height:34px;font-size:.88rem}
+.app__info .lede{font-size:1.05rem!important}
+.step span{font-size:1rem}
+.chap--ceo .quote,.chap--ceo .ceo .quote{max-width:none}

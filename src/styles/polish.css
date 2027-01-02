@@ -40,7 +40,7 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 /* --- page transitions (Astro ClientRouter view transitions; nav and footer persist) --- */
 @keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
-::view-transition-old(root){animation:.22s ease-in both vt-out}
+::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both vt-out}
 ::view-transition-new(root){animation:.55s var(--ease) both vt-in}
 ::view-transition-group(nav),::view-transition-group(footer){animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -141,3 +141,5 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
   .flow--v .fl p{margin-top:6px}
 }
 .panel__k li span{font-size:.82rem}
+/* Phone captures keep their own proportions inside the frame (no stretching). */
+.phone img{object-fit:cover;object-position:top center}

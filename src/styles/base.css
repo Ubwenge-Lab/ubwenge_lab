@@ -85,12 +85,12 @@ em{font-style:italic;font-family:var(--serif);font-weight:400;color:var(--em,var
 .hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .sky{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,var(--sky3,#f0905a) 0,transparent 55%),radial-gradient(90% 60% at 50% 88%,var(--sky2,#f6b36b66) 0,transparent 60%),linear-gradient(180deg,#04150f 0,#07251f 34%,#0e3c32 62%,#1a5a47 100%)}
 .sun{position:absolute;left:50%;bottom:24%;width:min(90vw,1100px);aspect-ratio:1;margin-left:calc(min(90vw,1100px)/-2);margin-bottom:calc(min(90vw,1100px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,216,154,.9) 0,rgba(246,179,107,.45) 14%,rgba(232,117,74,.2) 34%,transparent 62%);opacity:.85}
-.fx-full .sun{animation:breathe 9s ease-in-out infinite alternate}
+.fx-full .sun{animation:breathe 9s var(--ease2) infinite alternate}
 @keyframes breathe{from{transform:scale(.96);opacity:.7}to{transform:scale(1.05);opacity:.95}}
 .stars{position:absolute;inset:0 0 40%;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 28% 8%,#fff8,transparent),radial-gradient(2px 2px at 44% 24%,#fff7,transparent),radial-gradient(1.5px 1.5px at 63% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 78% 26%,#fff7,transparent),radial-gradient(2px 2px at 90% 10%,#fff8,transparent),radial-gradient(1px 1px at 6% 40%,#fff6,transparent),radial-gradient(1px 1px at 55% 36%,#fff6,transparent),radial-gradient(1px 1px at 96% 42%,#fff6,transparent);opacity:.8}
-.fx-full .stars{animation:twinkle 6s ease-in-out infinite alternate}
+.fx-full .stars{animation:twinkle 6s var(--ease2) infinite alternate}
 @keyframes twinkle{from{opacity:.45}to{opacity:.9}}
-canvas.fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s var(--ease)}
 canvas.fx.on{opacity:.9}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(170px,26.25vw)}
 .hills .ly{will-change:transform}
@@ -218,7 +218,7 @@ canvas.fx.on{opacity:.9}
 /* nav hides while scrolling down on the top-pill layouts, so it never sits over footer or page content */
 @media (min-width:700px),(max-height:500px){.nav{transition:transform .5s var(--ease),opacity .4s}.nav.is-hidden{transform:translateY(-140%);opacity:0;pointer-events:none}.nav.is-hidden:focus-within{transform:none;opacity:1;pointer-events:auto}}
 .fx-lite.is-leaving main,.fx-lite.is-leaving .footer{opacity:0;transition:opacity .16s}
-.fx-lite main,.fx-lite .footer{animation:pgin .35s ease-out}
+.fx-lite main,.fx-lite .footer{animation:pgin .35s var(--ease)}
 @keyframes pgin{from{opacity:0}to{opacity:1}}
 a,button,.tab,.step,.acc__i{touch-action:manipulation;-webkit-tap-highlight-color:rgba(246,179,107,.25)}
 ::selection{background:var(--dawn);color:var(--night)}

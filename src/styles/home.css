@@ -58,7 +58,7 @@
 .mini__node--patients{left:50%;top:15%}
 .mini__node--providers{left:20.5%;top:79%}
 .mini__node--pharmacies{left:79.5%;top:79%}
-.fx-full .mini__lines .ring{animation:ringpulse 6s ease-in-out infinite alternate}
+.fx-full .mini__lines .ring{animation:ringpulse 6s var(--ease2) infinite alternate}
 .fx-full .mini__lines .ring--2{animation-delay:-3s}
 @keyframes ringpulse{from{opacity:.4}to{opacity:1}}
 @media (max-width:420px){.mini__node span{display:none}.mini__node{width:30%}}

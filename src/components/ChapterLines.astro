@@ -1,0 +1,9 @@
+---
+// Faint hill-line backdrop (lines only, no image) for type sections.
+import { ridgePath } from '../lib/hills';
+interface Props { seed?: number }
+const { seed = 3 } = Astro.props;
+---
+<svg class="bgl" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  {[0, 1, 2, 3].map((i) => <path d={ridgePath(seed + i * 5, 260 + i * 80, 46, 430, false)} fill="none" stroke="currentColor" stroke-width="1.5" />)}
+</svg>

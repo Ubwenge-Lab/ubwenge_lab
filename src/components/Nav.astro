@@ -1,0 +1,19 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { NAV, url } from '../config/site';
+const path = Astro.url.pathname;
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
+const cur = norm(path);
+const active = (n: (typeof NAV)[number]) => norm(url(n.href)) === cur || n.match.some((m) => norm(url(m)) === cur);
+---
+<header class="nav" id="nav" transition:persist transition:name="nav">
+  <a class="nav__mark" href={url('/')} aria-label="Ubwenge Lab, home"><Mark /></a>
+  <nav aria-label="Main">
+    <ul>
+      {NAV.map((n) => (
+        <li><a href={url(n.href)} data-nav={n.href} aria-current={active(n) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

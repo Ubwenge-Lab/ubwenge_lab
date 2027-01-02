@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { GLANCE } from '../data/home';
+---
+<section class="glance" aria-label="At a glance">
+  <ul class="wrap glance__in">
+    {GLANCE.map((g, i) => (
+      <li class="rv" style={`--d:${i}`}>
+        <span class="glance__ic"><Icon name={g.icon} /></span>
+        <div><span class="glance__k">{g.k}</span><b>{g.v}</b><span class="glance__d">{g.d}</span></div>
+      </li>
+    ))}
+  </ul>
+</section>

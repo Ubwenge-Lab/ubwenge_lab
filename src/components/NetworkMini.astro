@@ -1,0 +1,18 @@
+---
+/**
+ * "One connected system": patients, providers and pharmacies around one platform, drawn as a labelled diagram.
+ * Pure HTML and CSS (no image). The lanes are static; only opacity pulses, and not at all under reduced motion.
+ */
+import Icon from './Icon.astro';
+import { SIDES } from '../data/home';
+---
+<figure class="mini" aria-label="Diagram: patients, providers and pharmacies connected through one platform">
+  <svg class="mini__lines" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <path d="M200 170 L200 52" /><path d="M200 170 L82 268" /><path d="M200 170 L318 268" />
+    <circle cx="200" cy="170" r="74" class="ring" /><circle cx="200" cy="170" r="118" class="ring ring--2" />
+  </svg>
+  <div class="mini__hub"><Icon name="leaf" /><b>E-Vuze</b><span>One platform</span></div>
+  {SIDES.map((s) => (
+    <div class={`mini__node mini__node--${s.key}`}><Icon name={s.icon} /><b>{s.t}</b><span>{s.d}</span></div>
+  ))}
+</figure>

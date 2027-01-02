@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import phone from '../assets/cap/m-home.webp';
+import web from '../assets/cap/w-patient.webp';
+import { url } from '../config/site';
+---
+<a class="pfeat rv" href={url('/e-vuze/')}>
+  <div class="pfeat__t">
+    <span class="chip chip--beta">Patient app in beta</span>
+    <h3>E-Vuze</h3>
+    <p>One platform linking patients, pharmacies and hospitals in Rwanda.</p>
+    <span class="btn">Explore E-Vuze <Icon name="arrow" /></span>
+  </div>
+  <div class="pfeat__art" aria-hidden="true">
+    <figure class="pfeat__web"><div class="bar"><i></i><i></i><i></i></div><Image src={web} alt="" width={720} loading="lazy" /></figure>
+    <figure class="pfeat__ph"><Image src={phone} alt="" width={260} loading="lazy" /></figure>
+    <span class="sample tag">Sample data</span>
+  </div>
+</a>

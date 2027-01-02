@@ -1,0 +1,9 @@
+---
+import Scene from './Scene.astro';
+interface Props { index: number; title: string; text: string }
+const { index, title, text } = Astro.props;
+---
+<article class="barrc">
+  <div class="art art--barr"><Scene kind="barrier" index={index} uid={`b${index}`} /></div>
+  <div class="barrc__t"><span class="n">{`0${index + 1}`}</span><h3>{title}</h3><p>{text}</p></div>
+</article>

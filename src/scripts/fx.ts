@@ -1,126 +1,43 @@
-// Desktop-only polish, loaded by motion.ts (fine pointer, >= 1024 px, motion allowed):
-// cursor glow, magnetic buttons, phone tilt with a moving highlight, and a chapter index.
-// Everything is removable: stopFx() undoes all DOM and listeners.
-import type Lenis from 'lenis';
+/* One WebGL effect: soft dawn light ribbons behind the Home hero. Desktop, motion allowed only.
+   Own shader (no library). Renders at 0.4x resolution, capped at 30 fps, paused off-screen and when the tab is hidden. */
+let stopFx: (() => void) | null = null;
 
-let cleanup: (() => void) | null = null;
-
-export function startFx(lenis: Lenis | null) {
-  if (cleanup) return;
+function start() {
+  stopFx?.(); stopFx = null;
   const root = document.documentElement;
-  const offs: Array<() => void> = [];
-  const on = (t: Document | Window, k: string, f: (e: any) => void, o?: AddEventListenerOptions) => {
-    t.addEventListener(k, f, o); offs.push(() => t.removeEventListener(k, f, o));
-  };
-
-  // --- cursor glow (lerped, one fixed element, transform only)
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow'; glow.setAttribute('aria-hidden', 'true');
-  document.body.append(glow);
-  let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy, raf = 0;
-  const loop = () => {
-    gx += (tx - gx) * 0.14; gy += (ty - gy) * 0.14;
-    glow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
-    raf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5 ? requestAnimationFrame(loop) : 0;
-  };
-  offs.push(() => { cancelAnimationFrame(raf); glow.remove(); });
-
-  // --- magnetic buttons
-  const magnets = Array.from(document.querySelectorAll<HTMLElement>('.btn:not(.mobile-nav .btn)'));
-  magnets.forEach((b) => b.setAttribute('data-magnet', ''));
-  offs.push(() => magnets.forEach((b) => { b.removeAttribute('data-magnet'); b.style.removeProperty('--tx'); b.style.removeProperty('--ty'); }));
-
-  // --- gold fill sweep: the CSS circle grows from the edge the pointer came in at and retracts towards where it leaves
-  const edge = (el: HTMLElement, e: PointerEvent) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--ex', `${(((e.clientX - r.left) / r.width) * 100).toFixed(0)}%`);
-    el.style.setProperty('--ey', `${(((e.clientY - r.top) / r.height) * 100).toFixed(0)}%`);
-  };
-  const btnAt = (e: Event) => (e.target as Element | null)?.closest?.('.btn') as HTMLElement | null;
-  on(document, 'pointerover', (e: PointerEvent) => { const b = btnAt(e); if (b && e.pointerType === 'mouse') edge(b, e); });
-  on(document, 'pointerout', (e: PointerEvent) => { const b = btnAt(e); if (b && e.pointerType === 'mouse' && !b.contains(e.relatedTarget as Node)) edge(b, e); });
-
-  // --- card spotlight + tilt (pointer position inside each [data-card])
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
-  const onCard = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    const c = e.currentTarget as HTMLElement, r = c.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-    c.style.setProperty('--mx', `${(nx * 100).toFixed(0)}%`); c.style.setProperty('--my', `${(ny * 100).toFixed(0)}%`);
-    c.style.setProperty('--ry', `${((nx - .5) * 5).toFixed(2)}deg`); c.style.setProperty('--rx', `${((.5 - ny) * 4).toFixed(2)}deg`);
-  };
-  const offCard = (e: Event) => { const c = e.currentTarget as HTMLElement; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
-  cards.forEach((c) => { c.addEventListener('pointermove', onCard, { passive: true }); c.addEventListener('pointerleave', offCard); });
-  offs.push(() => cards.forEach((c) => { c.removeEventListener('pointermove', onCard); c.removeEventListener('pointerleave', offCard); ['--mx', '--my', '--rx', '--ry'].forEach((k) => c.style.removeProperty(k)); }));
-
-  root.classList.add('fx-on');
-  offs.push(() => root.classList.remove('fx-on'));
-
-  // --- phone tilt
-  const tilt = document.querySelector<HTMLElement>('[data-tilt]');
-  const hero = tilt?.closest<HTMLElement>('.hero') ?? null;
-  if (tilt) root.classList.add('tilt-on');
-  offs.push(() => root.classList.remove('tilt-on'));
-
-  on(window, 'pointermove', (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    tx = e.clientX; ty = e.clientY; glow.classList.add('is-on');
-    if (!raf) raf = requestAnimationFrame(loop);
-    for (const b of magnets) {
-      const r = b.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const near = Math.hypot(dx, dy) < Math.max(r.width, 120) * 0.75;
-      b.style.setProperty('--tx', near ? `${(dx * 0.18).toFixed(1)}px` : '0px');
-      b.style.setProperty('--ty', near ? `${(dy * 0.28).toFixed(1)}px` : '0px');
-    }
-    if (tilt && hero) {
-      const r = hero.getBoundingClientRect();
-      if (e.clientY >= r.top && e.clientY <= r.bottom) {
-        const p = tilt.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, (e.clientX - (p.left + p.width / 2)) / (innerWidth / 2)));
-        const ny = Math.max(-1, Math.min(1, (e.clientY - (p.top + p.height / 2)) / (innerHeight / 2)));
-        tilt.style.setProperty('--ry', `${(nx * 7).toFixed(2)}deg`);
-        tilt.style.setProperty('--rx', `${(-ny * 5).toFixed(2)}deg`);
-        tilt.style.setProperty('--gx', `${(50 + nx * 40).toFixed(1)}%`);
-        tilt.style.setProperty('--gy', `${(30 + ny * 40).toFixed(1)}%`);
-      }
-    }
-  }, { passive: true });
-  on(document, 'mouseleave', () => {
-    glow.classList.remove('is-on');
-    magnets.forEach((b) => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
-    tilt?.style.setProperty('--rx', '0deg'); tilt?.style.setProperty('--ry', '0deg');
-  });
-
-  // --- chapter index (only on pages with [data-chapter][id])
-  const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter][id]'));
-  if (chapters.length > 2) {
-    const nav = document.createElement('nav');
-    nav.className = 'chapnav'; nav.setAttribute('aria-label', 'Page sections');
-    const ol = document.createElement('ol');
-    const links = chapters.map((c) => {
-      const li = document.createElement('li'); const a = document.createElement('a');
-      a.href = `#${c.id}`; const sp = document.createElement('span'); sp.textContent = c.dataset.chapter ?? c.id;
-      a.append(sp); li.append(a); ol.append(li); return a;
-    });
-    nav.append(ol); document.body.append(nav);
-    const io = new IntersectionObserver((entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue;
-        const i = chapters.indexOf(en.target as HTMLElement);
-        links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      }
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    chapters.forEach((c) => io.observe(c));
-    const top = document.querySelector<HTMLElement>('.hero, .page-hero');
-    if (top) {
-      const io2 = new IntersectionObserver((e) => nav.classList.toggle('is-off', (e[0]?.intersectionRatio ?? 0) > 0.35), { threshold: [0, 0.35, 1] });
-      io2.observe(top); offs.push(() => io2.disconnect());
-    }
-    offs.push(() => { io.disconnect(); nav.remove(); });
-  }
-  void lenis;
-  cleanup = () => { offs.forEach((f) => f()); offs.length = 0; cleanup = null; };
+  const c = document.getElementById('fx') as HTMLCanvasElement | null;
+  if (!c || !root.classList.contains('fx-full') || c.dataset.ready) return;
+  const gl = c.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power' });
+  if (!gl) return;
+  c.dataset.ready = '1';
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = 'precision mediump float;uniform vec2 r;uniform float t;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}' +
+    'void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=vec2(u.x*r.x/r.y,u.y);float w=fbm(q*1.6+vec2(t*.03,t*.02));float b=fbm(q*2.+w*1.4+vec2(-t*.02,t*.03));' +
+    'float ray=smoothstep(.35,.85,b)*smoothstep(.15,.75,u.y)*(1.-smoothstep(.75,1.,u.y));' +
+    'vec3 col=mix(vec3(.2,.7,.62),vec3(.5,.85,.7),smoothstep(.2,.8,u.y+w*.3));gl_FragColor=vec4(col*ray*.4,ray*.4);}';
+  const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram()!;
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+  const ur = gl.getUniformLocation(pr, 'r'); const ut = gl.getUniformLocation(pr, 't'); const S = 0.4;
+  const size = () => { c.width = Math.max(2, Math.round(c.clientWidth * S)); c.height = Math.max(2, Math.round(c.clientHeight * S)); gl.viewport(0, 0, c.width, c.height); gl.uniform2f(ur, c.width, c.height); };
+  size(); addEventListener('resize', size);
+  let vis = true; let run = false; const t0 = performance.now(); let last = 0;
+  const go = () => { if (!run) { run = true; requestAnimationFrame(frame); } };
+  function frame(now: number) { run = false; if (!vis || document.hidden) return; if (now - last > 33) { last = now; gl!.uniform1f(ut, (now - t0) / 1000); gl!.drawArrays(gl!.TRIANGLES, 0, 3); } go(); }
+  const io = new IntersectionObserver((e) => { vis = !!e[0]?.isIntersecting; if (vis) go(); }); io.observe(c);
+  document.addEventListener('visibilitychange', go);
+  gl.uniform1f(ut, 3); gl.drawArrays(gl.TRIANGLES, 0, 3); c.classList.add('on'); go();
+  stopFx = () => { vis = false; io.disconnect(); document.removeEventListener('visibilitychange', go); removeEventListener('resize', size); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
 }
 
-export function stopFx() { cleanup?.(); }
+document.addEventListener('astro:before-swap', () => { stopFx?.(); stopFx = null; });
+document.addEventListener('astro:page-load', start);
+if (document.readyState !== 'loading') start();
+export {};

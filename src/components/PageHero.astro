@@ -1,0 +1,13 @@
+---
+import HeroBg from './HeroBg.astro';
+interface Props { variant: string; seed?: number; sub?: string }
+const { variant, seed = 5, sub } = Astro.props;
+---
+<section class={`hero hero--page hero--${variant}`}>
+  <HeroBg seed={seed} />
+  <div class="hero__in">
+    <slot name="above" />
+    <h1 data-split><slot /></h1>
+    {sub && <p class="hero__sub rv">{sub}</p>}
+  </div>
+</section>

@@ -1,43 +1,57 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Kinetic from '../components/Kinetic.astro';
-import Chip, { type Status } from '../components/Chip.astro';
-import PhoneCard from '../components/PhoneCard.astro';
-import { PRIVACY_URL, REGULATORY_LINE, mailto } from '../config/site';
-const parts: Array<[string, Status, string]> = [
-  ['Patient app', 'Beta', 'Search nearby pharmacy stock and send prescriptions.'],
-  ['Pharmacy tools', 'In development', 'Stock updates and prescription review for pharmacies.'],
-  ['Hospital tools', 'In development', 'Appointments and clinic queues for hospitals and clinics.'],
-  ['Health records', 'In development', 'A personal record you control and can share with a clinic or pharmacy.'],
-  ['Telemedicine', 'Planned', 'Remote consultations.'],
-  ['AI triage', 'Planned', 'Guidance on when to see a hospital and when a pharmacy will do. Not built yet.'],
-];
+import HeroBg from '../components/HeroBg.astro';
+import Icon from '../components/Icon.astro';
+import ChapterLines from '../components/ChapterLines.astro';
+import StickyChapters from '../components/StickyChapters.astro';
+import PortalFrame from '../components/PortalFrame.astro';
+import PhoneApp from '../components/PhoneApp.astro';
+import NetworkDiagram from '../components/NetworkDiagram.astro';
+import SubNav from '../components/SubNav.astro';
+import web from '../assets/cap/w-patient.webp';
+import phone from '../assets/cap/m-home.webp';
+import { PORTALS } from '../data/products';
+import { BETA_LINK, url } from '../config/site';
 ---
-<Base title="E-Vuze" description="E-Vuze is Ubwenge Lab's healthcare access platform for Rwanda: find medicine at nearby pharmacies, keep records, and give clinics and pharmacies clear tools. See what is Beta and what is still planned.">
-  <section class="page-hero section--wash" data-chapter="E-Vuze"><div class="wrap grid grid--7-5">
-    <div>
-      <span class="eyebrow">E-Vuze</span>
-      <h1 class="kinetic"><Kinetic text="One calm place for medicine, records and care." /></h1>
-      <p class="lede">E-Vuze connects patients, pharmacies and clinics. Below is exactly what exists today and what does not.</p>
-      <div class="btn-row" style="margin-top:28px"><a class="btn" href={mailto('E-Vuze beta access request')}>Request beta access</a></div>
+<Base title="Products | Ubwenge Lab" description="E-Vuze connects patients, pharmacies and hospitals in Rwanda. The patient app is in beta; pharmacy and hospital tools run on staging. Nothing is in production yet.">
+  <section class="hero hero--prod" aria-labelledby="h1">
+    <HeroBg seed={15} />
+    <div class="hero__in">
+      <div class="copy">
+        <SubNav current="p" />
+        <h1 id="h1" data-split>E-Vuze. <em>Medicine and care,</em> in one place.</h1>
+        <p class="hero__sub rv">A patient app, a pharmacy portal and a hospital portal on one network. The patient app is in beta; everything runs on staging.</p>
+        <div class="acts rv"><a class="btn" href={BETA_LINK}>Request beta <Icon name="arrow" /></a></div>
+        <p class="note rv">Staging only. Nothing is in production yet.</p>
+      </div>
+      <div class="comp">
+        <figure class="web" style="margin:0"><div class="bar"><i></i><i></i><i></i></div><Image src={web} width={1100} alt="E-Vuze patient portal dashboard with sample data" loading="eager" fetchpriority="high" /></figure>
+        <figure class="ph" style="margin:0"><Image src={phone} width={420} alt="E-Vuze patient app home screen with sample data" loading="eager" /></figure>
+        <span class="sample tag">Sample data</span>
+      </div>
     </div>
-    <PhoneCard />
-  </div></section>
+  </section>
 
-  <section class="section" id="status" data-chapter="Status" aria-labelledby="parts-h"><div class="wrap stack" style="gap:40px">
-    <div class="reveal"><span class="eyebrow">Status</span><h2 id="parts-h">The parts of E-Vuze</h2></div>
-    <div class="grid grid--3">
-      {parts.map(([t, s, d]) => <article class="card reveal" data-card><div class="card-head"><h3>{t}</h3><Chip status={s} /></div><p class="muted">{d}</p></article>)}
+  <StickyChapters id="portals" num="01 · The portals" eyebrow="The portals" items={PORTALS.map((p) => ({ key: p.key, name: p.name, pname: `${p.name} portal`, tag: p.tag, beta: p.beta, line: p.line, points: p.points }))}>
+    <Fragment slot="title">Three portals, <em>one platform.</em></Fragment>
+    <div slot="view" class="pframe">
+      <div class="bar"><i></i><i></i><i></i><span data-pname>Patient portal</span><em class="sample">Sample data</em></div>
+      <div class="stack">{PORTALS.map((p, i) => <PortalFrame pinned img={p.img} k={p.key} on={i === 0} />)}</div>
     </div>
-    <p class="note">We update these labels as the product changes. Store buttons will appear here only when real listings exist.</p>
-  </div></section>
+    {PORTALS.map((p) => <Fragment slot={`pane-${p.key}`}><PortalFrame img={p.img} alt={p.alt} label={`${p.name} portal`} /></Fragment>)}
+    <a slot="cta" class="btn" href={BETA_LINK}>Ask for beta access <Icon name="arrow" /></a>
+  </StickyChapters>
 
-  <section class="section section--dark chapter chapter--last grain" id="trust" data-chapter="Trust" aria-labelledby="trust-h"><svg class="deco deco--rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="330"/></g></svg><div class="wrap grid grid--2">
-    <div class="stack reveal"><span class="eyebrow">Trust</span><h2 id="trust-h">Regulation and privacy</h2></div>
-    <div class="stack reveal">
-      <p>{REGULATORY_LINE}.</p>
-      <p class="muted">Our privacy policy and terms are drafts and may change before launch.</p>
-      <p><a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Privacy policy (draft)</a></p>
-    </div>
+  <PhoneApp />
+  <NetworkDiagram />
+
+  <section class="sec paper" aria-label="Next"><div class="wrap">
+    <a class="bridge rv" href={url('/how-it-works/')}>
+      <div class="quiet quiet--on" aria-hidden="true"><ChapterLines seed={51} /></div>
+      <div><span class="label" style="color:var(--mint)">How it works</span><h2>See how one request <em>travels.</em></h2></div>
+      <span class="go" aria-hidden="true"><Icon name="arrow" /></span>
+    </a>
   </div></section>
+  <script>import '../scripts/net'; import '../scripts/phone';</script>
 </Base>

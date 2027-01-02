@@ -1,0 +1,15 @@
+---
+import StickyChapters from './StickyChapters.astro';
+import Scene from './Scene.astro';
+import Icon from './Icon.astro';
+import { VALUES } from '../data/values';
+import { url } from '../config/site';
+---
+<StickyChapters id="values" num="Our values" eyebrow="Our values" dark items={VALUES.map((v) => ({ key: v.key, name: v.name, line: v.line, points: v.points }))}>
+  <Fragment slot="title">Four things we <em>hold to.</em></Fragment>
+  <div slot="view" class="art art--stage">
+    {VALUES.map((v, i) => <div class={`pv${i === 0 ? ' on' : ''}`} data-k={v.key}><Scene kind="value" index={i} /></div>)}
+  </div>
+  {VALUES.map((v, i) => <div slot={`pane-${v.key}`} class="art"><Scene kind="value" index={i} uid="c" /></div>)}
+  <a slot="cta" class="link hint" href={url('/about/#values')}>All four, in full <Icon name="arrow" /></a>
+</StickyChapters>

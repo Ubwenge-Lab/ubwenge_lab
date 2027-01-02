@@ -1,0 +1,7 @@
+---
+interface Props { items: readonly { when: string; title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ol class="tl">
+  {items.map((s, i) => <li class={i === items.length - 1 ? 'now' : ''}><span class="when">{s.when}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+</ol>

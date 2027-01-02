@@ -1,0 +1,6 @@
+---
+import Scene from './Scene.astro';
+interface Props { index: number; title: string; text: string }
+const { index, title, text } = Astro.props;
+---
+<li class="v"><div class="art art--val"><Scene kind="value" index={index} uid={`a${index}`} /></div><h3>{title}</h3><p>{text}</p></li>

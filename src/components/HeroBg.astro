@@ -1,0 +1,10 @@
+---
+import Hills from './Hills.astro';
+interface Props { seed?: number; canvas?: boolean }
+const { seed = 5, canvas = false } = Astro.props;
+---
+<div class="hero__bg" aria-hidden="true">
+  <div class="sky"></div><div class="stars"></div><div class="sun"></div>
+  {canvas && <canvas class="fx" id="fx"></canvas>}
+  <Hills seed={seed} />
+</div>

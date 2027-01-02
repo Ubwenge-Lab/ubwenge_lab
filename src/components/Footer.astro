@@ -1,31 +1,31 @@
 ---
-import OrgMark from './OrgMark.astro';
-import { LOCATION, ORG_NAME, PRIVACY_URL, TERMS_URL, mailto, url, REGULATORY_LINE } from '../config/site';
+import Hills from './Hills.astro';
+import Icon from './Icon.astro';
+import { ridgePath } from '../lib/hills';
+import { CONTACT_EMAIL, LOCATION, PRIVACY_URL, TERMS_URL, GITHUB_URL, REGULATORY_LINE, BETA_LINK, url, mailto } from '../config/site';
 ---
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="grid grid--4">
-      <div class="stack" style="gap:12px">
-        <span class="footer-brand"><OrgMark size={34} /> {ORG_NAME}</span>
-        <p class="footer-note">Building E-Vuze for calmer healthcare access in Rwanda.</p>
-        <p class="footer-note">{REGULATORY_LINE}.</p>
-      </div>
-      <div>
-        <h2>Product</h2>
-        <ul><li><a href={url('e-vuze/')}>E-Vuze</a></li><li><a href={url('#find-medicine')}>Find medicine</a></li></ul>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <ul><li><a href={url('about/')}>About</a></li><li><a href={url('contact/')}>Contact</a></li><li><a href={mailto()}>Write to us</a></li></ul>
-      </div>
-      <div>
-        <h2>Legal (drafts)</h2>
-        <ul>
-          <li><a href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">Privacy policy (draft)</a></li>
-          <li><a href={TERMS_URL} rel="noopener noreferrer" target="_blank">Terms (draft)</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="fine"><span>{LOCATION}</span><span>© 2026 {ORG_NAME}</span></div>
+<footer class="footer" transition:persist transition:name="footer">
+  <svg viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;width:100%;height:clamp(60px,9vw,130px);transform:translateY(-99%)" focusable="false"><path fill="#06201b" d={ridgePath(21, 120, 40, 200)} /></svg>
+  <div class="footer__sceneWrap">
+    <div class="footer__scene" aria-hidden="true"><div class="sky"></div><div class="stars"></div><div class="sun"></div><Hills seed={33} parallax={false} /></div>
+    <div class="footer__in"><div class="wrap footer__cta">
+      <p class="footer__mission">Connecting every African to the <em>care they need.</em></p>
+      <p>Join the E-Vuze beta, or just say hello.</p>
+      <a class="btn" href={BETA_LINK}>Request beta <Icon name="arrow" /></a>
+    </div></div>
   </div>
+  <div class="footer__base"><div class="wrap">
+    <div class="footer__top">
+      <div><h2>Ubwenge Lab</h2><address>{LOCATION}</address></div>
+      <div><h2>Contact</h2><a class="footer__mail" href={mailto()}>{CONTACT_EMAIL}</a></div>
+      <div><h2>More</h2><ul>
+        <li><a href={url('/careers/')}>Careers</a></li>
+        <li><a href={PRIVACY_URL} rel="noopener">Privacy (draft)</a></li>
+        <li><a href={TERMS_URL} rel="noopener">Terms (draft)</a></li>
+        <li><a href={GITHUB_URL} rel="noopener">GitHub <Icon name="ext" /></a></li>
+      </ul></div>
+    </div>
+    <div class="footer__word" aria-hidden="true">Ubwenge Lab</div>
+    <div class="footer__bar"><span>© 2027 Ubwenge Lab</span><span>{REGULATORY_LINE}</span></div>
+  </div></div>
 </footer>

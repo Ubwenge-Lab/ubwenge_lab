@@ -90,7 +90,7 @@ em{font-style:italic;font-family:var(--serif);font-weight:400;color:var(--em,var
 .stars{position:absolute;inset:0 0 40%;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 28% 8%,#fff8,transparent),radial-gradient(2px 2px at 44% 24%,#fff7,transparent),radial-gradient(1.5px 1.5px at 63% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 78% 26%,#fff7,transparent),radial-gradient(2px 2px at 90% 10%,#fff8,transparent),radial-gradient(1px 1px at 6% 40%,#fff6,transparent),radial-gradient(1px 1px at 55% 36%,#fff6,transparent),radial-gradient(1px 1px at 96% 42%,#fff6,transparent);opacity:.8}
 .fx-full .stars{animation:twinkle 6s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.45}to{opacity:.9}}
-canvas.fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;mix-blend-mode:screen}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
 canvas.fx.on{opacity:.9}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(170px,26.25vw)}
 .hills .ly{will-change:transform}

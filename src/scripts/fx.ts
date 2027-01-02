@@ -1,5 +1,5 @@
 /* One WebGL effect: soft dawn light ribbons behind the Home hero. Desktop, motion allowed only.
-   Own shader (no library). Renders at 0.3x resolution, capped at 24 fps, paused once 65% of the hero has scrolled away and when the tab is hidden. */
+   Own shader (no library). Renders at 0.3x resolution, capped at 24 fps, paused while scrolling and once 65% of the hero has scrolled away and when the tab is hidden. */
 let stopFx: (() => void) | null = null;
 
 function start() {
@@ -27,13 +27,13 @@ function start() {
   const ur = gl.getUniformLocation(pr, 'r'); const ut = gl.getUniformLocation(pr, 't'); const S = 0.3;
   const size = () => { c.width = Math.max(2, Math.round(c.clientWidth * S)); c.height = Math.max(2, Math.round(c.clientHeight * S)); gl.viewport(0, 0, c.width, c.height); gl.uniform2f(ur, c.width, c.height); };
   size(); addEventListener('resize', size);
-  let vis = true; let run = false; const t0 = performance.now(); let last = 0;
+  let vis = true; let run = false; let sc = -1e9; const onScroll = () => { sc = performance.now(); }; addEventListener('scroll', onScroll, { passive: true }); const t0 = performance.now(); let last = 0;
   const go = () => { if (!run) { run = true; requestAnimationFrame(frame); } };
-  function frame(now: number) { run = false; if (!vis || document.hidden) return; if (now - last > 41) { last = now; gl!.uniform1f(ut, (now - t0) / 1000); gl!.drawArrays(gl!.TRIANGLES, 0, 3); } go(); }
+  function frame(now: number) { run = false; if (!vis || document.hidden) return; if (now - last > 41 && now - sc > 180) { last = now; gl!.uniform1f(ut, (now - t0) / 1000); gl!.drawArrays(gl!.TRIANGLES, 0, 3); } go(); }
   const io = new IntersectionObserver((e) => { vis = (e[0]?.intersectionRatio ?? 0) > 0.35; if (vis) go(); }, { threshold: [0, 0.35, 1] }); io.observe(c);
   document.addEventListener('visibilitychange', go);
   gl.uniform1f(ut, 3); gl.drawArrays(gl.TRIANGLES, 0, 3); c.classList.add('on'); go();
-  stopFx = () => { vis = false; io.disconnect(); document.removeEventListener('visibilitychange', go); removeEventListener('resize', size); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
+  stopFx = () => { vis = false; io.disconnect(); document.removeEventListener('visibilitychange', go); removeEventListener('resize', size); removeEventListener('scroll', onScroll); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
 }
 
 document.addEventListener('astro:before-swap', () => { stopFx?.(); stopFx = null; });

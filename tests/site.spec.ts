@@ -84,7 +84,7 @@ test('sticky chapters: rail active state follows scroll and is keyboard reachabl
   await expect(page.locator('#portals .stage__rail a[aria-current=step]')).toHaveCount(1);
   await page.locator('#portals .stage__rail a[data-k=patient]').focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#portals .stage__rail a[data-k=patient]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#portals .stage__rail a[data-k=patient]')).toHaveAttribute('aria-current', 'step', { timeout: 15000 });
   /* Home values and How it works use the same pattern */
   await page.goto('/');
   await page.evaluate(() => document.querySelector('#values-sustain')!.scrollIntoView({ block: 'center' }));

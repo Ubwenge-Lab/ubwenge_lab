@@ -1,11 +1,5 @@
 (function () {
   var d = document, $ = function (s, c) { return (c || d).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  /* portals: sticky stage follows the text block in view */
-  var blocks = $$('.pblock'), imgs = $$('.pframe img'), pn = $('#pname');
-  if (blocks.length && 'IntersectionObserver' in window) {
-    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var id = e.target.dataset.p; blocks.forEach(function (b) { b.classList.toggle('act', b === e.target); }); imgs.forEach(function (i) { i.classList.toggle('on', i.dataset.p === id); }); if (pn) pn.textContent = e.target.dataset.name; }); }, { rootMargin: '-42% 0px -42% 0px' });
-    blocks.forEach(function (b) { o.observe(b); });
-  }
   /* phone app */
   var app = $('[data-app]'); if (!app) return;
   var data = JSON.parse($('#appdata').textContent), steps = $$('.step', app), shots = $$('.phone img', app), cap = $('#appcap'), chips = $('#appchips'), note = $('#appnote'), dots = $('#appdots');

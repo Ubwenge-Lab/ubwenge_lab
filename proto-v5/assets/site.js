@@ -78,11 +78,19 @@
   var nv = $('#nav'), ly = 0, nt = false;
   if (nv) addEventListener('scroll', function () { if (nt) return; nt = true; requestAnimationFrame(function () { nt = false; var y = scrollY, dn = y > ly + 6, up = y < ly - 6; if (y < 120 || up) nv.classList.remove('is-hidden'); else if (dn) nv.classList.add('is-hidden'); if (dn || up) ly = y; }); }, { passive: true });
 
-  /* ---- stage: crossfading art that follows the text block in view ---- */
-  $$('[data-stage]').forEach(function (g) {
-    var bl = $$('.vblock', g), sv = $$('.sv', g); if (!bl.length || !('IntersectionObserver' in window)) return;
-    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var i = e.target.dataset.i; bl.forEach(function (b) { b.classList.toggle('act', b === e.target); }); sv.forEach(function (s) { s.classList.toggle('on', s.dataset.i === i); }); }); }, { rootMargin: '-42% 0px -42% 0px' });
-    bl.forEach(function (b) { o.observe(b); });
+  /* ---- sticky-scroll stages: pinned preview, chapters on the right, rail follows ---- */
+  $$('[data-stage2]').forEach(function (g) {
+    var chs = $$('.ch', g), panes = $$('.pv', g), links = $$('.stage__rail a', g), pn = $('[data-pname]', g);
+    if (!chs.length || !('IntersectionObserver' in window)) return;
+    function set(ch) {
+      var k = ch.dataset.k;
+      chs.forEach(function (c) { c.classList.toggle('act', c === ch); });
+      panes.forEach(function (p) { p.classList.toggle('on', p.dataset.k === k); });
+      links.forEach(function (a) { if (a.dataset.k === k) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      if (pn) pn.textContent = ch.dataset.name;
+    }
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(e.target); }); }, { rootMargin: '-40% 0px -45% 0px' });
+    chs.forEach(function (c) { o.observe(c); });
   });
 
   /* ---- footer scene: hills end where the dark base starts ---- */

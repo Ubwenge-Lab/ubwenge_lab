@@ -1,0 +1,22 @@
+{
+  "redirects": [
+    { "source": "/products", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/products/", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/product", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/product/", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/how", "destination": "/how-it-works/", "permanent": true },
+    { "source": "/how/", "destination": "/how-it-works/", "permanent": true },
+    { "source": "/status", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/status/", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/trust", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/trust/", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/roadmap", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/roadmap/", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/progress", "destination": "/e-vuze/", "permanent": true },
+    { "source": "/progress/", "destination": "/e-vuze/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

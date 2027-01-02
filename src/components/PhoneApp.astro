@@ -15,7 +15,7 @@ const nn = (i: number) => `0${i + 1}`;
         ))}
       </div>
       <div class="phone"><div class="scr">
-        {Object.entries(FRAMES).map(([k, alt], i) => <Image class={i === 0 ? 'on' : ''} data-f={k} src={shots[`../assets/cap/m-${k}.webp`]!.default} alt={alt} width={420} loading="lazy" decoding="async" />)}
+        {Object.entries(FRAMES).map(([k, alt], i) => <Image class={i === 0 ? 'on' : ''} data-f={k} src={shots[`../assets/cap/m-${k}.webp`]!.default} alt={alt} width={420} widths={[220, 420]} sizes="(max-width: 1000px) 60vw, 320px" loading="lazy" decoding="async" />)}
       </div></div>
       <div class="app__info" aria-live="polite">
         <p class="cap" id="appcap">Find</p><div class="chips" id="appchips"></div><p class="lede" id="appnote" style="font-size:1rem"></p>

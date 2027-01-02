@@ -3,7 +3,6 @@
 let stopFx: (() => void) | null = null;
 
 function start() {
-  stopFx?.(); stopFx = null;
   const root = document.documentElement;
   const c = document.getElementById('fx') as HTMLCanvasElement | null;
   if (!c || !root.classList.contains('fx-full') || c.dataset.ready) return;

@@ -387,3 +387,8 @@ main>section:last-child,main>div:last-child{padding-bottom:calc(clamp(60px,9vw,1
 .chap .big{max-width:42ch}
 @media (min-width:1500px){.chap .big{max-width:52ch;font-size:clamp(2rem,2.6vw,3.4rem)}.chap .quote{max-width:26ch}}
 @media (min-width:2400px){.phone{width:clamp(360px,16vw,460px)}.app{gap:clamp(48px,5vw,120px)}.app__info{font-size:1.1rem}}
+/* flow card: height follows the tallest flow */
+.flowcard{display:grid;min-height:0;overflow:visible}
+.flowcard .pv{position:static;grid-area:1/1;inset:auto}
+.ch-note{color:var(--muted)}
+.hint{color:#4d5a54}
